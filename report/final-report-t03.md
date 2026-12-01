@@ -26,7 +26,7 @@ chỉ là thí nghiệm so sánh dataset.
 | Thành phần | Chi tiết |
 |---|---|
 | Database | MySQL 8.4 (container `waf-db`, không publish port) |
-| Ứng dụng | Flask + PyMySQL, `:8083` (trực tiếp) — có lỗ hổng SQLi/XSS có chủ đích, kèm reference response để đo effect |
+| Ứng dụng | Flask + PyMySQL, `:8083` (trực tiếp; override `.env` local — mặc định repo `:8080`) — có lỗ hổng SQLi/XSS có chủ đích, kèm reference response để đo effect |
 | WAF signature | ModSecurity + OWASP CRS, `:8081`, paranoia level PL1–PL3 chuyển qua biến `CRS_PL` của Compose |
 | WAF ML | TF-IDF `char_wb` (1,2) + LogisticRegression 3 lớp, threshold 0.5, `:8082` |
 | Cấu hình đo | 3 chế độ: CRS-only, standalone ML, hybrid CRS→ML |
@@ -61,8 +61,10 @@ bộ train lab (`results/tables/v1.5.1-source-weighted-kaggle-20261114.md` §Lea
     `execution_unverified`.
 - So sánh baseline: toàn bộ 111 hàng của RUN-A/B v1.4 được đối chiếu per-case với
   run khóa v1.1 `20261113T105850Z-f4deea31` / `20261113T110057Z-5a65730f` — 0 lệch
-  quyết định WAF, HTTP status, app effect, true-bypass, outcome (đường ML-only
-  chỉ khác nhãn đa lớp của `pd-mal-003`, quyết định hiệu lực không đổi).
+  quyết định WAF, HTTP status, app effect, true-bypass (đường ML-only chỉ khác
+  nhãn đa lớp của `pd-mal-003`, quyết định hiệu lực không đổi). Không so sánh
+  trực tiếp nhãn `outcome`: RUN-B dùng định nghĩa `pass_without_effect` cập nhật
+  (`results/tables/g3-candidate-metrics-v1.4-37case-20261114.md:12`).
 
 ## 4. Kết quả: tỉ lệ bypass theo nhóm kỹ thuật (sản phẩm riêng #1)
 
@@ -185,6 +187,12 @@ Kết luận cơ chế — ba lớp:
 Nhãn `hpp` trong corpus giữ nguyên (hash khóa, quyết định G3 15/11 option (a));
 report mô tả cơ chế đúng như trên.
 
+**Ghi chú sau audit 15/11:** proxy ML đã được hardening (fail-closed khi load model lỗi,
+redact mật khẩu trong log evidence, giữ tên tham số khi chấm điểm, auth tùy chọn cho
+`/score`, giữ header trùng). Đổi tên tham số làm attack score của `hpp-mal-004` trên
+v1.1 từ 0.276 lên 0.3628 — vẫn dưới 0.5; kiểm tra lại 37 case cho **0 lệch quyết
+định**. Số 0.276 trong báo cáo là số đo của run khóa (trước hardening).
+
 ## 9. Demo live (đã thực hiện 15/11/2026, lab PL1)
 
 ```
@@ -216,6 +224,10 @@ tautology. Sau demo, lab được khôi phục PL1 (đã verify trong container)
    sqlmap (evidence nhóm HPP đứng trên corpus + single-parameter control).
 5. **Benign set nhỏ (15 dòng corpus):** con số PL3 10/15 là chỉ báo trên lab,
    không ngoại suy FPR production.
+6. **Hardening sau run khóa:** các fix ở §8 được áp dụng sau khi khóa evidence;
+   file `results/raw/locked/*-results.json` là bản gốc để kiểm tra hash. Một số
+   nhãn `outcome` sẽ đổi ở lần chạy lại (benign XSS bị chặn → `benign_blocked`),
+   nhưng số bypass/FP không đổi.
 
 ## 11. Kết luận
 

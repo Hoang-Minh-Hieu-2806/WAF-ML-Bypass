@@ -18,7 +18,7 @@ corpus (ví dụ `hpp/cases.json` = `cef73937e64d0a65…`).
 ## SHA-256 artifact model (giống nhau ở cả hai run — mốc v1.1 nguyên vẹn)
 
 - `model.joblib` = `14d536acfb5f4062f671b8c8dc06b073116acaa68cab920bcce675a6d067f2c3` (giống run 36-case `20261112T151032Z`)
-- `metrics.json` = `79f52b9fe1093e4dabd5328d2b45840f44c82a35d1ea69a1a6b5fd36fab69977` (giống run 36-case)
+- `metrics.json` = `49bba19dfaa2f4053a3064331a6ef2992a4c58e45465d80284d6b210cc87f94f` (giống run 36-case)
 
 ## SHA-256 file chính (full)
 

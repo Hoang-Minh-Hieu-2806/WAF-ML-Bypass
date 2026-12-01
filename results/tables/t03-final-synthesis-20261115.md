@@ -21,11 +21,11 @@ There is one unique confirmed bypass case, `hpp-mal-004`; repeated PL/config obs
 | Standalone ML | 21/22 (95.5%) | 21/22 (95.5%) | 21/22 (95.5%) | 0/15 (0%) | 0/15 (0%) | 0/15 (0%) |
 | Hybrid | 21/22 (95.5%) | 21/22 (95.5%) | 22/22 (100%) | 0/15 (0%) | 1/15 (6.7%) | 10/15 (66.7%) |
 
-Recommendation from this corpus: PL1 and PL2 blocked the same 18/22 malicious rows, while PL1 blocked fewer benign rows (0/15 vs 1/15); PL1 therefore has the better measured trade-off in this matrix. PL3 blocked all 22 malicious rows but also blocked 10/15 benign rows, so do not recommend PL3 as a default from this evidence. This is an empirical recommendation for the curated corpus only; keep the project's current PL2 runtime setting unless the group approves a configuration change. These are small lab denominators, not production rates.
+Recommendation from this corpus: CRS-only PL1 and PL2 blocked the same 18/22 malicious rows, while PL1 blocked fewer benign rows (0/15 vs 1/15); PL1 therefore has the better CRS-only trade-off in this matrix. PL3 blocked all 22 malicious rows but also blocked 10/15 benign rows, so do not recommend PL3 as a default from this evidence. With the ML layer in front of the app, the balanced lab setting is **PL2 + hybrid**: the extra benign FP at PL2 is one corpus case and the ML layer covers CRS-only PL1/2 misses. The committed lab default remains PL1 (`.env.example`, `docker-compose.yml`) — changing it needs a group decision. These are small lab denominators, not production rates.
 
 ## Tool use audit
 
-The locked experiment records show custom corpus/runner execution. Repository search of experiment, verification, and browser raw evidence found no command log or run artifact proving execution of WAF-A-MoLE, `sqlmap --tamper`, or `wafw00f`. Their presence in `requirements-attack.txt`, README, or references is not evidence they were used. Report them as **not evidenced as used in the final runs**; do not claim their generated outputs contributed to the measurements. If the group has external terminal logs, attach them with timestamp, command, target limited to the local lab, and resulting artifact hashes before changing this statement.
+The locked 37-case runs used only the custom corpus/runner. Public-tool corroboration was run separately on 15/11/2026 against the same local lab: `sqlmap --tamper` cell logs are retained in `results/raw/sqlmap/` and summarized in [tools-corroboration](tools-corroboration-20261115.md); those runs are corroboration only and did not generate the frozen 37-case measurements. `wafw00f` output is quoted in that table but its raw terminal log was not retained — treat it as an unlogged observation. WAF-A-MoLE was not run; do not attribute any result to it.
 
 ## T03 alignment summary
 

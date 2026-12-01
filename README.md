@@ -573,8 +573,8 @@ SQLite được giữ riêng với kết quả của backend Flask/MySQL.
 
 **Lab tích hợp:** 4 service từ `feature/docker`, CRS blocking + JSON audit,
 application evidence có correlation ID. ML `/score` chạy model học máy
-lr-tfidf-1.0 (F1 0.9076 — OOF validation GroupKFold5 trên n=312, không phải
-held-out test set). Từ 26/10/2026 các route ứng dụng trên `:8082` là
+lr-tfidf-3cls-1.1 (426 mẫu; macro-F1 OOF 0.929 — không phải held-out test set;
+v1.4 là candidate, chưa promote). Từ 26/10/2026 các route ứng dụng trên `:8082` là
 **enforcement proxy** (block 403 / forward raw khi `score ≥ ML_THRESHOLD`;
 `/score` giữ contract cũ). Bypass SQLi
 4 nhóm có runner `scripts/run_experiment.py` + evidence
@@ -732,7 +732,7 @@ Tuần 05–06: ML-WAF Pipeline & Đào tạo Model
   - dataset/raw (SQLi + benign), schema CSV/JSON, TF-IDF/BOW
   - Logistic Regression, GroupKFold theo family (chống leakage), OOF validation
   - API scoring Flask/FastAPI {label, score} + version model
-  - MILESTONE: curl 1 request vào ML-WAF nhận được nhãn, chạy song song CRS — ✅ 25/10/2026: model thật `lr-tfidf-1.0` đã vào `/score` (health trả `ok`, bỏ stub; đánh giá OOF GroupKFold5 n=312: F1 0.9076, FPR 1.68%)
+   - MILESTONE: curl 1 request vào ML-WAF nhận được nhãn, chạy song song CRS — ✅ 25/10/2026: model thật vào `/score` (bỏ stub); từ 15/11/2026 service dùng `lr-tfidf-3cls-1.1` (426 mẫu, macro-F1 OOF 0.929) — xem `docker-compose.yml`
         │
         ▼
 Tuần 07–08: Bypass HPP & Double-Encoding
@@ -1018,7 +1018,9 @@ Repository này thể hiện các kỹ năng phục vụ CV:
 
 ## 🚧 Project Status
 
-**Status: Docker lab + CRS baseline/integration + ML model (lr-tfidf-1.0) + ML enforcement proxy + bypass experiments (26 case × PL1–3) đã hoàn thành và có evidence; còn lại: phân tích sâu (precision/recall per-technique), phân tích hybrid end-to-end và hardening**
+**Status (15/11/2026): lab + CRS + `lr-tfidf-3cls-1.1` + enforcement proxy + corpus 37 case × PL1–3 + bảng per-technique/hybrid + report/slide/demo đã hoàn thành; G3 đã ký; `main` đã merge. Candidate v1.4/v1.6 không promote.**
+
+Khi nộp: lấy source từ git (không copy folder) — `.env` chứa mật khẩu lab và bị gitignore; các file `results/raw/experiments/*/results.json` cần thiết để kiểm tra hash đã được force-add vào `results/raw/locked/` (bản gốc vẫn bị ignore).
 
 ### Completed
 
@@ -1037,7 +1039,7 @@ Repository này thể hiện các kỹ năng phục vụ CV:
 
 - [x] Finalize ML enforcement path — proxy block/forward giữ nguyên contract `/score` (26/10/2026, của Hoàng ML trong `feature/ml-enforcement-report-audit`)
 - [x] Prepare ML dataset (25/10/2026: 312 mẫu — 133 mal / 179 ben / 16 family; OOF GroupKFold5 → `results/tables/ml-v0-summary.md`)
-- [x] Implement ML-WAF (tuần 05–06; model lr-tfidf-1.0, giữ nguyên contract `/score`)
+- [x] Implement ML-WAF (tuần 05–06; model hiện tại `lr-tfidf-3cls-1.1`, giữ nguyên contract `/score`)
 - [x] Bypass experiments HPP / double-encoding / case-comment / parsing-discrepancy (25/10/2026: corpus 26 case + matrix PL1–3 → `results/tables/bypass-matrix-20261025.md`; ⏳ còn phân tích per-technique; bước re-run qua ML enforcement proxy → `results/tables/ml-enforcement-matrix-20261026.md`)
 - [x] Build automated testing pipeline (`scripts/run_experiment.py` — corpus 26 case, matrix PL1–3)
 - [ ] Analyze results
