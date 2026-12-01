@@ -1018,7 +1018,7 @@ Repository này thể hiện các kỹ năng phục vụ CV:
 
 ## 🚧 Project Status
 
-**Status (15/11/2026): lab + CRS + `lr-tfidf-3cls-1.1` + enforcement proxy + corpus 37 case × PL1–3 + bảng per-technique/hybrid + report/slide/demo đã hoàn thành; G3 đã ký; `main` đã merge. Candidate v1.4/v1.6 không promote.**
+**Status (01/12/2026): lab + CRS + enforcement proxy + corpus 37 case × PL1–3 + bảng per-technique/hybrid + report/slide/demo đã hoàn thành; G3 đã ký; `main` đã merge. Model serve là `lr-tfidf-3cls-1.4` (promote theo yêu cầu chủ đồ án 01/12; A1–A5 OOF/group vẫn NOT EVALUATED — xem `results/tables/v1.4-promotion-20261201.md`). v1.5/v1.5.1/v1.6 là candidate, không serve.**
 
 Khi nộp: lấy source từ git (không copy folder) — `.env` chứa mật khẩu lab và bị gitignore; các file `results/raw/experiments/*/results.json` cần thiết để kiểm tra hash đã được force-add vào `results/raw/locked/` (bản gốc vẫn bị ignore).
 

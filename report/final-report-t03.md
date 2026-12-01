@@ -2,9 +2,12 @@
 
 **Chương:** C4 (WAF bypass) · C5 · **Ngày:** 15/11/2026 · **Trạng thái G3:** đã ký (owner decision 15/11, `results/gates/G3-readiness-20261113.md`)
 
-Mọi số liệu trong báo cáo này đều dẫn về run ID / bảng trong repo. Model nền đang
-phục vụ là `lr-tfidf-3cls-1.1` (v1.1); v1.4 là candidate chưa promote; v1.5/v1.5.1
-chỉ là thí nghiệm so sánh dataset.
+Mọi số liệu trong báo cáo này đều dẫn về run ID / bảng trong repo. Các số liệu T03
+được đo trên baseline `lr-tfidf-3cls-1.1` khóa 15/11. Từ **01/12/2026**, theo yêu
+cầu của chủ đồ án, model phục vụ là `lr-tfidf-3cls-1.4` (fit 33,118 mẫu; external
+macro-F1 0.996) — RUN-A/B mới cho thấy 0 đổi quyết định so với baseline; chi tiết
+tại `results/tables/v1.4-promotion-20261201.md`. v1.5/v1.5.1/v1.6 vẫn là thí
+nghiệm, không serve. OOF/group của v1.4 vẫn **NOT EVALUATED** (xem §10).
 
 ---
 
@@ -107,12 +110,14 @@ parsing-discrepancy 4 (tổng 22/PL).
 ML enforcement đã chạy thật từ 26/10/2026 trên `:8082` — mọi route ứng dụng được
 chấm điểm, `score ≥ 0.5` → 403 (`report/midterm-giao-an.md`).
 
-**Candidate v1.4** (chưa promote): metrics external tốt hơn rõ rệt — macro-F1
-0.9960 trên HttpParams holdout 10,211 dòng chưa từng học (XSS F1 0.9886, benign
-FPR 0) so với OOF in-sample 0.929 của v1.1; WAF-path trên corpus đóng băng 0 lệch
-so với v1.1. Chưa đủ điều kiện promote vì: A1–A5 OOF/group **NOT EVALUATED**
-(HttpParams/Mendeley không có family metadata, không dựng được family-disjoint
-OOF); A7 HTML benign = 28/30 (93.3%, đạt ngưỡng 90%) với 2 FP
+**v1.4 (được promote làm model serve từ 01/12 theo yêu cầu chủ đồ án):** metrics
+external tốt hơn rõ rệt — macro-F1 0.9960 trên HttpParams holdout 10,211 dòng
+chưa từng học (XSS F1 0.9886, benign FPR 0) so với OOF in-sample 0.929 của v1.1;
+WAF-path trên corpus đóng băng 0 lệch so với v1.1, kể cả sau khi chạy lại RUN-A/B
+01/12 với code hiện tại. **Giới hạn vẫn được ghi trung thực:** A1–A5 OOF/group
+**NOT EVALUATED** (HttpParams/Mendeley không có family metadata, không dựng được
+family-disjoint OOF); chủ đồ án chấp nhận rủi ro này khi duyệt promote — không đổi
+thành PASS giả. A7 HTML benign = 28/30 (93.3%, đạt ngưỡng 90%) với 2 FP
 (`<code>SELECT</code>` 0.5508, `data-id='42'` 0.5040)
 (`results/gates/v1.4-acceptance-audit-20261115.md`). v1.5/v1.5.1 (full Mendeley
 1.485.549 dòng fit) kém hơn v1.4 trên cùng bộ test (XSS recall 123/177 và
