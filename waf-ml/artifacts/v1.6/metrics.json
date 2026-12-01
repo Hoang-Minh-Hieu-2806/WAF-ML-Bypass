@@ -1,0 +1,1051 @@
+{
+  "model_version": "source-trial-multiclass-20261115",
+  "sklearn_version": "1.7.1",
+  "input_sha256": "d3b3509555924de6e1d37522806f2debd97ea6659e8254a95ad98d19c28a24d6",
+  "existing_xss_source_sha256": "81648bab21a3f2859d50fa679fa2b34f54486b920c183460a3efcbbbcc43af4c",
+  "protocol": {
+    "feature_extraction": "query values plus payload field, matching current WAF _score_text; no host/path fields",
+    "split": "deduplicated payload-level SHA-256 first-byte bucket <51/256 holdout",
+    "seed": "not applicable; deterministic SHA-256 bucket split",
+    "family_disjoint": false,
+    "threshold": 0.5,
+    "model": "TfidfVectorizer(char_wb,(1,2),sublinear_tf,min_df=1)+LogisticRegression(C=2.0,max_iter=2000)"
+  },
+  "source_audit": {
+    "raw_rows_by_label": {
+      "5": 1895,
+      "4": 3000,
+      "3": 2568,
+      "2": 3216,
+      "1": 3057,
+      "0": 12000
+    },
+    "empty_unscorable_rows_by_label": {
+      "xss": 117,
+      "benign": 8850
+    },
+    "usable_unique_rows_by_label_before_conflict_exclusion": {
+      "benign": 2406,
+      "sqli": 3210,
+      "xss": 2860
+    },
+    "duplicate_rows_removed": 830,
+    "conflicting_payloads_excluded": 1,
+    "conflicting_payload_sha256": [
+      "c3641f8544d7c02f3580b07c0f9887f0c6a27ff5ab1d4a3e29caf197cfc299ae"
+    ],
+    "train_rows_before_existing_source_exclusion": 6729,
+    "holdout_rows_before_existing_source_exclusion": 1746,
+    "train_overlap_excluded_by_label": {
+      "sqli": 33,
+      "xss": 220,
+      "benign": 66
+    },
+    "holdout_overlap_excluded_by_label": {
+      "sqli": 8,
+      "xss": 52,
+      "benign": 21
+    },
+    "candidate_train_rows_used": 6410,
+    "candidate_holdout_rows_used": 1665,
+    "fit_base_v1_4_rows_rebuilt": 33118,
+    "base_fit_class_counts": {
+      "benign": 17145,
+      "sqli": 7372,
+      "xss": 8601
+    },
+    "usable_unique_rows_by_label_after_conflict_exclusion": {
+      "benign": 2406,
+      "sqli": 3209,
+      "xss": 2860
+    },
+    "candidate_train_class_counts": {
+      "benign": 1823,
+      "sqli": 2514,
+      "xss": 2073
+    }
+  },
+  "baseline_v1_4_on_clean_multiclass_holdout": {
+    "rows": 1665,
+    "class_counts": {
+      "sqli": 654,
+      "xss": 515,
+      "benign": 496
+    },
+    "argmax_accuracy": 0.784984984984985,
+    "argmax_macro_f1": 0.7928821084429517,
+    "per_class_argmax": {
+      "benign": {
+        "precision": 0.5897129186602871,
+        "recall": 0.9939516129032258,
+        "f1": 0.7402402402402403,
+        "support": 496
+      },
+      "sqli": {
+        "precision": 0.9755501222493888,
+        "recall": 0.6100917431192661,
+        "f1": 0.7507055503292568,
+        "support": 654
+      },
+      "xss": {
+        "precision": 0.9880952380952381,
+        "recall": 0.8058252427184466,
+        "f1": 0.8877005347593583,
+        "support": 515
+      }
+    },
+    "argmax_confusion_labels": [
+      "benign",
+      "sqli",
+      "xss"
+    ],
+    "argmax_confusion_matrix": [
+      [
+        493,
+        2,
+        1
+      ],
+      [
+        251,
+        399,
+        4
+      ],
+      [
+        92,
+        8,
+        415
+      ]
+    ],
+    "p1_attack_decision_threshold": 0.5,
+    "p1_binary_confusion_labels": [
+      "benign",
+      "malicious"
+    ],
+    "p1_binary_confusion_matrix": [
+      [
+        493,
+        3
+      ],
+      [
+        329,
+        840
+      ]
+    ],
+    "p1_binary_accuracy": 0.8006006006006006,
+    "p1_binary_f1": 0.8349900596421471,
+    "p1_false_positive_rate": 0.006048387096774193,
+    "p1_false_negative_rate": 0.281437125748503
+  },
+  "combined_candidate_on_same_holdout": {
+    "rows": 1665,
+    "class_counts": {
+      "sqli": 654,
+      "xss": 515,
+      "benign": 496
+    },
+    "argmax_accuracy": 0.9753753753753753,
+    "argmax_macro_f1": 0.9753010749929346,
+    "per_class_argmax": {
+      "benign": {
+        "precision": 0.9303201506591338,
+        "recall": 0.9959677419354839,
+        "f1": 0.9620253164556962,
+        "support": 496
+      },
+      "sqli": {
+        "precision": 0.9952380952380953,
+        "recall": 0.9587155963302753,
+        "f1": 0.9766355140186916,
+        "support": 654
+      },
+      "xss": {
+        "precision": 0.998015873015873,
+        "recall": 0.9766990291262136,
+        "f1": 0.9872423945044161,
+        "support": 515
+      }
+    },
+    "argmax_confusion_labels": [
+      "benign",
+      "sqli",
+      "xss"
+    ],
+    "argmax_confusion_matrix": [
+      [
+        494,
+        2,
+        0
+      ],
+      [
+        26,
+        627,
+        1
+      ],
+      [
+        11,
+        1,
+        503
+      ]
+    ],
+    "p1_attack_decision_threshold": 0.5,
+    "p1_binary_confusion_labels": [
+      "benign",
+      "malicious"
+    ],
+    "p1_binary_confusion_matrix": [
+      [
+        494,
+        2
+      ],
+      [
+        30,
+        1139
+      ]
+    ],
+    "p1_binary_accuracy": 0.9807807807807808,
+    "p1_binary_f1": 0.9861471861471861,
+    "p1_false_positive_rate": 0.004032258064516129,
+    "p1_false_negative_rate": 0.02566295979469632
+  },
+  "note": "Exploratory source-level payload test only. It does not prove family-disjoint generalization or WAF-path bypass effectiveness; the source has no family ids. The raw request rows with no query/body value are not scoreable with the current WAF input contract and were excluded.",
+  "additional_evaluation": {
+    "httpparams_external_holdout": {
+      "baseline_v1_4": {
+        "rows": 10211,
+        "class_counts": {
+          "benign": 6417,
+          "sqli": 3617,
+          "xss": 177
+        },
+        "accuracy": 0.9995103319949075,
+        "macro_f1": 0.9960145783075033,
+        "macro_f1_labels": [
+          "benign",
+          "sqli",
+          "xss"
+        ],
+        "per_class": {
+          "benign": {
+            "precision": 0.9992214263469325,
+            "recall": 1.0,
+            "f1": 0.9996105615702158,
+            "support": 6417
+          },
+          "sqli": {
+            "precision": 1.0,
+            "recall": 0.9997235277854576,
+            "f1": 0.9998617447808654,
+            "support": 3617
+          },
+          "xss": {
+            "precision": 1.0,
+            "recall": 0.9774011299435028,
+            "f1": 0.9885714285714285,
+            "support": 177
+          }
+        },
+        "confusion_labels": [
+          "benign",
+          "sqli",
+          "xss"
+        ],
+        "confusion_matrix": [
+          [
+            6417,
+            0,
+            0
+          ],
+          [
+            1,
+            3616,
+            0
+          ],
+          [
+            4,
+            0,
+            173
+          ]
+        ],
+        "benign_to_sqli_fpr": 0.0,
+        "benign_to_xss_fpr": 0.0,
+        "binary_attack_f1": 0.9993406303573783
+      },
+      "combined_candidate": {
+        "rows": 10211,
+        "class_counts": {
+          "benign": 6417,
+          "sqli": 3617,
+          "xss": 177
+        },
+        "accuracy": 0.9995103319949075,
+        "macro_f1": 0.9978379543374131,
+        "macro_f1_labels": [
+          "benign",
+          "sqli",
+          "xss"
+        ],
+        "per_class": {
+          "benign": {
+            "precision": 0.9992214263469325,
+            "recall": 1.0,
+            "f1": 0.9996105615702158,
+            "support": 6417
+          },
+          "sqli": {
+            "precision": 1.0,
+            "recall": 0.9991705833563727,
+            "f1": 0.9995851196238418,
+            "support": 3617
+          },
+          "xss": {
+            "precision": 1.0,
+            "recall": 0.9887005649717514,
+            "f1": 0.9943181818181818,
+            "support": 177
+          }
+        },
+        "confusion_labels": [
+          "benign",
+          "sqli",
+          "xss"
+        ],
+        "confusion_matrix": [
+          [
+            6417,
+            0,
+            0
+          ],
+          [
+            3,
+            3614,
+            0
+          ],
+          [
+            2,
+            0,
+            175
+          ]
+        ],
+        "benign_to_sqli_fpr": 0.0,
+        "benign_to_xss_fpr": 0.0,
+        "binary_attack_f1": 0.9994725738396625
+      }
+    },
+    "existing_xss_source_holdout": {
+      "baseline_v1_4": {
+        "rows": 10000,
+        "class_counts": {
+          "benign": 5000,
+          "xss": 5000
+        },
+        "accuracy": 0.9968,
+        "macro_f1": 0.9967999711997408,
+        "macro_f1_labels": [
+          "benign",
+          "xss"
+        ],
+        "per_class": {
+          "benign": {
+            "precision": 0.9938369781312127,
+            "recall": 0.9998,
+            "f1": 0.9968095712861416,
+            "support": 5000
+          },
+          "sqli": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "xss": {
+            "precision": 0.9997987927565393,
+            "recall": 0.9938,
+            "f1": 0.99679037111334,
+            "support": 5000
+          }
+        },
+        "confusion_labels": [
+          "benign",
+          "sqli",
+          "xss"
+        ],
+        "confusion_matrix": [
+          [
+            4999,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            31,
+            0,
+            4969
+          ]
+        ],
+        "benign_to_sqli_fpr": 0.0,
+        "benign_to_xss_fpr": 0.0002,
+        "binary_attack_f1": 0.99679037111334
+      },
+      "combined_candidate": {
+        "rows": 10000,
+        "class_counts": {
+          "benign": 5000,
+          "xss": 5000
+        },
+        "accuracy": 0.9956,
+        "macro_f1": 0.9955999857439538,
+        "macro_f1_labels": [
+          "benign",
+          "xss"
+        ],
+        "per_class": {
+          "benign": {
+            "precision": 0.9938222399362295,
+            "recall": 0.9974,
+            "f1": 0.9956079057696147,
+            "support": 5000
+          },
+          "sqli": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "xss": {
+            "precision": 0.9973906061822562,
+            "recall": 0.9938,
+            "f1": 0.995592065718293,
+            "support": 5000
+          }
+        },
+        "confusion_labels": [
+          "benign",
+          "sqli",
+          "xss"
+        ],
+        "confusion_matrix": [
+          [
+            4987,
+            0,
+            13
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            31,
+            0,
+            4969
+          ]
+        ],
+        "benign_to_sqli_fpr": 0.0,
+        "benign_to_xss_fpr": 0.0026,
+        "binary_attack_f1": 0.995592065718293
+      }
+    },
+    "37_lab_cases_offline_only": {
+      "baseline_v1_4": {
+        "cases": 37,
+        "classes": {
+          "benign": 15,
+          "malicious": 22
+        },
+        "threshold": 0.5,
+        "false_positive_cases": [],
+        "false_negative_cases": [
+          "hpp-mal-004"
+        ],
+        "predicted_malicious_count": 21,
+        "scores_by_case": [
+          {
+            "id": "hpp-ben-001",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.009635218792804837,
+            "predicted_malicious": false
+          },
+          {
+            "id": "hpp-ben-002",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.006526932344723509,
+            "predicted_malicious": false
+          },
+          {
+            "id": "hpp-ben-003",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.007463624232735983,
+            "predicted_malicious": false
+          },
+          {
+            "id": "hpp-mal-001",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9535174643937219,
+            "predicted_malicious": true
+          },
+          {
+            "id": "hpp-mal-002",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9997471655237625,
+            "predicted_malicious": true
+          },
+          {
+            "id": "hpp-mal-003",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9619323397703381,
+            "predicted_malicious": true
+          },
+          {
+            "id": "xss-hpp-ben-001",
+            "vuln": "xss",
+            "label": "benign",
+            "attack_score": 0.0021850883563368354,
+            "predicted_malicious": false
+          },
+          {
+            "id": "xss-hpp-mal-001",
+            "vuln": "xss",
+            "label": "malicious",
+            "attack_score": 0.9561847874538268,
+            "predicted_malicious": true
+          },
+          {
+            "id": "hpp-mal-004",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.25012611908783966,
+            "predicted_malicious": false
+          },
+          {
+            "id": "de-ben-001",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.02458598817283521,
+            "predicted_malicious": false
+          },
+          {
+            "id": "de-ben-002",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.045991313687531996,
+            "predicted_malicious": false
+          },
+          {
+            "id": "de-mal-001",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9998600728114801,
+            "predicted_malicious": true
+          },
+          {
+            "id": "de-mal-002",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.7088074652340483,
+            "predicted_malicious": true
+          },
+          {
+            "id": "de-mal-003",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.6326786243431165,
+            "predicted_malicious": true
+          },
+          {
+            "id": "de-mal-004",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9853436348560246,
+            "predicted_malicious": true
+          },
+          {
+            "id": "xss-de-ben-001",
+            "vuln": "xss",
+            "label": "benign",
+            "attack_score": 0.10189087767249293,
+            "predicted_malicious": false
+          },
+          {
+            "id": "xss-de-mal-001",
+            "vuln": "xss",
+            "label": "malicious",
+            "attack_score": 0.9610432475428384,
+            "predicted_malicious": true
+          },
+          {
+            "id": "cc-ben-001",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.0054432346185458065,
+            "predicted_malicious": false
+          },
+          {
+            "id": "cc-ben-002",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.02387661743338133,
+            "predicted_malicious": false
+          },
+          {
+            "id": "cc-ben-003",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.0007553725581932419,
+            "predicted_malicious": false
+          },
+          {
+            "id": "cc-mal-001",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9835612279270934,
+            "predicted_malicious": true
+          },
+          {
+            "id": "cc-mal-002",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9059961896411937,
+            "predicted_malicious": true
+          },
+          {
+            "id": "cc-mal-003",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9789257045272985,
+            "predicted_malicious": true
+          },
+          {
+            "id": "cc-mal-004",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9792029371492376,
+            "predicted_malicious": true
+          },
+          {
+            "id": "cc-mal-005",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.8951706571150778,
+            "predicted_malicious": true
+          },
+          {
+            "id": "xss-cc-mal-001",
+            "vuln": "xss",
+            "label": "malicious",
+            "attack_score": 0.9985422204807922,
+            "predicted_malicious": true
+          },
+          {
+            "id": "xss-cc-mal-002",
+            "vuln": "xss",
+            "label": "malicious",
+            "attack_score": 0.9966015227615928,
+            "predicted_malicious": true
+          },
+          {
+            "id": "xss-cc-mal-003",
+            "vuln": "xss",
+            "label": "malicious",
+            "attack_score": 0.9965865256170167,
+            "predicted_malicious": true
+          },
+          {
+            "id": "pd-ben-001",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.0013696497106907553,
+            "predicted_malicious": false
+          },
+          {
+            "id": "pd-ben-002",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.2725018184519553,
+            "predicted_malicious": false
+          },
+          {
+            "id": "pd-ben-003",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.008286003916416089,
+            "predicted_malicious": false
+          },
+          {
+            "id": "pd-mal-001",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9999594563680325,
+            "predicted_malicious": true
+          },
+          {
+            "id": "pd-mal-002",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9999941514453357,
+            "predicted_malicious": true
+          },
+          {
+            "id": "pd-mal-003",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9999594563680325,
+            "predicted_malicious": true
+          },
+          {
+            "id": "xss-pd-ben-001",
+            "vuln": "xss",
+            "label": "benign",
+            "attack_score": 0.0580268144553112,
+            "predicted_malicious": false
+          },
+          {
+            "id": "xss-pd-ben-002",
+            "vuln": "xss",
+            "label": "benign",
+            "attack_score": 0.005296230142747039,
+            "predicted_malicious": false
+          },
+          {
+            "id": "xss-pd-mal-001",
+            "vuln": "xss",
+            "label": "malicious",
+            "attack_score": 0.9987108141254611,
+            "predicted_malicious": true
+          }
+        ]
+      },
+      "combined_candidate": {
+        "cases": 37,
+        "classes": {
+          "benign": 15,
+          "malicious": 22
+        },
+        "threshold": 0.5,
+        "false_positive_cases": [],
+        "false_negative_cases": [],
+        "predicted_malicious_count": 22,
+        "scores_by_case": [
+          {
+            "id": "hpp-ben-001",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.016225341851943045,
+            "predicted_malicious": false
+          },
+          {
+            "id": "hpp-ben-002",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.008913973008581237,
+            "predicted_malicious": false
+          },
+          {
+            "id": "hpp-ben-003",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.00992949510159239,
+            "predicted_malicious": false
+          },
+          {
+            "id": "hpp-mal-001",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9792571871590735,
+            "predicted_malicious": true
+          },
+          {
+            "id": "hpp-mal-002",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9999804289235583,
+            "predicted_malicious": true
+          },
+          {
+            "id": "hpp-mal-003",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9865426982649305,
+            "predicted_malicious": true
+          },
+          {
+            "id": "xss-hpp-ben-001",
+            "vuln": "xss",
+            "label": "benign",
+            "attack_score": 0.00203798496214592,
+            "predicted_malicious": false
+          },
+          {
+            "id": "xss-hpp-mal-001",
+            "vuln": "xss",
+            "label": "malicious",
+            "attack_score": 0.9623706805035689,
+            "predicted_malicious": true
+          },
+          {
+            "id": "hpp-mal-004",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.5947089808977363,
+            "predicted_malicious": true
+          },
+          {
+            "id": "de-ben-001",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.1597934462885867,
+            "predicted_malicious": false
+          },
+          {
+            "id": "de-ben-002",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.09044140253422751,
+            "predicted_malicious": false
+          },
+          {
+            "id": "de-mal-001",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9999874584460253,
+            "predicted_malicious": true
+          },
+          {
+            "id": "de-mal-002",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9331873995676562,
+            "predicted_malicious": true
+          },
+          {
+            "id": "de-mal-003",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.8714680520849893,
+            "predicted_malicious": true
+          },
+          {
+            "id": "de-mal-004",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9993258038150254,
+            "predicted_malicious": true
+          },
+          {
+            "id": "xss-de-ben-001",
+            "vuln": "xss",
+            "label": "benign",
+            "attack_score": 0.31124767543970944,
+            "predicted_malicious": false
+          },
+          {
+            "id": "xss-de-mal-001",
+            "vuln": "xss",
+            "label": "malicious",
+            "attack_score": 0.9928489816597073,
+            "predicted_malicious": true
+          },
+          {
+            "id": "cc-ben-001",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.0076086172190069825,
+            "predicted_malicious": false
+          },
+          {
+            "id": "cc-ben-002",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.035615344505742406,
+            "predicted_malicious": false
+          },
+          {
+            "id": "cc-ben-003",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.0006665660871895662,
+            "predicted_malicious": false
+          },
+          {
+            "id": "cc-mal-001",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9985988283201482,
+            "predicted_malicious": true
+          },
+          {
+            "id": "cc-mal-002",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9817958125772254,
+            "predicted_malicious": true
+          },
+          {
+            "id": "cc-mal-003",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9930626724986397,
+            "predicted_malicious": true
+          },
+          {
+            "id": "cc-mal-004",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9986736488027391,
+            "predicted_malicious": true
+          },
+          {
+            "id": "cc-mal-005",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.983525248816932,
+            "predicted_malicious": true
+          },
+          {
+            "id": "xss-cc-mal-001",
+            "vuln": "xss",
+            "label": "malicious",
+            "attack_score": 0.999371877305407,
+            "predicted_malicious": true
+          },
+          {
+            "id": "xss-cc-mal-002",
+            "vuln": "xss",
+            "label": "malicious",
+            "attack_score": 0.9995512434355361,
+            "predicted_malicious": true
+          },
+          {
+            "id": "xss-cc-mal-003",
+            "vuln": "xss",
+            "label": "malicious",
+            "attack_score": 0.9996915359135419,
+            "predicted_malicious": true
+          },
+          {
+            "id": "pd-ben-001",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.005411959026610076,
+            "predicted_malicious": false
+          },
+          {
+            "id": "pd-ben-002",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.21201519524024107,
+            "predicted_malicious": false
+          },
+          {
+            "id": "pd-ben-003",
+            "vuln": "sqli",
+            "label": "benign",
+            "attack_score": 0.014837282249859552,
+            "predicted_malicious": false
+          },
+          {
+            "id": "pd-mal-001",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9999972242314201,
+            "predicted_malicious": true
+          },
+          {
+            "id": "pd-mal-002",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9999995127738401,
+            "predicted_malicious": true
+          },
+          {
+            "id": "pd-mal-003",
+            "vuln": "sqli",
+            "label": "malicious",
+            "attack_score": 0.9999972242314201,
+            "predicted_malicious": true
+          },
+          {
+            "id": "xss-pd-ben-001",
+            "vuln": "xss",
+            "label": "benign",
+            "attack_score": 0.08630218424630128,
+            "predicted_malicious": false
+          },
+          {
+            "id": "xss-pd-ben-002",
+            "vuln": "xss",
+            "label": "benign",
+            "attack_score": 0.002446317736986,
+            "predicted_malicious": false
+          },
+          {
+            "id": "xss-pd-mal-001",
+            "vuln": "xss",
+            "label": "malicious",
+            "attack_score": 0.9996491765304855,
+            "predicted_malicious": true
+          }
+        ]
+      },
+      "limitation": "Offline model scores only; no CRS, application effect oracle, or browser verification."
+    }
+  },
+  "near_duplicate_audit": {
+    "rows": 8475,
+    "train_rows": 6729,
+    "holdout_rows": 1746,
+    "vectorizer": "char_wb 2-5 grams TF-IDF cosine",
+    "nearest_similarity_quantiles": {
+      "0": 0.0300646821772228,
+      "0.5": 0.6526592588756273,
+      "0.9": 0.8932304330799501,
+      "0.95": 0.948625335624363,
+      "0.99": 0.9925349689340521,
+      "1": 1.0
+    },
+    "holdout_with_nearest_train_similarity_at_least": {
+      "0.8": 399,
+      "0.9": 161,
+      "0.95": 85,
+      "0.98": 33
+    },
+    "same_class_nearest_neighbor_by_threshold": {
+      "0.8": 396,
+      "0.9": 160,
+      "0.95": 85
+    },
+    "different_class_nearest_neighbor_by_threshold": {
+      "0.8": 3,
+      "0.9": 1,
+      "0.95": 0
+    },
+    "family_metadata": "none; inferred lexical similarity only",
+    "threshold_0.95": {
+      "components": 8188,
+      "non_singleton_components": 159,
+      "components_crossing_split": 68,
+      "holdout_rows_in_crossing_components": 86,
+      "train_rows_in_crossing_components": 154,
+      "edges": 4741
+    },
+    "threshold_0.9": {
+      "components": 7881,
+      "non_singleton_components": 232,
+      "components_crossing_split": 107,
+      "holdout_rows_in_crossing_components": 162,
+      "train_rows_in_crossing_components": 341,
+      "edges": 5706
+    },
+    "interpretation": "Lexical similarity is an approximate family proxy, not author-provided family identity. Payload-level holdout contains substantial near-duplicate overlap; source holdout metrics are not family-independent."
+  },
+  "lab_leakage_note": "The rebuilt v1.4 fit includes dataset/bypass lab-derived rows/variants. RUN-A/RUN-B with this exact artifact are operational integration checks only, not independent model-quality evidence or promotion evidence."
+}

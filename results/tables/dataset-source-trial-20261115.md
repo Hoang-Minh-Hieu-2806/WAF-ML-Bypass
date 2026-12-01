@@ -1,5 +1,7 @@
 ﻿# Dataset-source trial — 2026-11-15
 
+**Follow-up 01/12/2026:** Multi-Class v2 was selected as the supplementary source and packaged as candidate `waf-ml/artifacts/v1.6/`. Locked RUN-A/RUN-B and the no-promotion decision are in [v1.6 lab evaluation](v1.6-source-multiclass-labeval-20261201.md). The source remains a trial; v1.1 still serves.
+
 ## Scope and environment
 
 Exploratory audit of three proposed sources for the current request-payload WAF classifier. A separate candidate was trained only from the source that was available and compatible enough to test. No baseline artifact, production service, 37-case evidence, or corpus file was modified. The candidate is not promoted. Because the fit includes the lab corpus, RUN-A/RUN-B on this artifact are operational integration checks only; they cannot serve as independent model-quality or promotion evidence.

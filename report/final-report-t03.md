@@ -228,6 +228,11 @@ tautology. Sau demo, lab được khôi phục PL1 (đã verify trong container)
    file `results/raw/locked/*-results.json` là bản gốc để kiểm tra hash. Một số
    nhãn `outcome` sẽ đổi ở lần chạy lại (benign XSS bị chặn → `benign_blocked`),
    nhưng số bypass/FP không đổi.
+7. **Track phát triển v1.6 (01/12/2026):** Multi-Class v2 được chọn làm nguồn bổ
+   sung, artifact + RUN-A/B đã khóa tại
+   `results/tables/v1.6-source-multiclass-labeval-20261201.md`. Candidate có 2 FP
+   benign/PL (18.18%), chặn `hpp-mal-004` và có OOF/group NOT EVALUATED →
+   **không promote**; mọi số liệu T03 ở báo cáo này vẫn lấy từ v1.1 đang serve.
 
 ## 11. Kết luận
 
