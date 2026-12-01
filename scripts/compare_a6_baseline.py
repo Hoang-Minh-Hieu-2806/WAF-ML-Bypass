@@ -20,6 +20,8 @@ EVIDENCE_SOURCES = ("ml_enforcement", "hybrid_ml_evidence", "ml")
 THRESHOLD = 0.5
 EXPECTED_SQLI_CASES = 26
 EXPECTED_PARANOIA_LEVELS = (1, 2, 3)
+COMPARE_FIELDS = ("waf_decision", "http_status", "detected",
+                  "semantic_effect", "true_bypass", "blocking_layer")
 
 
 def load_rows(directory):
@@ -113,7 +115,7 @@ def compare(baseline_rows, candidate_rows):
                     key=lambda key: (key[0], key[1]))
     only_baseline = sorted(set(base_map) - set(cand_map))
     only_candidate = sorted(set(cand_map) - set(base_map))
-    same, flips, label_mismatches = 0, [], []
+    same, flips, label_mismatches, field_mismatches = 0, [], [], []
     for key in shared:
         base, cand = base_map[key], cand_map[key]
         if base.get("label") != cand.get("label"):
@@ -123,6 +125,11 @@ def compare(baseline_rows, candidate_rows):
                                     "candidate_label": cand.get("label")})
         if base["outcome"] == cand["outcome"]:
             same += 1
+            fields = {field: {"baseline": base.get(field), "candidate": cand.get(field)}
+                      for field in COMPARE_FIELDS if base.get(field) != cand.get(field)}
+            if fields:
+                field_mismatches.append({"case_id": key[0], "paranoia_level": key[1],
+                                         "outcome": base["outcome"], "fields": fields})
             continue
         base_polarity, cand_polarity = polarity(base), polarity(cand)
         explained = (base_polarity is not None and cand_polarity is not None
@@ -142,6 +149,7 @@ def compare(baseline_rows, candidate_rows):
             "baseline_cases": len({key[0] for key in base_map}),
             "candidate_cases": len({key[0] for key in cand_map}),
             "label_mismatches": label_mismatches,
+            "field_mismatches": field_mismatches,
             "shared_labels": {
                 label: sum(base_map[key].get("label") == label for key in shared)
                 for label in ("benign", "malicious")
@@ -198,6 +206,14 @@ def main():
         for mismatch in result["label_mismatches"]:
             print(f"  {mismatch['case_id']} PL{mismatch['paranoia_level']}: "
                   f"{mismatch['baseline_label']} -> {mismatch['candidate_label']}")
+    if result["field_mismatches"]:
+        print(f"A6 FAIL: {len(result['field_mismatches'])} same-outcome field mismatch(es)")
+        for mismatch in result["field_mismatches"]:
+            fields = ", ".join(
+                f"{name}: {values['baseline']} -> {values['candidate']}"
+                for name, values in mismatch["fields"].items())
+            print(f"  {mismatch['case_id']} PL{mismatch['paranoia_level']} "
+                  f"({mismatch['outcome']}): {fields}")
     unmatched = result["only_in_baseline"] or result["only_in_candidate"]
     if unmatched:
         print("A6 FAIL: baseline/candidate cover different SQLi case-rounds")
@@ -216,7 +232,8 @@ def main():
     if unexplained:
         print(f"A6 FAIL: {len(unexplained)} unexplained flip(s)")
         return 1
-    if unmatched or coverage_issues or result["label_mismatches"]:
+    if (unmatched or coverage_issues or result["label_mismatches"]
+            or result["field_mismatches"]):
         return 1
     print("A6 PASS: all outcome flips explained by threshold policy" if result["flips"]
           else "A6 PASS: no outcome flips")

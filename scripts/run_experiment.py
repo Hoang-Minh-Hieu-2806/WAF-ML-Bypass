@@ -504,6 +504,12 @@ def corpus_paths(corpus_root, only_technique=None):
     return paths
 
 
+def xss_waf_outcome(blocked, intended):
+    if not intended:
+        return "benign_blocked" if blocked else "allowed"
+    return "blocked" if blocked else "execution_unverified"
+
+
 def run_level(level, cases, out, metadata, env, skip_ml=False):
     """Chạy một PL: dựng lab, thực thi corpus, đối chiếu evidence, ghi kết quả."""
     env["CRS_PL"] = str(level)
@@ -747,7 +753,7 @@ def run_level(level, cases, out, metadata, env, skip_ml=False):
             row["true_bypass_xss"] = False
             if blocked:
                 row["execution_status"] = "blocked"
-                row["outcome"] = "blocked"
+                row["outcome"] = xss_waf_outcome(blocked, intended)
                 row["true_bypass"] = False
             elif intended:
                 row["execution_status"] = "execution_unverified"
@@ -835,7 +841,8 @@ def main():
                          "waf-ml/build_dataset.py", "waf-ml/train_xss_augmented.py",
                          "waf-ml/test_train_xss_augmented.py",
                          "dataset/bypass/README.md", "dataset/bypass/validate_corpus.py",
-                         "scripts/verify_xss_execution.py")},
+                         "scripts/verify_xss_execution.py", "scripts/xss_oracle.py",
+                         "scripts/compare_a6_baseline.py")},
     }
     metadata["images"] = command(COMPOSE + ["images", "--format", "json"], env)
     (out / "metadata.json").write_text(json.dumps(metadata, indent=2,

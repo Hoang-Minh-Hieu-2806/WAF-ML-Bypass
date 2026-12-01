@@ -15,6 +15,12 @@ from pathlib import Path
 
 
 EVIDENCE_SOURCES = ("ml", "ml_enforcement", "hybrid_ml_evidence")
+INVALID_OUTCOMES = {"control_invalid", "transport_error", "missing_audit",
+                    "unclassified", "execution_unverified"}
+
+
+def valid_rows(rows):
+    return [row for row in rows if row.get("outcome") not in INVALID_OUTCOMES]
 
 
 def evidence(row):
@@ -40,7 +46,7 @@ def max_class_policy(row):
     scores = evidence(row).get("scores")
     if not isinstance(scores, dict) or not scores:
         return None
-    return max(scores.items(), key=lambda item: item[1])[0] != "benign"
+    return max(scores.items(), key=lambda item: (item[1], item[0] == "benign"))[0] != "benign"
 
 
 def _split(rows):
@@ -51,7 +57,7 @@ def _split(rows):
 
 def metrics(rows, threshold):
     """P1 confusion-matrix trade-off at one attack-sum threshold."""
-    malicious, benign = _split(rows)
+    malicious, benign = _split(valid_rows(rows))
     mal_scores = [attack_score(row) for row in malicious]
     ben_scores = [attack_score(row) for row in benign]
     if any(score is None for score in mal_scores + ben_scores):
@@ -65,7 +71,7 @@ def metrics(rows, threshold):
 
 def p2_metrics(rows):
     """P2 max-class policy trade-off (threshold independent); None if unavailable."""
-    malicious, benign = _split(rows)
+    malicious, benign = _split(valid_rows(rows))
     mal_decisions = [max_class_policy(row) for row in malicious]
     ben_decisions = [max_class_policy(row) for row in benign]
     if any(decision is None for decision in mal_decisions + ben_decisions):

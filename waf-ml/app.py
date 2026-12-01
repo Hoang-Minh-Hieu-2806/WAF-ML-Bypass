@@ -7,7 +7,7 @@ import threading
 from datetime import datetime, timezone
 from http.client import HTTPConnection
 from pathlib import Path
-from urllib.parse import parse_qsl, urlsplit
+from urllib.parse import parse_qsl, unquote_plus, urlsplit
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, Response
@@ -28,19 +28,29 @@ HOP_BY_HOP_HEADERS = {
     "te", "trailer", "transfer-encoding", "upgrade", "content-length", "host",
 }
 
+_ALLOW_DEGRADED = os.getenv("ML_ALLOW_DEGRADED") == "1"
+
+
+def _load_model():
+    if not (MODEL_DIR / "model.joblib").is_file():
+        raise FileNotFoundError(f"missing model.joblib at {MODEL_DIR}")
+    if not (MODEL_DIR / "metrics.json").is_file():
+        raise FileNotFoundError(f"missing metrics.json at {MODEL_DIR}")
+    import joblib
+    pipeline = joblib.load(MODEL_DIR / "model.joblib")
+    class_indices = {str(label): i for i, label in enumerate(pipeline.classes_)}
+    meta = json.loads((MODEL_DIR / "metrics.json").read_text(encoding="utf-8"))
+    legacy_binary = set(class_indices) == {"benign", "malicious"}
+    if not legacy_binary and set(class_indices) != {"benign", "sqli", "xss"}:
+        raise ValueError(f"Unsupported model classes: {sorted(class_indices)}")
+    return pipeline, class_indices, meta.get("model_version", "unknown"), legacy_binary
+
+
 try:
-    if (MODEL_DIR / "model.joblib").exists():
-        import joblib
-        _pipeline = joblib.load(MODEL_DIR / "model.joblib")
-        _class_indices = {str(label): i for i, label in enumerate(_pipeline.classes_)}
-        meta = json.loads((MODEL_DIR / "metrics.json").read_text(encoding="utf-8"))
-        MODEL_VERSION = meta.get("model_version", "unknown")
-        _legacy_binary = set(_class_indices) == {"benign", "malicious"}
-        if not _legacy_binary and set(_class_indices) != {"benign", "sqli", "xss"}:
-            raise ValueError(f"Unsupported model classes: {sorted(_class_indices)}")
-    else:
-        MODEL_VERSION = "stub-3cls"
-except Exception:
+    _pipeline, _class_indices, MODEL_VERSION, _legacy_binary = _load_model()
+except Exception as exc:
+    if not _ALLOW_DEGRADED:
+        raise RuntimeError(f"ML model load failed at {MODEL_DIR}: {exc}") from exc
     logging.getLogger("waf_ml.model").warning(
         "ML model load FAILED at %s; degraded 3-class regex stub is active",
         str(MODEL_DIR), exc_info=True)
@@ -92,15 +102,29 @@ def _decision(label, score):
 
 
 def _score_text(raw_query: bytes, body: bytes, content_type: str) -> str:
-    values = [value for _, value in parse_qsl(
+    values = [f"{key}={value}" for key, value in parse_qsl(
         raw_query.decode("utf-8", errors="replace"), keep_blank_values=True)]
     if body:
         decoded = body.decode("utf-8", errors="replace")
         if content_type.split(";", 1)[0].strip().lower() == "application/x-www-form-urlencoded":
-            values.extend(value for _, value in parse_qsl(decoded, keep_blank_values=True))
+            values.extend(f"{key}={value}" for key, value in parse_qsl(decoded, keep_blank_values=True))
         else:
             values.append(decoded)
     return " ".join(values)
+
+
+_SECRET_KEY = re.compile(r"password|passwd|pwd|token|secret|authorization", re.IGNORECASE)
+
+
+def _redact_form_secrets(raw_body: str, content_type: str) -> str:
+    if content_type.split(";", 1)[0].strip().lower() != "application/x-www-form-urlencoded":
+        return raw_body
+
+    def replace(match):
+        key = match.group(1)
+        return f"{key}=[REDACTED]" if _SECRET_KEY.search(unquote_plus(key)) else match.group(0)
+
+    return re.sub(r"([^&=]+)=([^&]*)", replace, raw_body)
 
 
 def _write_evidence(record):
@@ -122,8 +146,8 @@ def _forward(method, raw_path, body, incoming_headers):
         connection.request(method, target, body=body or None, headers=headers)
         response = connection.getresponse()
         response_body = response.read()
-        response_headers = {key: value for key, value in response.getheaders()
-                            if key.lower() not in HOP_BY_HOP_HEADERS}
+        response_headers = [(key, value) for key, value in response.getheaders()
+                            if key.lower() not in HOP_BY_HOP_HEADERS]
         return response.status, response_body, response_headers
     finally:
         connection.close()
@@ -131,11 +155,21 @@ def _forward(method, raw_path, body, incoming_headers):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "model_version": MODEL_VERSION}
+    body = {"status": "ok", "model_version": MODEL_VERSION}
+    if _pipeline is None:
+        return JSONResponse(status_code=503, content=body)
+    return body
+
+
+def _score_token_ok(token):
+    expected = os.getenv("ML_SCORE_TOKEN")
+    return not expected or token == expected
 
 
 @app.post("/score")
-def score(item: dict):
+def score(item: dict, request: Request):
+    if not _score_token_ok(request.headers.get("x-ml-score-token")):
+        return JSONResponse(status_code=401, content={"detail": "unauthorized"})
     label, scores = _predict(item.get("text") or "")
     if isinstance(scores, dict):
         return {"label": label, "score": scores, "model_version": MODEL_VERSION,
@@ -158,7 +192,8 @@ async def enforce(path: str, request: Request):
     record = {
         "timestamp": datetime.now(timezone.utc).isoformat(), "case_id": case_id,
         "method": request.method, "raw_target": raw_path,
-        "raw_body": body.decode("utf-8", errors="replace"),
+        "raw_body": _redact_form_secrets(body.decode("utf-8", errors="replace"),
+                                         request.headers.get("content-type", "")),
         "content_type": request.headers.get("content-type"),
         "transfer_encoding": request.headers.get("transfer-encoding"),
         "score_text": text, "label": label, "threshold": ML_THRESHOLD,
@@ -192,8 +227,13 @@ async def enforce(path: str, request: Request):
             request.method, raw_path, body, dict(request.headers))
         record["backend_status"] = status
         _write_evidence(record)
-        backend_headers.update(response_headers)
-        return Response(content=response_body, status_code=status, headers=backend_headers)
+        combined = list(backend_headers) + list(response_headers.items())
+        raw_headers = [(key.lower().encode("latin-1"), value.encode("latin-1"))
+                       for key, value in combined]
+        response = Response(content=response_body, status_code=status)
+        raw_headers.extend(response.raw_headers)
+        response.raw_headers = raw_headers
+        return response
     except Exception as exc:
         record["decision"] = "error"
         record["error"] = f"{type(exc).__name__}: {exc}"

@@ -282,7 +282,7 @@ def update_run_results(records, run_dir):
             elif record["execution_status"] == "blocked":
                 ml["outcome"] = "blocked"
                 ml["true_bypass"] = False
-        else:
+        if config in ("crs_only", "hybrid"):
             row["execution_status"] = record["execution_status"]
             row["reflected"] = reflected
             allowed = row.get("waf_decision") == "allowed"

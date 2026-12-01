@@ -108,6 +108,12 @@ class XssMetricTests(unittest.TestCase):
         self.assertFalse(runner.is_true_bypass_xss(
             "malicious", "allowed", True, True, "executed"))
 
+    def test_blocked_benign_xss_is_labeled_benign_blocked(self):
+        self.assertEqual(runner.xss_waf_outcome(True, False), "benign_blocked")
+        self.assertEqual(runner.xss_waf_outcome(True, True), "blocked")
+        self.assertEqual(runner.xss_waf_outcome(False, False), "allowed")
+        self.assertEqual(runner.xss_waf_outcome(False, True), "execution_unverified")
+
     def test_http_reflection_requires_escaped_control_to_differ(self):
         payload = "<script>marker</script>"
         self.assertTrue(runner.xss_http_oracle(f"<div>{payload}</div>", "&lt;script&gt;", payload))
@@ -189,6 +195,23 @@ class SweepTests(unittest.TestCase):
         self.assertEqual(p2["tp"], 1)
         self.assertEqual(p2["fp"], 0)
         self.assertEqual(p2["fpr_pct"], 0.0)
+
+    def test_incomplete_outcomes_are_excluded_from_threshold_sweep(self):
+        rows = [
+            {"label": "malicious", "outcome": "blocked", "ml": {"score": 0.9}},
+            {"label": "malicious", "outcome": "control_invalid", "ml": {"score": 0.9}},
+            {"label": "benign", "outcome": "execution_unverified", "ml": {"score": 0.9}},
+        ]
+        result = sweep.metrics(rows, 0.5)
+        self.assertEqual(result["tp"], 1)
+        self.assertEqual(result["fp"], 0)
+        self.assertEqual(result["fn"], 0)
+
+    def test_p2_max_class_tie_is_broken_against_benign(self):
+        tied = {"ml": {"score": 0.5, "scores": {"sqli": 0.5, "benign": 0.5, "xss": 0.1}}}
+        clear = {"ml": {"score": 0.5, "scores": {"sqli": 0.6, "benign": 0.5, "xss": 0.1}}}
+        self.assertIs(sweep.max_class_policy(tied), False)
+        self.assertIs(sweep.max_class_policy(clear), True)
 
     def test_legacy_single_class_rows_have_no_p2_policy(self):
         self.assertIsNone(sweep.p2_metrics([{"label": "benign", "ml": {"score": 0.9}}]))

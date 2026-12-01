@@ -1,9 +1,11 @@
 import unittest
+from unittest.mock import patch
 
+import compare_a6_baseline as a6
 from compare_a6_baseline import collect_sqli_map, compare, coverage_errors
 
 
-def row(case_id, label, outcome, *, paranoia_level=1, vuln=None):
+def row(case_id, label, outcome, *, paranoia_level=1, vuln=None, **fields):
     item = {
         "case_id": case_id,
         "paranoia_level": paranoia_level,
@@ -12,6 +14,7 @@ def row(case_id, label, outcome, *, paranoia_level=1, vuln=None):
     }
     if vuln is not None:
         item["vuln"] = vuln
+    item.update(fields)
     return item
 
 
@@ -77,6 +80,28 @@ class A6CoverageTests(unittest.TestCase):
 
         self.assertEqual(result["same_outcome"], 1)
         self.assertEqual(len(result["label_mismatches"]), 1)
+
+    def test_detects_field_change_even_when_outcome_matches(self):
+        baseline = [row("sqli-001", "malicious", "allowed", detected=False)]
+        candidate = [row("sqli-001", "malicious", "allowed", vuln="sqli", detected=True)]
+
+        result = compare(baseline, candidate)
+
+        self.assertEqual(result["same_outcome"], 1)
+        self.assertEqual(result["label_mismatches"], [])
+        self.assertEqual(len(result["field_mismatches"]), 1)
+        mismatch = result["field_mismatches"][0]
+        self.assertEqual(mismatch["fields"],
+                         {"detected": {"baseline": False, "candidate": True}})
+
+    def test_main_fails_when_a_same_outcome_field_differs(self):
+        baseline = [row("sqli-001", "malicious", "allowed", detected=False)]
+        candidate = [row("sqli-001", "malicious", "allowed", detected=True)]
+        argv = ["compare_a6_baseline.py", "--baseline", "b.json", "--candidate", "c.json"]
+        with patch.object(a6.sys, "argv", argv), \
+             patch.object(a6, "load_rows", side_effect=[(baseline, {}), (candidate, {})]), \
+             patch.object(a6, "coverage_errors", return_value=[]):
+            self.assertEqual(a6.main(), 1)
 
 
 if __name__ == "__main__":

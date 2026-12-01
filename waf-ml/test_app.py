@@ -1,12 +1,17 @@
 """Unit and live-contract tests for legacy and three-class ML-WAF models."""
 import json
 import os
+import subprocess
+import sys
+import tempfile
 import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
 
 import app as ml_app
+from fastapi.responses import JSONResponse
+from fastapi.testclient import TestClient
 from train import _model_dir
 
 BASE = "http://127.0.0.1:" + os.getenv("PORT", "5001")
@@ -111,9 +116,104 @@ class PredictionAndPolicyTests(unittest.TestCase):
         text = ml_app._score_text(b"id=1+OR+1%3D1&id=2",
                                   b"username=alice&password=lab-only",
                                   "application/x-www-form-urlencoded")
-        self.assertEqual(text, "1 OR 1=1 2 alice lab-only")
+        self.assertEqual(text, "id=1 OR 1=1 id=2 username=alice password=lab-only")
         self.assertEqual(ml_app._score_text(b"", b'{"q":"x"}', "application/json"),
                          '{"q":"x"}')
+
+
+class FailClosedAndProxyTests(unittest.TestCase):
+    def test_model_load_fails_closed_without_opt_in(self):
+        cwd = str(Path(ml_app.__file__).resolve().parent)
+        with tempfile.TemporaryDirectory() as directory:
+            env = dict(os.environ, ML_MODEL_DIR=directory)
+            env.pop("ML_ALLOW_DEGRADED", None)
+            result = subprocess.run([sys.executable, "-c", "import app"], cwd=cwd, env=env,
+                                    capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("RuntimeError", result.stderr)
+            env["ML_ALLOW_DEGRADED"] = "1"
+            result = subprocess.run([sys.executable, "-c", "import app"], cwd=cwd, env=env,
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_health_degraded_is_503(self):
+        original = ml_app._pipeline
+        try:
+            ml_app._pipeline = None
+            response = ml_app.health()
+            self.assertIsInstance(response, JSONResponse)
+            self.assertEqual(response.status_code, 503)
+            self.assertEqual(json.loads(response.body),
+                             {"status": "ok", "model_version": ml_app.MODEL_VERSION})
+        finally:
+            ml_app._pipeline = original
+
+    def test_health_loaded_is_200(self):
+        if ml_app._pipeline is None:
+            self.skipTest("no local artifact loaded in this test process")
+        self.assertEqual(ml_app.health(),
+                         {"status": "ok", "model_version": ml_app.MODEL_VERSION})
+
+    def test_key_only_payload_scores_decoded_key(self):
+        text = ml_app._score_text(b"%3Cscript%3Ealert(1)%3C%2Fscript%3E=x", b"", "")
+        self.assertIn("<script>alert(1)</script>", text)
+        self.assertTrue(text.endswith("=x"))
+
+    def test_score_token_helper_is_exact_and_optional(self):
+        previous = os.environ.get("ML_SCORE_TOKEN")
+        try:
+            os.environ.pop("ML_SCORE_TOKEN", None)
+            self.assertTrue(ml_app._score_token_ok(None))
+            os.environ["ML_SCORE_TOKEN"] = "s3cr3t"
+            self.assertFalse(ml_app._score_token_ok(None))
+            self.assertFalse(ml_app._score_token_ok("s3cr3t "))
+            self.assertTrue(ml_app._score_token_ok("s3cr3t"))
+        finally:
+            if previous is None:
+                os.environ.pop("ML_SCORE_TOKEN", None)
+            else:
+                os.environ["ML_SCORE_TOKEN"] = previous
+
+    def test_score_token_enforced_over_http(self):
+        previous = os.environ.get("ML_SCORE_TOKEN")
+        with TestClient(ml_app.app) as client:
+            try:
+                os.environ.pop("ML_SCORE_TOKEN", None)
+                self.assertEqual(client.post("/score", json={"text": "laptop"}).status_code, 200)
+                os.environ["ML_SCORE_TOKEN"] = "s3cr3t"
+                self.assertEqual(client.post("/score", json={"text": "laptop"}).status_code, 401)
+                authorized = client.post("/score", json={"text": "laptop"},
+                                         headers={"X-ML-Score-Token": "s3cr3t"})
+                self.assertEqual(authorized.status_code, 200)
+            finally:
+                if previous is None:
+                    os.environ.pop("ML_SCORE_TOKEN", None)
+                else:
+                    os.environ["ML_SCORE_TOKEN"] = previous
+
+    def test_form_secret_values_are_redacted(self):
+        body = "username=alice&password=hunter2&Token=abc&note=ok&pass%77ord=p"
+        redacted = ml_app._redact_form_secrets(
+            body, "application/x-www-form-urlencoded; charset=UTF-8")
+        self.assertEqual(redacted, "username=alice&password=[REDACTED]&Token=[REDACTED]"
+                                   "&note=ok&pass%77ord=[REDACTED]")
+        self.assertEqual(ml_app._redact_form_secrets(body, "application/json"), body)
+
+    def test_forward_preserves_duplicate_set_cookie_headers(self):
+        originals = (ml_app._forward, ml_app._write_evidence, ml_app._predict)
+        ml_app._write_evidence = lambda record: None
+        ml_app._forward = lambda method, path, body, headers: (
+            200, b"ok", [("Set-Cookie", "a=1"), ("Set-Cookie", "b=2"),
+                         ("Content-Type", "text/plain")])
+        ml_app._predict = lambda text: ("benign", {"benign": 0.9, "sqli": 0.05, "xss": 0.05})
+        try:
+            with TestClient(ml_app.app) as client:
+                response = client.get("/probe")
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.headers.get_list("set-cookie"), ["a=1", "b=2"])
+                self.assertEqual(response.headers["X-ML-Decision"], "allowed")
+        finally:
+            ml_app._forward, ml_app._write_evidence, ml_app._predict = originals
 
 
 if __name__ == "__main__":
