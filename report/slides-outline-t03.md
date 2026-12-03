@@ -21,9 +21,9 @@
    cùng loại semantic gap.
 9. **Khuyến nghị cấu hình CRS** — PL2 + hybrid = cân bằng; PL3 = an toàn, có
    FP cost (bảng benign blocked per cell).
-10. **Model: v1.1 ↔ v1.4 ↔ v1.5/1.5.1** — v1.1 serve (A1–A7 pass), v1.4
-    candidate tốt hơn trên external holdout nhưng chưa đủ gate promote
-    (OOF NOT EVALUATED, A7 28/30); v1.5/1.5.1 chỉ là thí nghiệm dataset.
+10. **Model: v1.1 ↔ v1.4 ↔ v1.5/1.5.1** — v1.4 serve từ 01/12 theo quyết định
+    chủ đồ án; A1–A5 thật NOT EVALUATED nhưng có pseudo-family OOF 0.9975 (03/12),
+    A7 28/30; v1.5/1.5.1 chỉ là thí nghiệm dataset.
 11. **Giới hạn** — 22/37 case trùng train data; holdout payload-level; XSS
     safety-neutralized; sqlmap một lần mỗi cell.
 12. **Kết luận + demo** — bypass thật cần effect quan sát được, không chỉ

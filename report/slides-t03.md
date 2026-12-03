@@ -132,21 +132,22 @@ Flask first-value-wins → MySQL đánh giá `WHERE id = 1+1` → row 2
 
 # 10. Model: v1.1 ↔ v1.4 ↔ v1.5/1.5.1
 
-| | v1.1 (serve) | v1.4 (candidate) | v1.5/1.5.1 (thí nghiệm) |
+| | v1.1 (baseline) | v1.4 (serve từ 01/12) | v1.5/1.5.1 (thí nghiệm) |
 |---|---|---|---|
 | Macro-F1 | 0.929 (OOF lab) | **0.996** (external 10,211) | kém hơn v1.4 |
-| WAF-path corpus | baseline khóa | **0 lệch** so với v1.1 | chưa chạy đầy đủ |
-| Gate | A1–A7 PASS | A7 28/30; OOF **NOT EVALUATED** | FAIL promote |
+| WAF-path corpus | baseline khóa | **0 lệch** so với v1.1; RUN-A/B 01/12 | chưa chạy đầy đủ |
+| Gate | A1–A7 PASS | A7 28/30; A1–A5 thật **NOT EVALUATED**; pseudo-family OOF 0.9975 (03/12) | FAIL promote |
 
-v1.4 tốt hơn rõ trên external nhưng **chưa đủ gate để promote** —
-cần OOF/group + train lab-overlap-free.
+v1.4 đã được chủ đồ án promote 01/12; giới hạn OOF thật vẫn khai báo,
+không đổi thành PASS. Chi tiết `results/tables/v1.4-promotion-20261201.md`.
 
 ---
 
 # 11. Giới hạn (khai báo trung thực)
 
 - 22/37 case corpus trùng exact với data train lab → một phần in-sample
-- OOF/group v1.4 **NOT EVALUATED** (nguồn không có family metadata)
+- A1–A5 family-disjoint thật **NOT EVALUATED**; pseudo-family OOF 0.9975 (03/12)
+- WAF-A-MoLE PL1–3: 0 bypass; parsing mở rộng: 0 true bypass
 - Holdout XSS chỉ payload-level, safety-neutralized — chưa chứng minh executable
 - sqlmap/wafw00f: 1 lần chạy mỗi cell — đối chiếu, không vét cạn
 - Benign set lab nhỏ (15 dòng) — chỉ báo, không ngoại suy production

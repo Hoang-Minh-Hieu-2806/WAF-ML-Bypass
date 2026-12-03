@@ -25,7 +25,7 @@ Recommendation from this corpus: CRS-only PL1 and PL2 blocked the same 18/22 mal
 
 ## Tool use audit
 
-The locked 37-case runs used only the custom corpus/runner. Public-tool corroboration was run separately on 15/11/2026 against the same local lab: `sqlmap --tamper` cell logs are retained in `results/raw/sqlmap/` and summarized in [tools-corroboration](tools-corroboration-20261115.md); those runs are corroboration only and did not generate the frozen 37-case measurements. `wafw00f` output is quoted in that table but its raw terminal log was not retained — treat it as an unlogged observation. WAF-A-MoLE was not run; do not attribute any result to it.
+The locked 37-case runs used only the custom corpus/runner. Public-tool corroboration was run separately on 15/11/2026 against the same local lab: `sqlmap --tamper` cell logs are retained in `results/raw/sqlmap/` and summarized in [tools-corroboration](tools-corroboration-20261115.md); those runs are corroboration only and did not generate the frozen 37-case measurements. `wafw00f` output is quoted in that table but its raw terminal log was not retained — treat it as an unlogged observation. At 15/11 WAF-A-MoLE had not been run; do not attribute any of the frozen results to it. Update 03/12: WAF-A-MoLE was run separately at PL1–PL3 as negative corroboration (0 bypass); see [WAF-A-MoLE corroboration](wafamole-corroboration-20261203.md). The frozen 37-case numbers are unchanged.
 
 ## T03 alignment summary
 

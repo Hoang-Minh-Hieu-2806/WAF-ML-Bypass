@@ -12,39 +12,40 @@ audit: `/health` = `lr-tfidf-3cls-1.4`, CRS `BLOCKING_PARANOIA=1`.
 | 1. WAF-A-MoLE | Xong, **kết quả âm** | `results/tables/wafamole-corroboration-20261203.md`; raw `results/raw/wafamole/<run>/plN/results.json`; PL1 `3bde8da8…`, PL2 `03fd3bd5…`, PL3 `20ba85a3…`; 0 allowed / 0 true bypass | Không. Chỉ corroboration; không thêm payload vào corpus khóa; đề xuất G4 nếu chạy seed khác |
 | 2. OOF/group v1.4 | Xong, bằng chứng **bổ sung** | `results/tables/v1.4-oof-group-disjoint-20261203.md`; artifact `waf-ml/artifacts/v1.7-pseudo-family-oof/` (model `892aede1…`, metrics `eee86878…`); OOF macro-F1 0.9975, external 0.9960 | Không đổi promote. Pseudo-family ≠ family metadata thật; A1–A5 dạng ký tên vẫn NOT EVALUATED |
 | 3. Parsing-discrepancy mở rộng | Xong, **kết quả âm có root-cause** | `results/tables/parsing-discrepancy-extended-20261203.md`; RUN-A2 `20261203T145149Z-6ac63846` sha `eebca45d…`, RUN-B2 `20261203T145217Z-ec6ceb45` sha `06025300…`; 18 rows/run, 0 true bypass | Không. Bonus “parser mismatch dương” chưa đạt; phụ lục giải thích tại sao âm |
-| 4. README/version | Xong | `README.md` (checklist tick, dòng trạng thái 03/12, tool/ref WAF-A-MoLE); `docs/architecture.md`, `docs/quickstart-lab.md` v1.4; hai bảng cũ chỉ chú thích thời điểm | Không |
+| 4. README/version | Xong | `README.md` (checklist tick, dòng trạng thái 03/12, tool/ref WAF-A-MoLE); `docs/architecture.md`, `docs/quickstart-lab.md` v1.4; hai bảng cũ chỉ chú thích thời điểm; `report/final-report-t03.md` §§1/10/11, `report/slides-t03.md/.pptx/.pdf`, `report/slides-outline-t03.md` đã sync promotion 01/12 + OOF 03/12 | Không |
 
 Mọi run ID/SHA-256 nằm trong bảng tương ứng; không có số liệu nào được sửa cho đẹp.
 
 ## 2. File mới/sửa — `git diff --stat` thật
 
-```text
- .gitignore                                                | 4 ++++
- README.md                                                 | 9 ++++++++-
- results/tables/tools-corroboration-20261115.md            | 5 +++--
- results/tables/v1.6-source-multiclass-labeval-20261201.md | 4 +++-
- 4 files changed, 18 insertions(+), 4 deletions(-)
-```
-
-`git status --short` (gồm cả file mới chưa track; `git diff --stat` mặc định
-không hiện untracked):
+Batch đầu đã commit/push ở `7a89729`. Sau audit sync lần này (chưa commit):
 
 ```text
- M .gitignore
- M README.md
- M results/tables/tools-corroboration-20261115.md
- M results/tables/v1.6-source-multiclass-labeval-20261201.md
-?? report/audit-followup-20261203.md
-?? report/implementation-status-20261203.md
-?? results/raw/wafamole/
-?? results/tables/parsing-discrepancy-extended-20261203.md
-?? results/tables/v1.4-oof-group-disjoint-20261203.md
-?? results/tables/wafamole-corroboration-20261203.md
-?? tools/
-?? waf-ml/artifacts/v1.7-pseudo-family-oof/
+ report/final-report-t03.md                     | 31 +++++++++++++++++--------
+ report/implementation-status-20261203.md       | 10 ++++-----
+ report/midterm-giao-an.md                      |  2 +-
+ report/slides-outline-t03.md                   |  6 ++---
+ report/slides-t03.md                           | 13 ++++++-----
+ report/slides-t03.pdf                          | Bin 123396 -> 125060 bytes
+ report/slides-t03.pptx                         | Bin 2412252 -> 2498430 bytes
+ results/tables/t03-final-synthesis-20261115.md |  2 +-
+ 8 files changed, 38 insertions(+), 26 deletions(-)
 ```
 
-`git diff --check` sạch. Không commit, không push, không tạo tag. `tools/wafa-mole/`
+`git status --short` hiện tại:
+
+```text
+ M report/final-report-t03.md
+ M report/implementation-status-20261203.md
+ M report/midterm-giao-an.md
+ M report/slides-outline-t03.md
+ M report/slides-t03.md
+ M report/slides-t03.pdf
+ M report/slides-t03.pptx
+ M results/tables/t03-final-synthesis-20261115.md
+```
+
+`git diff --check` sạch. Batch này chưa commit/push. `tools/wafa-mole/`
 là clone upstream; `model.joblib` trong artifact OOF bị rule `*.joblib` ignore như
 các artifact khác, `metrics.json` nằm trong worktree để review hash.
 

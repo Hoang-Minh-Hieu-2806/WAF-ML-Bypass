@@ -7,7 +7,9 @@ Mọi số liệu trong báo cáo này đều dẫn về run ID / bảng trong r
 cầu của chủ đồ án, model phục vụ là `lr-tfidf-3cls-1.4` (fit 33,118 mẫu; external
 macro-F1 0.996) — RUN-A/B mới cho thấy 0 đổi quyết định so với baseline; chi tiết
 tại `results/tables/v1.4-promotion-20261201.md`. v1.5/v1.5.1/v1.6 vẫn là thí
-nghiệm, không serve. OOF/group của v1.4 vẫn **NOT EVALUATED** (xem §10).
+nghiệm, không serve. OOF/group family-disjoint thật của v1.4 vẫn **NOT EVALUATED**;
+phép đo pseudo-family bổ sung 03/12 tại `results/tables/v1.4-oof-group-disjoint-20261203.md`
+(xem §10).
 
 ---
 
@@ -144,10 +146,13 @@ Ba điểm đối chiếu khớp corpus: (1) PL1 lộ blind spot thật, PL2–P
 (2) mutation/obfuscation không phải cơ chế thắng — chính các biến đổi lại trúng
 rule CRS; (3) UA của tool chỉ là tín hiệu mềm, dễ né bằng UA trình duyệt.
 
-**WAF-A-MoLE:** công cụ được liệt kê trong `scripts/requirements-attack.txt`
-nhưng **chưa chạy** trong đồ án; không có kết quả nào được gán cho công cụ này.
-Phần đối chiếu công cụ công khai dùng `wafw00f` + `sqlmap --tamper` trên lab do
-nhóm kiểm soát (`results/tables/tools-corroboration-20261115.md`).
+**WAF-A-MoLE:** công cụ được liệt kê trong `scripts/requirements-attack.txt`.
+Phần đối chiếu công cụ công khai ngày 15/11 dùng `wafw00f` + `sqlmap --tamper`
+trên lab do nhóm kiểm soát (`results/tables/tools-corroboration-20261115.md`).
+Bổ sung 03/12: WAF-A-MoLE đã chạy riêng ở PL1–PL3, **0 payload được cho qua,
+0 true bypass**; đây là corroboration âm, không trộn vào 37-case corpus đã khóa
+(`results/tables/wafamole-corroboration-20261203.md`). Không gán kết quả khóa
+cho công cụ này.
 
 ## 7. Khuyến nghị cấu hình CRS theo paranoia level (sản phẩm riêng #2)
 
@@ -229,10 +234,14 @@ tautology. Sau demo, lab được khôi phục PL1 (đã verify trong container)
 
 1. **Corpus lab tự dựng:** 22/37 case trùng exact với data train lab → kết quả
    37-case với model v1.4 là một phần in-sample; không chứng minh generalization
-   độc lập. Cần phiên bản train lab-overlap-free trước khi promote.
-2. **OOF/group cho v1.4: NOT EVALUATED** — HttpParamsDataset và Mendeley không có
-   family metadata; split ngẫu nhiên theo row không thỏa protocol family-disjoint.
-   Kết quả OOF của v1.1 không chuyển giao được cho v1.4.
+   độc lập. Giới hạn này đã được chủ đồ án chấp nhận khi promote 01/12; vẫn không
+   chứng minh generalization độc lập.
+2. **OOF/group family-disjoint thật cho v1.4: NOT EVALUATED** — HttpParamsDataset
+   và Mendeley không có family metadata; split ngẫu nhiên theo row không thỏa
+   protocol family-disjoint. Kết quả OOF của v1.1 không chuyển giao được cho v1.4.
+   Phép đo pseudo-family bổ sung 03/12 cho macro-F1 0.9975
+   (`results/tables/v1.4-oof-group-disjoint-20261203.md`) nhưng không đổi trạng
+   thái A1–A5.
 3. **Holdout XSS chỉ payload-level:** Mendeley safety-neutralized, không chứng minh
    XSS executable; browser evidence chỉ có trên corpus lab.
 4. **sqlmap/wafw00f:** một lần chạy mỗi cell (PL × tamper) — mục tiêu là đối
@@ -248,7 +257,9 @@ tautology. Sau demo, lab được khôi phục PL1 (đã verify trong container)
    sung, artifact + RUN-A/B đã khóa tại
    `results/tables/v1.6-source-multiclass-labeval-20261201.md`. Candidate có 2 FP
    benign/PL (18.18%), chặn `hpp-mal-004` và có OOF/group NOT EVALUATED →
-   **không promote**; mọi số liệu T03 ở báo cáo này vẫn lấy từ v1.1 đang serve.
+   **không promote**; mọi số liệu T03 ở báo cáo này vẫn lấy từ baseline v1.1 khóa
+   15/11, còn model serve hiện tại là v1.4 theo quyết định 01/12
+   (`results/tables/v1.4-promotion-20261201.md`).
 
 ## 11. Kết luận
 
