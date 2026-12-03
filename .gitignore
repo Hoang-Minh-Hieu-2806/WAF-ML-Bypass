@@ -234,6 +234,14 @@ results/**
 !results/tables/**
 !results/graphs/
 !results/graphs/**
+# Exception: WAF-A-MoLE corroboration raw evidence được giữ lại để nộp
+# (các raw experiment khác vẫn bị ignore như cũ).
+!results/raw/wafamole/
+!results/raw/wafamole/**
+
+# Local WAF-A-MoLE upstream clone (có .git riêng): chỉ giữ adapter tự viết.
+tools/wafa-mole/*
+!tools/wafa-mole/http_crs_driver.py
 
 # -----------------------------------------------------------------------------
 # Docker — local runtime only (Dockerfiles & compose configs stay tracked)

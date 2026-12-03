@@ -3,8 +3,9 @@
 Independent check with the tools named in the T03 assignment brief
 (`wafw00f`, `sqlmap --tamper`) against the same lab the frozen 37-case
 corpus was run on: ModSecurity + OWASP CRS at PL1/PL2/PL3 in front of the
-vulnerable Flask/MySQL app. Model serving: `lr-tfidf-3cls-1.1` (v1.1, the
-signed baseline). Raw logs: `results/raw/sqlmap/` (intentionally untracked,
+vulnerable Flask/MySQL app. Model serving tại thời điểm chạy 15/11:
+`lr-tfidf-3cls-1.1` (v1.1, the signed baseline; hiện tại là v1.4).
+Raw logs: `results/raw/sqlmap/` (intentionally untracked,
 like all raw evidence).
 
 ## wafw00f v2.4.2 — fingerprinting

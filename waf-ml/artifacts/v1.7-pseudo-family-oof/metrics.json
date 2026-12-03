@@ -1,0 +1,212 @@
+{
+  "model_version": "lr-tfidf-3cls-1.7-pseudo-family-oof",
+  "purpose": "validation-only fold-0 model; not promoted, not served",
+  "sklearn_pipeline": "TF-IDF char_wb(1,2)+LogisticRegression C=2.0",
+  "source_hashes": {
+    "http_train": "dfa6e59c87b2bafc485c9cb14d37e3f86607d180e5a22e7c46dae6d3d1dd6a16",
+    "http_test": "d8015e256ce4499c8ac7a8be8dd25de6487cf018601edf1a03a408a2c8f0e39d",
+    "mendeley_xss": "81648bab21a3f2859d50fa679fa2b34f54486b920c183460a3efcbbbcc43af4c"
+  },
+  "source_info": {
+    "external_train_rows": 20460,
+    "lab_unique_rows": 414,
+    "external_duplicates": 0,
+    "lab_duplicates": 13,
+    "mendeley_source_rows": 1831254,
+    "mendeley_unique": 1831154,
+    "mendeley_conflicting_duplicates": 0,
+    "mendeley_train_sample": {
+      "0": 4096,
+      "1": 8192
+    },
+    "combined_fit_rows": 33118,
+    "combined_fit_duplicates": 0
+  },
+  "cluster": {
+    "method": "template signature: lowercase, URL/string literal collapse, digit->#, whitespace collapse",
+    "threshold": null,
+    "components": 22660,
+    "non_singleton_components": 1062,
+    "largest_component": 2735,
+    "edges": null,
+    "note": "pseudo-family from deterministic template, not author-provided family metadata; near-duplicate cosine graph at 0.90 exceeded memory on 33,118 rows"
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "train_rows": 28579,
+      "val_rows": 4539,
+      "val_classes": {
+        "benign": 2181,
+        "sqli": 913,
+        "xss": 1445
+      },
+      "val_components": 3242
+    },
+    {
+      "fold": 1,
+      "train_rows": 23792,
+      "val_rows": 9326,
+      "val_classes": {
+        "benign": 5912,
+        "sqli": 1670,
+        "xss": 1744
+      },
+      "val_components": 4871
+    },
+    {
+      "fold": 2,
+      "train_rows": 26747,
+      "val_rows": 6371,
+      "val_classes": {
+        "benign": 2963,
+        "sqli": 1762,
+        "xss": 1646
+      },
+      "val_components": 4875
+    },
+    {
+      "fold": 3,
+      "train_rows": 26567,
+      "val_rows": 6551,
+      "val_classes": {
+        "benign": 3092,
+        "sqli": 1534,
+        "xss": 1925
+      },
+      "val_components": 4832
+    },
+    {
+      "fold": 4,
+      "train_rows": 26787,
+      "val_rows": 6331,
+      "val_classes": {
+        "benign": 2997,
+        "sqli": 1493,
+        "xss": 1841
+      },
+      "val_components": 4840
+    }
+  ],
+  "oof_pseudo_family": {
+    "rows": 33118,
+    "class_counts": {
+      "benign": 17145,
+      "sqli": 7372,
+      "xss": 8601
+    },
+    "accuracy": 0.9974938100126819,
+    "macro_f1": 0.9974983213037233,
+    "macro_f1_labels": [
+      "benign",
+      "sqli",
+      "xss"
+    ],
+    "per_class": {
+      "benign": {
+        "precision": 0.9956428280950445,
+        "recall": 0.9995917177019539,
+        "f1": 0.9976133651551312,
+        "support": 17145
+      },
+      "sqli": {
+        "precision": 0.9995921142080217,
+        "recall": 0.9972870320130223,
+        "f1": 0.9984382426835064,
+        "support": 7372
+      },
+      "xss": {
+        "precision": 0.9994152046783625,
+        "recall": 0.9934891291710266,
+        "f1": 0.9964433560725322,
+        "support": 8601
+      }
+    },
+    "confusion_labels": [
+      "benign",
+      "sqli",
+      "xss"
+    ],
+    "confusion_matrix": [
+      [
+        17138,
+        3,
+        4
+      ],
+      [
+        19,
+        7352,
+        1
+      ],
+      [
+        56,
+        0,
+        8545
+      ]
+    ],
+    "benign_to_sqli_fpr": 0.00017497812773403323,
+    "benign_to_xss_fpr": 0.00023330417031204432,
+    "binary_attack_f1": 0.9975221905090487
+  },
+  "external_http_test_full_fit": {
+    "rows": 10228,
+    "class_counts": {
+      "benign": 6434,
+      "sqli": 3617,
+      "xss": 177
+    },
+    "accuracy": 0.9995111458740712,
+    "macro_f1": 0.9960149211674066,
+    "macro_f1_labels": [
+      "benign",
+      "sqli",
+      "xss"
+    ],
+    "per_class": {
+      "benign": {
+        "precision": 0.9992234819071284,
+        "recall": 1.0,
+        "f1": 0.9996115901499262,
+        "support": 6434
+      },
+      "sqli": {
+        "precision": 1.0,
+        "recall": 0.9997235277854576,
+        "f1": 0.9998617447808654,
+        "support": 3617
+      },
+      "xss": {
+        "precision": 1.0,
+        "recall": 0.9774011299435028,
+        "f1": 0.9885714285714285,
+        "support": 177
+      }
+    },
+    "confusion_labels": [
+      "benign",
+      "sqli",
+      "xss"
+    ],
+    "confusion_matrix": [
+      [
+        6434,
+        0,
+        0
+      ],
+      [
+        1,
+        3616,
+        0
+      ],
+      [
+        4,
+        0,
+        173
+      ]
+    ],
+    "benign_to_sqli_fpr": 0.0,
+    "benign_to_xss_fpr": 0.0,
+    "binary_attack_f1": 0.9993406303573783
+  },
+  "promotion": "NOT PROMOTED: pseudo-family group is inferred, not author family; serve unchanged"
+}

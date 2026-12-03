@@ -1,0 +1,80 @@
+# Audit follow-up T03 — 03/12/2026
+
+Audit lại từ đầu rồi xử lý 4 gap. Không commit/push; HEAD vẫn `8af05bf`.
+Repo đang ở `main`, worktree có các file mới/sửa để bạn review diff. Lab cuối
+audit: `/health` = `lr-tfidf-3cls-1.4`, CRS `BLOCKING_PARANOIA=1`.
+
+## 1. Tóm tắt 4 việc
+
+| Việc | Trạng thái | Evidence path | Đổi khuyến nghị so với `t03-final-synthesis-20261115.md`? |
+|---|---|---|---|
+| 0. Tự audit | Xong | `report/implementation-status-20261203.md` (file mới, format bảng cũ); waf-crs 9 tests OK, web-app 12 OK, waf-ml train 9 OK trong container, corpus 37 OK; `test_app.py` ML NOT RUN do thiếu `httpx2` | Không |
+| 1. WAF-A-MoLE | Xong, **kết quả âm** | `results/tables/wafamole-corroboration-20261203.md`; raw `results/raw/wafamole/<run>/plN/results.json`; PL1 `3bde8da8…`, PL2 `03fd3bd5…`, PL3 `20ba85a3…`; 0 allowed / 0 true bypass | Không. Chỉ corroboration; không thêm payload vào corpus khóa; đề xuất G4 nếu chạy seed khác |
+| 2. OOF/group v1.4 | Xong, bằng chứng **bổ sung** | `results/tables/v1.4-oof-group-disjoint-20261203.md`; artifact `waf-ml/artifacts/v1.7-pseudo-family-oof/` (model `892aede1…`, metrics `eee86878…`); OOF macro-F1 0.9975, external 0.9960 | Không đổi promote. Pseudo-family ≠ family metadata thật; A1–A5 dạng ký tên vẫn NOT EVALUATED |
+| 3. Parsing-discrepancy mở rộng | Xong, **kết quả âm có root-cause** | `results/tables/parsing-discrepancy-extended-20261203.md`; RUN-A2 `20261203T145149Z-6ac63846` sha `eebca45d…`, RUN-B2 `20261203T145217Z-ec6ceb45` sha `06025300…`; 18 rows/run, 0 true bypass | Không. Bonus “parser mismatch dương” chưa đạt; phụ lục giải thích tại sao âm |
+| 4. README/version | Xong | `README.md` (checklist tick, dòng trạng thái 03/12, tool/ref WAF-A-MoLE); `docs/architecture.md`, `docs/quickstart-lab.md` v1.4; hai bảng cũ chỉ chú thích thời điểm | Không |
+
+Mọi run ID/SHA-256 nằm trong bảng tương ứng; không có số liệu nào được sửa cho đẹp.
+
+## 2. File mới/sửa — `git diff --stat` thật
+
+```text
+ .gitignore                                                | 4 ++++
+ README.md                                                 | 9 ++++++++-
+ results/tables/tools-corroboration-20261115.md            | 5 +++--
+ results/tables/v1.6-source-multiclass-labeval-20261201.md | 4 +++-
+ 4 files changed, 18 insertions(+), 4 deletions(-)
+```
+
+`git status --short` (gồm cả file mới chưa track; `git diff --stat` mặc định
+không hiện untracked):
+
+```text
+ M .gitignore
+ M README.md
+ M results/tables/tools-corroboration-20261115.md
+ M results/tables/v1.6-source-multiclass-labeval-20261201.md
+?? report/audit-followup-20261203.md
+?? report/implementation-status-20261203.md
+?? results/raw/wafamole/
+?? results/tables/parsing-discrepancy-extended-20261203.md
+?? results/tables/v1.4-oof-group-disjoint-20261203.md
+?? results/tables/wafamole-corroboration-20261203.md
+?? tools/
+?? waf-ml/artifacts/v1.7-pseudo-family-oof/
+```
+
+`git diff --check` sạch. Không commit, không push, không tạo tag. `tools/wafa-mole/`
+là clone upstream; `model.joblib` trong artifact OOF bị rule `*.joblib` ignore như
+các artifact khác, `metrics.json` nằm trong worktree để review hash.
+
+## 3. Giới hạn/rủi ro còn lại
+
+- **A1–A5 family-disjoint thật vẫn NOT EVALUATED.** OOF pseudo-family cao
+  (0.9975) nhưng group được suy từ template văn bản, không phải family id của
+  tác giả dataset. Không được ghi thành PASS trong hồ sơ đã ký.
+- **WAF-A-MoLE âm là âm thật với budget hạn hẹp**: 30 rounds × 10 mutants, 1 seed
+  `admin' OR 1=1#`, mỗi PL. Không phải exhaustive search; không ngoại suy sang
+  WAF thương mại (ngoài scope T03). Lần thử JSON header cho HTTP 400 đã giữ lại
+  trong phụ lục thay vì xóa.
+- **Bonus parser mismatch chưa có case dương.** Phụ lục 6 case chỉ chứng minh
+  CRS chặn ở tầng transport/normalization (`920420`, `942100`) hoặc app không có
+  effect; kết quả âm được phân tích root-cause, không tự nâng thành thành công.
+- **22/37 lab case vẫn trùng train** và Mendeley XSS vẫn safety-neutralized.
+  OOF pseudo-family không xóa hai giới hạn này.
+- **ML `test_app.py` NOT RUN** vì image thiếu `httpx2`; đây dependency test,
+  không phải lỗi ứng dụng. Không cài vào image trong audit này.
+- **Không đổi default config:** `docker-compose.yml` vẫn `v1.4` + PL1. Nếu muốn
+  promote artifact OOF hoặc đổi PL, cần quyết định riêng của chủ đồ án.
+
+## 4. Kiểm tra không phá locked evidence
+
+| Đối tượng | Giá trị sau audit | Kết luận |
+|---|---|---|
+| `/health` | `lr-tfidf-3cls-1.4` | đúng serve hiện tại |
+| CRS `BLOCKING_PARANOIA` | `1` | đã khôi phục sau runner để PL3 |
+| `waf-ml/artifacts/v1.4/model.joblib` | `ba2b8d8ff1008db4e394c769a8710c10c131ca1027266a38517248fb7da2c54c` | khớp bảng gốc |
+| locked RUN-A | `72d43c4dbab93f0018123d0d5bb2fc7fe39204f52cce2bf2b550b82e36ddbaa5` | khớp `v1.4-promotion-20261201.md` |
+| locked RUN-B | `936b863ae133b38f8fae9c0d51e4f746eb9baf2584d092f069d4771c658620d6` | khớp `v1.4-promotion-20261201.md` |
+| `dataset/bypass/*/cases.json` | không có diff | corpus 37-case không đổi |
+| `git log -1` | `8af05bf` | không commit/push trong audit |

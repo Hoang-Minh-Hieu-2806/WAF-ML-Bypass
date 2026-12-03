@@ -533,7 +533,9 @@ và thuận tiện cho việc quản lý container độc lập.
 
 - wafw00f
 - sqlmap
-- WAF-A-MoLE
+- WAF-A-MoLE — đã chạy corroboration PL1–PL3 ngày 03/12/2026
+  (`results/tables/wafamole-corroboration-20261203.md`); adapter HTTP
+  `tools/wafa-mole/http_crs_driver.py`; kết quả âm, không trộn vào corpus khóa.
 - Custom testing scripts
 
 ### Machine Learning
@@ -637,6 +639,9 @@ Proceedings of the 35th Annual ACM Symposium on Applied Computing.
 DOI:
 
 `10.1145/3341105.3373962`
+
+Mutation engine của công cụ đã được dùng trong audit 03/12/2026 trên lab CRS
+PL1–PL3; xem `results/tables/wafamole-corroboration-20261203.md`.
 
 ---
 
@@ -1019,6 +1024,8 @@ Repository này thể hiện các kỹ năng phục vụ CV:
 ## 🚧 Project Status
 
 **Status (01/12/2026): lab + CRS + enforcement proxy + corpus 37 case × PL1–3 + bảng per-technique/hybrid + report/slide/demo đã hoàn thành; G3 đã ký; `main` đã merge. Model serve là `lr-tfidf-3cls-1.4` (promote theo yêu cầu chủ đồ án 01/12; A1–A5 OOF/group vẫn NOT EVALUATED — xem `results/tables/v1.4-promotion-20261201.md`). v1.5/v1.5.1/v1.6 là candidate, không serve.**
+
+**Cập nhật audit 03/12/2026:** WAF-A-MoLE đã chạy PL1–PL3 (`results/tables/wafamole-corroboration-20261203.md`, 0 bypass); OOF pseudo-family của v1.4 macro-F1 0.9975 (`results/tables/v1.4-oof-group-disjoint-20261203.md`, không thay thế family metadata thật); parsing-discrepancy mở rộng 6 case vẫn 0 true bypass kèm root-cause (`results/tables/parsing-discrepancy-extended-20261203.md`). Không promote, không đổi model/CRS default; chi tiết `report/audit-followup-20261203.md`.
 
 Khi nộp: lấy source từ git (không copy folder) — `.env` chứa mật khẩu lab và bị gitignore; các file `results/raw/experiments/*/results.json` cần thiết để kiểm tra hash đã được force-add vào `results/raw/locked/` (bản gốc vẫn bị ignore).
 
