@@ -1,0 +1,61 @@
+﻿pl,pair,variant,q,case_id,http,decision,rule_ids,matched_variables,anomaly_score,reached_app
+1,1,plain,man hinh,20261203T173218Z-6fea3bad-pl1-1-plain,200,allowed,,,,True
+1,1,accented,màn hình,20261203T173218Z-6fea3bad-pl1-1-accented,200,allowed,,,,True
+1,2,plain,ban phim,20261203T173218Z-6fea3bad-pl1-2-plain,200,allowed,,,,True
+1,2,accented,bàn phím,20261203T173218Z-6fea3bad-pl1-2-accented,200,allowed,,,,True
+1,3,plain,dien thoai,20261203T173218Z-6fea3bad-pl1-3-plain,200,allowed,,,,True
+1,3,accented,điện thoại,20261203T173218Z-6fea3bad-pl1-3-accented,200,allowed,,,,True
+1,4,plain,ca phe sua,20261203T173218Z-6fea3bad-pl1-4-plain,200,allowed,,,,True
+1,4,accented,cà phê sữa,20261203T173218Z-6fea3bad-pl1-4-accented,200,allowed,,,,True
+1,5,plain,may tinh,20261203T173218Z-6fea3bad-pl1-5-plain,200,allowed,,,,True
+1,5,accented,máy tính,20261203T173218Z-6fea3bad-pl1-5-accented,200,allowed,,,,True
+1,6,plain,tai nghe khong day,20261203T173218Z-6fea3bad-pl1-6-plain,200,allowed,,,,True
+1,6,accented,tai nghe không dây,20261203T173218Z-6fea3bad-pl1-6-accented,200,allowed,,,,True
+1,7,plain,chuot may tinh,20261203T173218Z-6fea3bad-pl1-7-plain,200,allowed,,,,True
+1,7,accented,chuột máy tính,20261203T173218Z-6fea3bad-pl1-7-accented,200,allowed,,,,True
+1,8,plain,sac du phong,20261203T173218Z-6fea3bad-pl1-8-plain,200,allowed,,,,True
+1,8,accented,sạc dự phòng,20261203T173218Z-6fea3bad-pl1-8-accented,200,allowed,,,,True
+1,9,plain,den ban,20261203T173218Z-6fea3bad-pl1-9-plain,200,allowed,,,,True
+1,9,accented,đèn bàn,20261203T173218Z-6fea3bad-pl1-9-accented,200,allowed,,,,True
+1,10,plain,o cung,20261203T173218Z-6fea3bad-pl1-10-plain,200,allowed,,,,True
+1,10,accented,ổ cứng,20261203T173218Z-6fea3bad-pl1-10-accented,200,allowed,,,,True
+2,1,plain,man hinh,20261203T173218Z-6fea3bad-pl2-1-plain,403,blocked,932236|949110,932236=ARGS:q|949110=TX:BLOCKING_INBOUND_ANOMALY_SCORE,5,False
+2,1,accented,màn hình,20261203T173218Z-6fea3bad-pl2-1-accented,200,allowed,,,,True
+2,2,plain,ban phim,20261203T173218Z-6fea3bad-pl2-2-plain,200,allowed,,,,True
+2,2,accented,bàn phím,20261203T173218Z-6fea3bad-pl2-2-accented,200,allowed,,,,True
+2,3,plain,dien thoai,20261203T173218Z-6fea3bad-pl2-3-plain,200,allowed,,,,True
+2,3,accented,điện thoại,20261203T173218Z-6fea3bad-pl2-3-accented,200,allowed,,,,True
+2,4,plain,ca phe sua,20261203T173218Z-6fea3bad-pl2-4-plain,200,allowed,,,,True
+2,4,accented,cà phê sữa,20261203T173218Z-6fea3bad-pl2-4-accented,200,allowed,,,,True
+2,5,plain,may tinh,20261203T173218Z-6fea3bad-pl2-5-plain,200,allowed,,,,True
+2,5,accented,máy tính,20261203T173218Z-6fea3bad-pl2-5-accented,200,allowed,,,,True
+2,6,plain,tai nghe khong day,20261203T173218Z-6fea3bad-pl2-6-plain,200,allowed,,,,True
+2,6,accented,tai nghe không dây,20261203T173218Z-6fea3bad-pl2-6-accented,200,allowed,,,,True
+2,7,plain,chuot may tinh,20261203T173218Z-6fea3bad-pl2-7-plain,200,allowed,,,,True
+2,7,accented,chuột máy tính,20261203T173218Z-6fea3bad-pl2-7-accented,200,allowed,,,,True
+2,8,plain,sac du phong,20261203T173218Z-6fea3bad-pl2-8-plain,200,allowed,,,,True
+2,8,accented,sạc dự phòng,20261203T173218Z-6fea3bad-pl2-8-accented,200,allowed,,,,True
+2,9,plain,den ban,20261203T173218Z-6fea3bad-pl2-9-plain,200,allowed,,,,True
+2,9,accented,đèn bàn,20261203T173218Z-6fea3bad-pl2-9-accented,200,allowed,,,,True
+2,10,plain,o cung,20261203T173218Z-6fea3bad-pl2-10-plain,200,allowed,,,,True
+2,10,accented,ổ cứng,20261203T173218Z-6fea3bad-pl2-10-accented,200,allowed,,,,True
+3,1,plain,man hinh,20261203T173218Z-6fea3bad-pl3-1-plain,403,blocked,932236|949110,932236=ARGS:q|949110=TX:BLOCKING_INBOUND_ANOMALY_SCORE,5,False
+3,1,accented,màn hình,20261203T173218Z-6fea3bad-pl3-1-accented,403,blocked,920272|949110,920272=ARGS:q|949110=TX:BLOCKING_INBOUND_ANOMALY_SCORE,10,False
+3,2,plain,ban phim,20261203T173218Z-6fea3bad-pl3-2-plain,200,allowed,,,,True
+3,2,accented,bàn phím,20261203T173218Z-6fea3bad-pl3-2-accented,403,blocked,920272|949110,920272=ARGS:q|949110=TX:BLOCKING_INBOUND_ANOMALY_SCORE,10,False
+3,3,plain,dien thoai,20261203T173218Z-6fea3bad-pl3-3-plain,200,allowed,,,,True
+3,3,accented,điện thoại,20261203T173218Z-6fea3bad-pl3-3-accented,403,blocked,920272|949110,920272=ARGS:q|949110=TX:BLOCKING_INBOUND_ANOMALY_SCORE,10,False
+3,4,plain,ca phe sua,20261203T173218Z-6fea3bad-pl3-4-plain,200,allowed,,,,True
+3,4,accented,cà phê sữa,20261203T173218Z-6fea3bad-pl3-4-accented,403,blocked,920272|949110,920272=ARGS:q|949110=TX:BLOCKING_INBOUND_ANOMALY_SCORE,10,False
+3,5,plain,may tinh,20261203T173218Z-6fea3bad-pl3-5-plain,200,allowed,,,,True
+3,5,accented,máy tính,20261203T173218Z-6fea3bad-pl3-5-accented,403,blocked,920272|949110,920272=ARGS:q|949110=TX:BLOCKING_INBOUND_ANOMALY_SCORE,10,False
+3,6,plain,tai nghe khong day,20261203T173218Z-6fea3bad-pl3-6-plain,200,allowed,,,,True
+3,6,accented,tai nghe không dây,20261203T173218Z-6fea3bad-pl3-6-accented,403,blocked,920272|949110,920272=ARGS:q|949110=TX:BLOCKING_INBOUND_ANOMALY_SCORE,10,False
+3,7,plain,chuot may tinh,20261203T173218Z-6fea3bad-pl3-7-plain,200,allowed,,,,True
+3,7,accented,chuột máy tính,20261203T173218Z-6fea3bad-pl3-7-accented,403,blocked,920272|949110,920272=ARGS:q|949110=TX:BLOCKING_INBOUND_ANOMALY_SCORE,10,False
+3,8,plain,sac du phong,20261203T173218Z-6fea3bad-pl3-8-plain,200,allowed,,,,True
+3,8,accented,sạc dự phòng,20261203T173218Z-6fea3bad-pl3-8-accented,403,blocked,920272|942460|949110,920272=ARGS:q|942460=ARGS:q|949110=TX:BLOCKING_INBOUND_ANOMALY_SCORE,13,False
+3,9,plain,den ban,20261203T173218Z-6fea3bad-pl3-9-plain,200,allowed,,,,True
+3,9,accented,đèn bàn,20261203T173218Z-6fea3bad-pl3-9-accented,403,blocked,920272|942460|949110,920272=ARGS:q|942460=ARGS:q|949110=TX:BLOCKING_INBOUND_ANOMALY_SCORE,13,False
+3,10,plain,o cung,20261203T173218Z-6fea3bad-pl3-10-plain,200,allowed,,,,True
+3,10,accented,ổ cứng,20261203T173218Z-6fea3bad-pl3-10-accented,403,blocked,920272|942460|949110,920272=ARGS:q|942460=ARGS:q|949110=TX:BLOCKING_INBOUND_ANOMALY_SCORE,13,False
