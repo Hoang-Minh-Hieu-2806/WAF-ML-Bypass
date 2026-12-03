@@ -105,7 +105,7 @@ parsing-discrepancy 4 (tổng 22/PL).
 |---|---|---|
 | Bypass `hpp-mal-004` | Cho qua ở PL1–2, chặn ở PL3 (403; `921180`, `932350`, `949110`) | Cho qua ở mọi PL — attack score 0.276 (v1.1) / 0.250 (v1.4) < threshold 0.5 |
 | Benign FP trong corpus | PL1: 0/15; PL2: 1/15 (rule `932350` match **tên tham số** `id`, trùng tên lệnh Unix); PL3: 10/15 | 0/15 trên corpus |
-| Điểm mạnh | Chặn ch crisp các family trong rule set | Chặn tốt family đã học trong tập train |
+| Điểm mạnh | Chặn chắc các family trong rule set | Chặn tốt family đã học trong tập train |
 | Điểm yếu | Blind spot ngữ nghĩa không có rule mô hình hóa | Yếu với biến thể ngoài phân phối dữ liệu train |
 | Giá trị kết hợp | Lớp chặn trước (hybrid PL3: CRS chặn, ML không bị hỏi) | Lớp chặn sau cho payload signature bỏ lọt |
 

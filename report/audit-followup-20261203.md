@@ -1,8 +1,9 @@
 # Audit follow-up T03 — 03/12/2026
 
-Audit lại từ đầu rồi xử lý 4 gap. Không commit/push; HEAD vẫn `8af05bf`.
-Repo đang ở `main`, worktree có các file mới/sửa để bạn review diff. Lab cuối
-audit: `/health` = `lr-tfidf-3cls-1.4`, CRS `BLOCKING_PARANOIA=1`.
+Audit lại từ đầu rồi xử lý 4 gap. Tại thời điểm audit gốc: HEAD `8af05bf`,
+không commit/push. Batch patch2 sau đó commit local `865d3dc` (xem
+`report/audit-followup-20261203-patch2.md`). Lab cuối audit:
+`/health` = `lr-tfidf-3cls-1.4`, CRS `BLOCKING_PARANOIA=1`.
 
 ## 1. Tóm tắt 4 việc
 
@@ -79,4 +80,15 @@ vì có lợi cho verify hash, không xóa.
 | locked RUN-A | `72d43c4dbab93f0018123d0d5bb2fc7fe39204f52cce2bf2b550b82e36ddbaa5` | khớp `v1.4-promotion-20261201.md` |
 | locked RUN-B | `936b863ae133b38f8fae9c0d51e4f746eb9baf2584d092f069d4771c658620d6` | khớp `v1.4-promotion-20261201.md` |
 | `dataset/bypass/*/cases.json` | không có diff | corpus 37-case không đổi |
-| `git log -1` | `8af05bf` | không commit/push trong audit |
+| `git log -1` | `8af05bf` | không commit/push trong audit gốc |
+
+## 5. Fresh-clone smoke test (2026-12-04)
+
+**Kết quả: FAIL ở bước build** — theo yêu cầu dừng lại, không sửa code/dataset để “cho qua”.
+
+- Clone: `C:\Users\HOANGM~1\AppData\Local\Temp\opencode\t03-fresh-865d3dc`, checkout `865d3dc`, worktree sạch. Đã xóa thư mục clone sau khi test.
+- Lần 1: `docker compose up` fail vì fresh clone không có `.env` (file được gitignore). Theo `docs/quickstart-lab.md:8-14`, copy `.env` local vào clone (không commit, không log giá trị) rồi thử lại.
+- Lần 2: `docker compose up -d --build --wait` fail: `target waf-ml: failed to solve: failed to compute cache key ... "/dataset/raw/httpparamsdataset": not found`. Dataset HttpParams là raw input bị gitignore; Dockerfile `COPY dataset/raw/httpparamsdataset` không build được từ clean clone.
+- Vì build fail, không có kết quả `/health` hay benign/SQLi từ clone. Không tự copy raw dataset vào clone để làm pass.
+- Working copy lab đã khôi phục: 4 service healthy, `/health` = `lr-tfidf-3cls-1.4`, CRS PL1.
+- Kết luận: đây là rủi ro tái lập của repo (thiếu raw source không track), không phải lỗi serve. Cần chủ đồ án quyết định có đính kèm raw source hay không; không tự ý thêm vào repo.
