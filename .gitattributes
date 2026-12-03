@@ -1,1 +1,2 @@
 docker/waf-crs/*.sh text eol=lf
+results/raw/parsing-discrepancy-extended/** -text

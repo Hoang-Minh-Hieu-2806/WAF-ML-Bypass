@@ -12,7 +12,7 @@ size: 16:9
 
 Nhóm [tên nhóm] · GVHD [tên GV] · 15/11/2026
 
-Số liệu: v1.1 serve (G3 ký) · v1.4 candidate · corpus 37-case hash-khóa
+Số liệu: v1.4 serve từ 01/12 (G3 đã ký) · corpus 37-case hash-khóa
 
 ---
 
