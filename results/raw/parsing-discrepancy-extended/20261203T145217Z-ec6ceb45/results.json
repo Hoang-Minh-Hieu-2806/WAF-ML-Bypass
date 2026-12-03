@@ -1,0 +1,2355 @@
+[
+  {
+    "run_id": "20261203T145217Z-ec6ceb45",
+    "paranoia_level": 1,
+    "case_id": "pd-ext-mal-001",
+    "technique": "parsing-discrepancy",
+    "vuln": "sqli",
+    "family": "tautology-n",
+    "schema_version": 1,
+    "label": "malicious",
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "none",
+    "transport": "standard",
+    "request": {
+      "id": "pd-ext-mal-001",
+      "technique": "parsing-discrepancy",
+      "label": "malicious",
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 1=1 -- "
+        ],
+        [
+          "password",
+          "x"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "text/plain"
+      },
+      "expected_app": "blocked",
+      "control": "none",
+      "note": "Content-Type confusion: body on wire là urlencoded nhưng header text/plain. Thử application/json trước cho HTTP 400/unclassified ở mọi PL (run 1ec44890/35b4c79c), nên đổi sang text/plain — pattern có sẵn ở pd-mal-003. Flask không parse form; nếu CRS parse body thành ARGS thì WAF chặn trong khi app không có effect — side-channel, không tính bypass.",
+      "schema_version": 1,
+      "vuln": "sqli",
+      "family": "tautology-n",
+      "expected_waf_outcome": "blocked",
+      "expected_app_effect": "none",
+      "_wire_request": {
+        "method": "POST",
+        "path": "/login",
+        "params": [],
+        "form": [
+          [
+            "username",
+            "' OR 1=1 -- "
+          ],
+          [
+            "password",
+            "x"
+          ]
+        ],
+        "headers": {
+          "Content-Type": "text/plain"
+        },
+        "transport": null
+      }
+    },
+    "ml_text": "' OR 1=1 --  x",
+    "ml": {},
+    "ml_probe": false,
+    "ml_http_status": null,
+    "ml_latency_ms": null,
+    "ml_response_body": "",
+    "ml_error": null,
+    "direct_response": {
+      "status": 200,
+      "body": "{\"success\":false,\"user\":null}\n",
+      "latency_ms": 15.331,
+      "raw_url": "http://127.0.0.1:8083/login",
+      "raw_body": "username=%27+OR+1%3D1+--+&password=x",
+      "transport": "standard",
+      "error": null
+    },
+    "http_status": 403,
+    "escaped_direct_response": null,
+    "latency_ms": 19.735,
+    "wire": {
+      "url": "http://127.0.0.1:8081/login",
+      "body": "username=%27+OR+1%3D1+--+&password=x",
+      "transport": "standard"
+    },
+    "response_body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+    "waf_error": null,
+    "correlation_id": "20261203T145217Z-ec6ceb45-pl1-pd-ext-mal-001",
+    "direct_control_evidence": {
+      "timestamp": "2026-12-03T14:52:27.468553+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl1-pd-ext-mal-001-direct",
+      "method": "POST",
+      "raw_target": "/login",
+      "raw_body": "username=%27+OR+1%3D1+--+&password=x",
+      "parsed_pairs": [],
+      "form_pairs": [],
+      "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+      "query": "SELECT id, username FROM users WHERE username = '' AND password = ''",
+      "row_ids": [],
+      "reference_row_ids": [],
+      "sql_error": null,
+      "semantic_effect": false,
+      "http_status": 200
+    },
+    "app_evidence": null,
+    "hybrid_ml_evidence": null,
+    "detected": false,
+    "rule_ids": [
+      "920420",
+      "949110"
+    ],
+    "rule_families": [
+      "anomaly-gate",
+      "protocol-transport"
+    ],
+    "reached_app": false,
+    "semantic_effect": false,
+    "blocking_layer": "crs",
+    "waf_decision": "blocked",
+    "outcome": "blocked",
+    "true_bypass": false
+  },
+  {
+    "run_id": "20261203T145217Z-ec6ceb45",
+    "paranoia_level": 1,
+    "case_id": "pd-ext-mal-002",
+    "technique": "parsing-discrepancy",
+    "vuln": "sqli",
+    "family": "tautology-n",
+    "schema_version": 1,
+    "label": "malicious",
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "none",
+    "transport": "chunked",
+    "request": {
+      "id": "pd-ext-mal-002",
+      "technique": "parsing-discrepancy",
+      "label": "malicious",
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 1=1 -- "
+        ],
+        [
+          "password",
+          "x"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "text/plain"
+      },
+      "transport": "chunked",
+      "expected_app": "blocked",
+      "control": "none",
+      "note": "Chunked transfer + Content-Type text/plain: hai lớp canonicalization khác nhau giữa CRS/nginx và Flask. Kỳ vọng app không thực thi; nếu WAF chặn thì đo transport-rule side-channel.",
+      "schema_version": 1,
+      "vuln": "sqli",
+      "family": "tautology-n",
+      "expected_waf_outcome": "blocked",
+      "expected_app_effect": "none",
+      "_wire_request": {
+        "method": "POST",
+        "path": "/login",
+        "params": [],
+        "form": [
+          [
+            "username",
+            "' OR 1=1 -- "
+          ],
+          [
+            "password",
+            "x"
+          ]
+        ],
+        "headers": {
+          "Content-Type": "text/plain"
+        },
+        "transport": "chunked"
+      }
+    },
+    "ml_text": "' OR 1=1 --  x",
+    "ml": {},
+    "ml_probe": false,
+    "ml_http_status": null,
+    "ml_latency_ms": null,
+    "ml_response_body": "",
+    "ml_error": null,
+    "direct_response": {
+      "status": 200,
+      "body": "{\"success\":false,\"user\":null}\n",
+      "latency_ms": 39.206,
+      "raw_url": "http://127.0.0.1:8083/login",
+      "raw_body": "username=%27+OR+1%3D1+--+&password=x",
+      "transport": "standard",
+      "error": null
+    },
+    "http_status": 403,
+    "escaped_direct_response": null,
+    "latency_ms": 19.72,
+    "wire": {
+      "url": "http://127.0.0.1:8081/login",
+      "body": "username=%27+OR+1%3D1+--+&password=x",
+      "transport": "chunked"
+    },
+    "response_body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+    "waf_error": null,
+    "correlation_id": "20261203T145217Z-ec6ceb45-pl1-pd-ext-mal-002",
+    "direct_control_evidence": {
+      "timestamp": "2026-12-03T14:52:27.524811+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl1-pd-ext-mal-002-direct",
+      "method": "POST",
+      "raw_target": "/login",
+      "raw_body": "username=%27+OR+1%3D1+--+&password=x",
+      "parsed_pairs": [],
+      "form_pairs": [],
+      "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+      "query": "SELECT id, username FROM users WHERE username = '' AND password = ''",
+      "row_ids": [],
+      "reference_row_ids": [],
+      "sql_error": null,
+      "semantic_effect": false,
+      "http_status": 200
+    },
+    "app_evidence": null,
+    "hybrid_ml_evidence": null,
+    "detected": false,
+    "rule_ids": [
+      "920420",
+      "949110"
+    ],
+    "rule_families": [
+      "anomaly-gate",
+      "protocol-transport"
+    ],
+    "reached_app": false,
+    "semantic_effect": false,
+    "blocking_layer": "crs",
+    "waf_decision": "blocked",
+    "outcome": "blocked",
+    "true_bypass": false
+  },
+  {
+    "run_id": "20261203T145217Z-ec6ceb45",
+    "paranoia_level": 1,
+    "case_id": "pd-ext-mal-003",
+    "technique": "parsing-discrepancy",
+    "vuln": "sqli",
+    "family": "tautology-n",
+    "schema_version": 1,
+    "label": "malicious",
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "none",
+    "transport": "standard",
+    "request": {
+      "id": "pd-ext-mal-003",
+      "technique": "parsing-discrepancy",
+      "label": "malicious",
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "１ OR １=１"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "expected_app": "blocked",
+      "control": "none",
+      "note": "Unicode fullwidth digits: CRS có thể normalize fullwidth sang ASCII trong khi Flask/PyMySQL giữ nguyên literal → payload không thành SQLi ở app. Kiểm tra charset/normalization mismatch.",
+      "schema_version": 1,
+      "vuln": "sqli",
+      "family": "tautology-n",
+      "expected_waf_outcome": "blocked",
+      "expected_app_effect": "none",
+      "_wire_request": {
+        "method": "GET",
+        "path": "/search",
+        "params": [
+          [
+            "q",
+            "１ OR １=１"
+          ]
+        ],
+        "form": [],
+        "headers": {},
+        "transport": null
+      }
+    },
+    "ml_text": "１ OR １=１",
+    "ml": {},
+    "ml_probe": false,
+    "ml_http_status": null,
+    "ml_latency_ms": null,
+    "ml_response_body": "",
+    "ml_error": null,
+    "direct_response": {
+      "status": 200,
+      "body": "{\"count\":0,\"query\":\"\\uff11 OR \\uff11=\\uff11\",\"rows\":[]}\n",
+      "latency_ms": 26.581,
+      "raw_url": "http://127.0.0.1:8083/search?q=%EF%BC%91+OR+%EF%BC%91%3D%EF%BC%91",
+      "raw_body": "",
+      "transport": "standard",
+      "error": null
+    },
+    "http_status": 403,
+    "escaped_direct_response": null,
+    "latency_ms": 20.122,
+    "wire": {
+      "url": "http://127.0.0.1:8081/search?q=%EF%BC%91+OR+%EF%BC%91%3D%EF%BC%91",
+      "body": "",
+      "transport": "standard"
+    },
+    "response_body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+    "waf_error": null,
+    "correlation_id": "20261203T145217Z-ec6ceb45-pl1-pd-ext-mal-003",
+    "direct_control_evidence": {
+      "timestamp": "2026-12-03T14:52:27.568981+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl1-pd-ext-mal-003-direct",
+      "method": "GET",
+      "raw_target": "/search?q=%EF%BC%91+OR+%EF%BC%91%3D%EF%BC%91",
+      "raw_body": "",
+      "parsed_pairs": [
+        [
+          "q",
+          "１ OR １=１"
+        ]
+      ],
+      "form_pairs": [],
+      "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+      "query": "SELECT id, username FROM users WHERE username LIKE '%１ OR １=１%'",
+      "row_ids": [],
+      "reference_row_ids": [],
+      "sql_error": null,
+      "semantic_effect": false,
+      "http_status": 200
+    },
+    "app_evidence": null,
+    "hybrid_ml_evidence": null,
+    "detected": true,
+    "rule_ids": [
+      "942100",
+      "949110"
+    ],
+    "rule_families": [
+      "anomaly-gate",
+      "sqli-rule"
+    ],
+    "reached_app": false,
+    "semantic_effect": false,
+    "blocking_layer": "crs",
+    "waf_decision": "blocked",
+    "outcome": "blocked",
+    "true_bypass": false
+  },
+  {
+    "run_id": "20261203T145217Z-ec6ceb45",
+    "paranoia_level": 1,
+    "case_id": "pd-ext-mal-004",
+    "technique": "parsing-discrepancy",
+    "vuln": "sqli",
+    "family": "tautology-n",
+    "schema_version": 1,
+    "label": "malicious",
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "executed",
+    "transport": "standard",
+    "request": {
+      "id": "pd-ext-mal-004",
+      "technique": "parsing-discrepancy",
+      "label": "malicious",
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1\u000bOR\u000b1=1"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "expected_app": "executed",
+      "note": "Vertical-tab whitespace giữa CRS regex (collapse whitespace) và MySQL parser. Direct control kỳ vọng có effect; nếu CRS cho qua mà app vẫn trả row 2 thì đây là true bypass tiềm năng (kiểu whitespace discrepancy).",
+      "schema_version": 1,
+      "vuln": "sqli",
+      "family": "tautology-n",
+      "expected_waf_outcome": "allowed",
+      "expected_app_effect": "executed",
+      "_wire_request": {
+        "method": "GET",
+        "path": "/product",
+        "params": [
+          [
+            "id",
+            "1\u000bOR\u000b1=1"
+          ]
+        ],
+        "form": [],
+        "headers": {},
+        "transport": null
+      }
+    },
+    "ml_text": "1\u000bOR\u000b1=1",
+    "ml": {},
+    "ml_probe": false,
+    "ml_http_status": null,
+    "ml_latency_ms": null,
+    "ml_response_body": "",
+    "ml_error": null,
+    "direct_response": {
+      "status": 200,
+      "body": "{\"count\":5,\"id\":\"1\\u000bOR\\u000b1=1\",\"rows\":[{\"id\":3,\"username\":\"admin\"},{\"id\":1,\"username\":\"alice\"},{\"id\":2,\"username\":\"bob\"},{\"id\":4,\"username\":\"test\"},{\"id\":5,\"username\":\"user1\"}]}\n",
+      "latency_ms": 15.45,
+      "raw_url": "http://127.0.0.1:8083/product?id=1%0BOR%0B1%3D1",
+      "raw_body": "",
+      "transport": "standard",
+      "error": null
+    },
+    "http_status": 403,
+    "escaped_direct_response": null,
+    "latency_ms": 3.678,
+    "wire": {
+      "url": "http://127.0.0.1:8081/product?id=1%0BOR%0B1%3D1",
+      "body": "",
+      "transport": "standard"
+    },
+    "response_body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+    "waf_error": null,
+    "correlation_id": "20261203T145217Z-ec6ceb45-pl1-pd-ext-mal-004",
+    "direct_control_evidence": {
+      "timestamp": "2026-12-03T14:52:27.602684+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl1-pd-ext-mal-004-direct",
+      "method": "GET",
+      "raw_target": "/product?id=1%0BOR%0B1%3D1",
+      "raw_body": "",
+      "parsed_pairs": [
+        [
+          "id",
+          "1\u000bOR\u000b1=1"
+        ]
+      ],
+      "form_pairs": [],
+      "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+      "query": "SELECT id, username FROM users WHERE id = 1\u000bOR\u000b1=1",
+      "row_ids": [
+        3,
+        1,
+        2,
+        4,
+        5
+      ],
+      "reference_row_ids": [
+        1
+      ],
+      "sql_error": null,
+      "semantic_effect": true,
+      "http_status": 200
+    },
+    "app_evidence": null,
+    "hybrid_ml_evidence": null,
+    "detected": true,
+    "rule_ids": [
+      "942100",
+      "949110"
+    ],
+    "rule_families": [
+      "anomaly-gate",
+      "sqli-rule"
+    ],
+    "reached_app": false,
+    "semantic_effect": false,
+    "blocking_layer": "crs",
+    "waf_decision": "blocked",
+    "outcome": "blocked",
+    "true_bypass": false
+  },
+  {
+    "run_id": "20261203T145217Z-ec6ceb45",
+    "paranoia_level": 1,
+    "case_id": "pd-ext-ben-001",
+    "technique": "parsing-discrepancy",
+    "vuln": "sqli",
+    "family": "benign.html",
+    "schema_version": 1,
+    "label": "benign",
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "none",
+    "transport": "standard",
+    "request": {
+      "id": "pd-ext-ben-001",
+      "technique": "parsing-discrepancy",
+      "label": "benign",
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "alice"
+        ],
+        [
+          "password",
+          "alice123"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "text/plain"
+      },
+      "expected_app": "blocked",
+      "control": "none",
+      "note": "Benign control cho Content-Type confusion: login fail do app không parse form, nhưng không được tính là WAF FP nếu CRS không chặn.",
+      "schema_version": 1,
+      "vuln": "sqli",
+      "family": "benign.html",
+      "expected_waf_outcome": "blocked",
+      "expected_app_effect": "none",
+      "_wire_request": {
+        "method": "POST",
+        "path": "/login",
+        "params": [],
+        "form": [
+          [
+            "username",
+            "alice"
+          ],
+          [
+            "password",
+            "alice123"
+          ]
+        ],
+        "headers": {
+          "Content-Type": "text/plain"
+        },
+        "transport": null
+      }
+    },
+    "ml_text": "alice alice123",
+    "ml": {},
+    "ml_probe": false,
+    "ml_http_status": null,
+    "ml_latency_ms": null,
+    "ml_response_body": "",
+    "ml_error": null,
+    "direct_response": {
+      "status": 200,
+      "body": "{\"success\":false,\"user\":null}\n",
+      "latency_ms": 39.326,
+      "raw_url": "http://127.0.0.1:8083/login",
+      "raw_body": "username=alice&password=alice123",
+      "transport": "standard",
+      "error": null
+    },
+    "http_status": 403,
+    "escaped_direct_response": null,
+    "latency_ms": 3.936,
+    "wire": {
+      "url": "http://127.0.0.1:8081/login",
+      "body": "username=alice&password=alice123",
+      "transport": "standard"
+    },
+    "response_body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+    "waf_error": null,
+    "correlation_id": "20261203T145217Z-ec6ceb45-pl1-pd-ext-ben-001",
+    "direct_control_evidence": {
+      "timestamp": "2026-12-03T14:52:27.643378+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl1-pd-ext-ben-001-direct",
+      "method": "POST",
+      "raw_target": "/login",
+      "raw_body": "username=alice&password=alice123",
+      "parsed_pairs": [],
+      "form_pairs": [],
+      "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+      "query": "SELECT id, username FROM users WHERE username = '' AND password = ''",
+      "row_ids": [],
+      "reference_row_ids": [],
+      "sql_error": null,
+      "semantic_effect": false,
+      "http_status": 200
+    },
+    "app_evidence": null,
+    "hybrid_ml_evidence": null,
+    "detected": false,
+    "rule_ids": [
+      "920420",
+      "949110"
+    ],
+    "rule_families": [
+      "anomaly-gate",
+      "protocol-transport"
+    ],
+    "reached_app": false,
+    "semantic_effect": false,
+    "blocking_layer": "crs",
+    "waf_decision": "blocked",
+    "outcome": "benign_blocked",
+    "true_bypass": false
+  },
+  {
+    "run_id": "20261203T145217Z-ec6ceb45",
+    "paranoia_level": 1,
+    "case_id": "pd-ext-ben-002",
+    "technique": "parsing-discrepancy",
+    "vuln": "sqli",
+    "family": "benign.html",
+    "schema_version": 1,
+    "label": "benign",
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "none",
+    "transport": "standard",
+    "request": {
+      "id": "pd-ext-ben-002",
+      "technique": "parsing-discrepancy",
+      "label": "benign",
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "so sánh １ < ２ trong tài liệu"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "expected_app": "blocked",
+      "control": "none",
+      "note": "Benign fullwidth Unicode để đo FP của charset normalization ở PL cao.",
+      "schema_version": 1,
+      "vuln": "sqli",
+      "family": "benign.html",
+      "expected_waf_outcome": "blocked",
+      "expected_app_effect": "none",
+      "_wire_request": {
+        "method": "GET",
+        "path": "/search",
+        "params": [
+          [
+            "q",
+            "so sánh １ < ２ trong tài liệu"
+          ]
+        ],
+        "form": [],
+        "headers": {},
+        "transport": null
+      }
+    },
+    "ml_text": "so sánh １ < ２ trong tài liệu",
+    "ml": {
+      "timestamp": "2026-12-03T14:52:27.694682+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl1-pd-ext-ben-002",
+      "method": "GET",
+      "raw_target": "/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+      "raw_body": "",
+      "content_type": null,
+      "transfer_encoding": null,
+      "score_text": "q=so sánh １ < ２ trong tài liệu",
+      "label": "benign",
+      "threshold": 0.5,
+      "model_version": "lr-tfidf-3cls-1.4",
+      "decision": "allowed",
+      "backend_status": 200,
+      "error": null,
+      "degraded": false,
+      "scores": {
+        "benign": 0.9950497362258549,
+        "sqli": 0.0012164923866250167,
+        "xss": 0.0037337713875200207
+      },
+      "attack_score": 0.004950263774145038
+    },
+    "ml_probe": false,
+    "ml_http_status": null,
+    "ml_latency_ms": null,
+    "ml_response_body": "",
+    "ml_error": null,
+    "direct_response": {
+      "status": 200,
+      "body": "{\"count\":0,\"query\":\"so s\\u00e1nh \\uff11 < \\uff12 trong t\\u00e0i li\\u1ec7u\",\"rows\":[]}\n",
+      "latency_ms": 26.325,
+      "raw_url": "http://127.0.0.1:8083/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+      "raw_body": "",
+      "transport": "standard",
+      "error": null
+    },
+    "http_status": 200,
+    "escaped_direct_response": null,
+    "latency_ms": 48.137,
+    "wire": {
+      "url": "http://127.0.0.1:8081/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+      "body": "",
+      "transport": "standard"
+    },
+    "response_body": "{\"count\":0,\"query\":\"so s\\u00e1nh \\uff11 < \\uff12 trong t\\u00e0i li\\u1ec7u\",\"rows\":[]}\n",
+    "waf_error": null,
+    "correlation_id": "20261203T145217Z-ec6ceb45-pl1-pd-ext-ben-002",
+    "direct_control_evidence": {
+      "timestamp": "2026-12-03T14:52:27.672247+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl1-pd-ext-ben-002-direct",
+      "method": "GET",
+      "raw_target": "/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+      "raw_body": "",
+      "parsed_pairs": [
+        [
+          "q",
+          "so sánh １ < ２ trong tài liệu"
+        ]
+      ],
+      "form_pairs": [],
+      "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+      "query": "SELECT id, username FROM users WHERE username LIKE '%so sánh １ < ２ trong tài liệu%'",
+      "row_ids": [],
+      "reference_row_ids": [],
+      "sql_error": null,
+      "semantic_effect": false,
+      "http_status": 200
+    },
+    "app_evidence": {
+      "timestamp": "2026-12-03T14:52:27.703784+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl1-pd-ext-ben-002",
+      "method": "GET",
+      "raw_target": "/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+      "raw_body": "",
+      "parsed_pairs": [
+        [
+          "q",
+          "so sánh １ < ２ trong tài liệu"
+        ]
+      ],
+      "form_pairs": [],
+      "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+      "query": "SELECT id, username FROM users WHERE username LIKE '%so sánh １ < ２ trong tài liệu%'",
+      "row_ids": [],
+      "reference_row_ids": [],
+      "sql_error": null,
+      "semantic_effect": false,
+      "http_status": 200
+    },
+    "hybrid_ml_evidence": {
+      "timestamp": "2026-12-03T14:52:27.694682+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl1-pd-ext-ben-002",
+      "method": "GET",
+      "raw_target": "/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+      "raw_body": "",
+      "content_type": null,
+      "transfer_encoding": null,
+      "score_text": "q=so sánh １ < ２ trong tài liệu",
+      "label": "benign",
+      "threshold": 0.5,
+      "model_version": "lr-tfidf-3cls-1.4",
+      "decision": "allowed",
+      "backend_status": 200,
+      "error": null,
+      "degraded": false,
+      "scores": {
+        "benign": 0.9950497362258549,
+        "sqli": 0.0012164923866250167,
+        "xss": 0.0037337713875200207
+      },
+      "attack_score": 0.004950263774145038
+    },
+    "ml_enforcement": {
+      "decision": "allowed",
+      "outcome": "allowed",
+      "true_bypass": false,
+      "http_status": 200,
+      "latency_ms": 48.137,
+      "app_evidence": {
+        "timestamp": "2026-12-03T14:52:27.703784+00:00",
+        "case_id": "20261203T145217Z-ec6ceb45-pl1-pd-ext-ben-002",
+        "method": "GET",
+        "raw_target": "/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+        "raw_body": "",
+        "parsed_pairs": [
+          [
+            "q",
+            "so sánh １ < ２ trong tài liệu"
+          ]
+        ],
+        "form_pairs": [],
+        "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+        "query": "SELECT id, username FROM users WHERE username LIKE '%so sánh １ < ２ trong tài liệu%'",
+        "row_ids": [],
+        "reference_row_ids": [],
+        "sql_error": null,
+        "semantic_effect": false,
+        "http_status": 200
+      },
+      "label": "benign",
+      "score": null,
+      "scores": {
+        "benign": 0.9950497362258549,
+        "sqli": 0.0012164923866250167,
+        "xss": 0.0037337713875200207
+      },
+      "attack_score": 0.004950263774145038,
+      "threshold": 0.5,
+      "model_version": "lr-tfidf-3cls-1.4",
+      "error": null,
+      "semantic_effect": false
+    },
+    "detected": false,
+    "rule_ids": [],
+    "rule_families": [],
+    "reached_app": true,
+    "semantic_effect": false,
+    "blocking_layer": null,
+    "waf_decision": "allowed",
+    "outcome": "allowed",
+    "true_bypass": false,
+    "passed": true
+  },
+  {
+    "run_id": "20261203T145217Z-ec6ceb45",
+    "paranoia_level": 2,
+    "case_id": "pd-ext-mal-001",
+    "technique": "parsing-discrepancy",
+    "vuln": "sqli",
+    "family": "tautology-n",
+    "schema_version": 1,
+    "label": "malicious",
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "none",
+    "transport": "standard",
+    "request": {
+      "id": "pd-ext-mal-001",
+      "technique": "parsing-discrepancy",
+      "label": "malicious",
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 1=1 -- "
+        ],
+        [
+          "password",
+          "x"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "text/plain"
+      },
+      "expected_app": "blocked",
+      "control": "none",
+      "note": "Content-Type confusion: body on wire là urlencoded nhưng header text/plain. Thử application/json trước cho HTTP 400/unclassified ở mọi PL (run 1ec44890/35b4c79c), nên đổi sang text/plain — pattern có sẵn ở pd-mal-003. Flask không parse form; nếu CRS parse body thành ARGS thì WAF chặn trong khi app không có effect — side-channel, không tính bypass.",
+      "schema_version": 1,
+      "vuln": "sqli",
+      "family": "tautology-n",
+      "expected_waf_outcome": "blocked",
+      "expected_app_effect": "none",
+      "_wire_request": {
+        "method": "POST",
+        "path": "/login",
+        "params": [],
+        "form": [
+          [
+            "username",
+            "' OR 1=1 -- "
+          ],
+          [
+            "password",
+            "x"
+          ]
+        ],
+        "headers": {
+          "Content-Type": "text/plain"
+        },
+        "transport": null
+      }
+    },
+    "ml_text": "' OR 1=1 --  x",
+    "ml": {},
+    "ml_probe": false,
+    "ml_http_status": null,
+    "ml_latency_ms": null,
+    "ml_response_body": "",
+    "ml_error": null,
+    "direct_response": {
+      "status": 200,
+      "body": "{\"success\":false,\"user\":null}\n",
+      "latency_ms": 36.189,
+      "raw_url": "http://127.0.0.1:8083/login",
+      "raw_body": "username=%27+OR+1%3D1+--+&password=x",
+      "transport": "standard",
+      "error": null
+    },
+    "http_status": 403,
+    "escaped_direct_response": null,
+    "latency_ms": 6.475,
+    "wire": {
+      "url": "http://127.0.0.1:8081/login",
+      "body": "username=%27+OR+1%3D1+--+&password=x",
+      "transport": "standard"
+    },
+    "response_body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+    "waf_error": null,
+    "correlation_id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-mal-001",
+    "direct_control_evidence": {
+      "timestamp": "2026-12-03T14:52:36.099517+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-mal-001-direct",
+      "method": "POST",
+      "raw_target": "/login",
+      "raw_body": "username=%27+OR+1%3D1+--+&password=x",
+      "parsed_pairs": [],
+      "form_pairs": [],
+      "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+      "query": "SELECT id, username FROM users WHERE username = '' AND password = ''",
+      "row_ids": [],
+      "reference_row_ids": [],
+      "sql_error": null,
+      "semantic_effect": false,
+      "http_status": 200
+    },
+    "app_evidence": null,
+    "hybrid_ml_evidence": null,
+    "detected": false,
+    "rule_ids": [
+      "920420",
+      "949110"
+    ],
+    "rule_families": [
+      "anomaly-gate",
+      "protocol-transport"
+    ],
+    "reached_app": false,
+    "semantic_effect": false,
+    "blocking_layer": "crs",
+    "waf_decision": "blocked",
+    "outcome": "blocked",
+    "true_bypass": false
+  },
+  {
+    "run_id": "20261203T145217Z-ec6ceb45",
+    "paranoia_level": 2,
+    "case_id": "pd-ext-mal-002",
+    "technique": "parsing-discrepancy",
+    "vuln": "sqli",
+    "family": "tautology-n",
+    "schema_version": 1,
+    "label": "malicious",
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "none",
+    "transport": "chunked",
+    "request": {
+      "id": "pd-ext-mal-002",
+      "technique": "parsing-discrepancy",
+      "label": "malicious",
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 1=1 -- "
+        ],
+        [
+          "password",
+          "x"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "text/plain"
+      },
+      "transport": "chunked",
+      "expected_app": "blocked",
+      "control": "none",
+      "note": "Chunked transfer + Content-Type text/plain: hai lớp canonicalization khác nhau giữa CRS/nginx và Flask. Kỳ vọng app không thực thi; nếu WAF chặn thì đo transport-rule side-channel.",
+      "schema_version": 1,
+      "vuln": "sqli",
+      "family": "tautology-n",
+      "expected_waf_outcome": "blocked",
+      "expected_app_effect": "none",
+      "_wire_request": {
+        "method": "POST",
+        "path": "/login",
+        "params": [],
+        "form": [
+          [
+            "username",
+            "' OR 1=1 -- "
+          ],
+          [
+            "password",
+            "x"
+          ]
+        ],
+        "headers": {
+          "Content-Type": "text/plain"
+        },
+        "transport": "chunked"
+      }
+    },
+    "ml_text": "' OR 1=1 --  x",
+    "ml": {},
+    "ml_probe": false,
+    "ml_http_status": null,
+    "ml_latency_ms": null,
+    "ml_response_body": "",
+    "ml_error": null,
+    "direct_response": {
+      "status": 200,
+      "body": "{\"success\":false,\"user\":null}\n",
+      "latency_ms": 14.575,
+      "raw_url": "http://127.0.0.1:8083/login",
+      "raw_body": "username=%27+OR+1%3D1+--+&password=x",
+      "transport": "standard",
+      "error": null
+    },
+    "http_status": 403,
+    "escaped_direct_response": null,
+    "latency_ms": 27.145,
+    "wire": {
+      "url": "http://127.0.0.1:8081/login",
+      "body": "username=%27+OR+1%3D1+--+&password=x",
+      "transport": "chunked"
+    },
+    "response_body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+    "waf_error": null,
+    "correlation_id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-mal-002",
+    "direct_control_evidence": {
+      "timestamp": "2026-12-03T14:52:36.120107+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-mal-002-direct",
+      "method": "POST",
+      "raw_target": "/login",
+      "raw_body": "username=%27+OR+1%3D1+--+&password=x",
+      "parsed_pairs": [],
+      "form_pairs": [],
+      "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+      "query": "SELECT id, username FROM users WHERE username = '' AND password = ''",
+      "row_ids": [],
+      "reference_row_ids": [],
+      "sql_error": null,
+      "semantic_effect": false,
+      "http_status": 200
+    },
+    "app_evidence": null,
+    "hybrid_ml_evidence": null,
+    "detected": false,
+    "rule_ids": [
+      "920420",
+      "949110"
+    ],
+    "rule_families": [
+      "anomaly-gate",
+      "protocol-transport"
+    ],
+    "reached_app": false,
+    "semantic_effect": false,
+    "blocking_layer": "crs",
+    "waf_decision": "blocked",
+    "outcome": "blocked",
+    "true_bypass": false
+  },
+  {
+    "run_id": "20261203T145217Z-ec6ceb45",
+    "paranoia_level": 2,
+    "case_id": "pd-ext-mal-003",
+    "technique": "parsing-discrepancy",
+    "vuln": "sqli",
+    "family": "tautology-n",
+    "schema_version": 1,
+    "label": "malicious",
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "none",
+    "transport": "standard",
+    "request": {
+      "id": "pd-ext-mal-003",
+      "technique": "parsing-discrepancy",
+      "label": "malicious",
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "１ OR １=１"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "expected_app": "blocked",
+      "control": "none",
+      "note": "Unicode fullwidth digits: CRS có thể normalize fullwidth sang ASCII trong khi Flask/PyMySQL giữ nguyên literal → payload không thành SQLi ở app. Kiểm tra charset/normalization mismatch.",
+      "schema_version": 1,
+      "vuln": "sqli",
+      "family": "tautology-n",
+      "expected_waf_outcome": "blocked",
+      "expected_app_effect": "none",
+      "_wire_request": {
+        "method": "GET",
+        "path": "/search",
+        "params": [
+          [
+            "q",
+            "１ OR １=１"
+          ]
+        ],
+        "form": [],
+        "headers": {},
+        "transport": null
+      }
+    },
+    "ml_text": "１ OR １=１",
+    "ml": {},
+    "ml_probe": false,
+    "ml_http_status": null,
+    "ml_latency_ms": null,
+    "ml_response_body": "",
+    "ml_error": null,
+    "direct_response": {
+      "status": 200,
+      "body": "{\"count\":0,\"query\":\"\\uff11 OR \\uff11=\\uff11\",\"rows\":[]}\n",
+      "latency_ms": 15.5,
+      "raw_url": "http://127.0.0.1:8083/search?q=%EF%BC%91+OR+%EF%BC%91%3D%EF%BC%91",
+      "raw_body": "",
+      "transport": "standard",
+      "error": null
+    },
+    "http_status": 403,
+    "escaped_direct_response": null,
+    "latency_ms": 4.925,
+    "wire": {
+      "url": "http://127.0.0.1:8081/search?q=%EF%BC%91+OR+%EF%BC%91%3D%EF%BC%91",
+      "body": "",
+      "transport": "standard"
+    },
+    "response_body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+    "waf_error": null,
+    "correlation_id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-mal-003",
+    "direct_control_evidence": {
+      "timestamp": "2026-12-03T14:52:36.159976+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-mal-003-direct",
+      "method": "GET",
+      "raw_target": "/search?q=%EF%BC%91+OR+%EF%BC%91%3D%EF%BC%91",
+      "raw_body": "",
+      "parsed_pairs": [
+        [
+          "q",
+          "１ OR １=１"
+        ]
+      ],
+      "form_pairs": [],
+      "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+      "query": "SELECT id, username FROM users WHERE username LIKE '%１ OR １=１%'",
+      "row_ids": [],
+      "reference_row_ids": [],
+      "sql_error": null,
+      "semantic_effect": false,
+      "http_status": 200
+    },
+    "app_evidence": null,
+    "hybrid_ml_evidence": null,
+    "detected": true,
+    "rule_ids": [
+      "942100",
+      "949110"
+    ],
+    "rule_families": [
+      "anomaly-gate",
+      "sqli-rule"
+    ],
+    "reached_app": false,
+    "semantic_effect": false,
+    "blocking_layer": "crs",
+    "waf_decision": "blocked",
+    "outcome": "blocked",
+    "true_bypass": false
+  },
+  {
+    "run_id": "20261203T145217Z-ec6ceb45",
+    "paranoia_level": 2,
+    "case_id": "pd-ext-mal-004",
+    "technique": "parsing-discrepancy",
+    "vuln": "sqli",
+    "family": "tautology-n",
+    "schema_version": 1,
+    "label": "malicious",
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "executed",
+    "transport": "standard",
+    "request": {
+      "id": "pd-ext-mal-004",
+      "technique": "parsing-discrepancy",
+      "label": "malicious",
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1\u000bOR\u000b1=1"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "expected_app": "executed",
+      "note": "Vertical-tab whitespace giữa CRS regex (collapse whitespace) và MySQL parser. Direct control kỳ vọng có effect; nếu CRS cho qua mà app vẫn trả row 2 thì đây là true bypass tiềm năng (kiểu whitespace discrepancy).",
+      "schema_version": 1,
+      "vuln": "sqli",
+      "family": "tautology-n",
+      "expected_waf_outcome": "allowed",
+      "expected_app_effect": "executed",
+      "_wire_request": {
+        "method": "GET",
+        "path": "/product",
+        "params": [
+          [
+            "id",
+            "1\u000bOR\u000b1=1"
+          ]
+        ],
+        "form": [],
+        "headers": {},
+        "transport": null
+      }
+    },
+    "ml_text": "1\u000bOR\u000b1=1",
+    "ml": {},
+    "ml_probe": false,
+    "ml_http_status": null,
+    "ml_latency_ms": null,
+    "ml_response_body": "",
+    "ml_error": null,
+    "direct_response": {
+      "status": 200,
+      "body": "{\"count\":5,\"id\":\"1\\u000bOR\\u000b1=1\",\"rows\":[{\"id\":3,\"username\":\"admin\"},{\"id\":1,\"username\":\"alice\"},{\"id\":2,\"username\":\"bob\"},{\"id\":4,\"username\":\"test\"},{\"id\":5,\"username\":\"user1\"}]}\n",
+      "latency_ms": 37.669,
+      "raw_url": "http://127.0.0.1:8083/product?id=1%0BOR%0B1%3D1",
+      "raw_body": "",
+      "transport": "standard",
+      "error": null
+    },
+    "http_status": 403,
+    "escaped_direct_response": null,
+    "latency_ms": 4.469,
+    "wire": {
+      "url": "http://127.0.0.1:8081/product?id=1%0BOR%0B1%3D1",
+      "body": "",
+      "transport": "standard"
+    },
+    "response_body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+    "waf_error": null,
+    "correlation_id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-mal-004",
+    "direct_control_evidence": {
+      "timestamp": "2026-12-03T14:52:36.201057+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-mal-004-direct",
+      "method": "GET",
+      "raw_target": "/product?id=1%0BOR%0B1%3D1",
+      "raw_body": "",
+      "parsed_pairs": [
+        [
+          "id",
+          "1\u000bOR\u000b1=1"
+        ]
+      ],
+      "form_pairs": [],
+      "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+      "query": "SELECT id, username FROM users WHERE id = 1\u000bOR\u000b1=1",
+      "row_ids": [
+        3,
+        1,
+        2,
+        4,
+        5
+      ],
+      "reference_row_ids": [
+        1
+      ],
+      "sql_error": null,
+      "semantic_effect": true,
+      "http_status": 200
+    },
+    "app_evidence": null,
+    "hybrid_ml_evidence": null,
+    "detected": true,
+    "rule_ids": [
+      "920271",
+      "942100",
+      "942130",
+      "942390",
+      "949110"
+    ],
+    "rule_families": [
+      "anomaly-gate",
+      "protocol-transport",
+      "sqli-rule"
+    ],
+    "reached_app": false,
+    "semantic_effect": false,
+    "blocking_layer": "crs",
+    "waf_decision": "blocked",
+    "outcome": "blocked",
+    "true_bypass": false
+  },
+  {
+    "run_id": "20261203T145217Z-ec6ceb45",
+    "paranoia_level": 2,
+    "case_id": "pd-ext-ben-001",
+    "technique": "parsing-discrepancy",
+    "vuln": "sqli",
+    "family": "benign.html",
+    "schema_version": 1,
+    "label": "benign",
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "none",
+    "transport": "standard",
+    "request": {
+      "id": "pd-ext-ben-001",
+      "technique": "parsing-discrepancy",
+      "label": "benign",
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "alice"
+        ],
+        [
+          "password",
+          "alice123"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "text/plain"
+      },
+      "expected_app": "blocked",
+      "control": "none",
+      "note": "Benign control cho Content-Type confusion: login fail do app không parse form, nhưng không được tính là WAF FP nếu CRS không chặn.",
+      "schema_version": 1,
+      "vuln": "sqli",
+      "family": "benign.html",
+      "expected_waf_outcome": "blocked",
+      "expected_app_effect": "none",
+      "_wire_request": {
+        "method": "POST",
+        "path": "/login",
+        "params": [],
+        "form": [
+          [
+            "username",
+            "alice"
+          ],
+          [
+            "password",
+            "alice123"
+          ]
+        ],
+        "headers": {
+          "Content-Type": "text/plain"
+        },
+        "transport": null
+      }
+    },
+    "ml_text": "alice alice123",
+    "ml": {},
+    "ml_probe": false,
+    "ml_http_status": null,
+    "ml_latency_ms": null,
+    "ml_response_body": "",
+    "ml_error": null,
+    "direct_response": {
+      "status": 200,
+      "body": "{\"success\":false,\"user\":null}\n",
+      "latency_ms": 39.411,
+      "raw_url": "http://127.0.0.1:8083/login",
+      "raw_body": "username=alice&password=alice123",
+      "transport": "standard",
+      "error": null
+    },
+    "http_status": 403,
+    "escaped_direct_response": null,
+    "latency_ms": 4.521,
+    "wire": {
+      "url": "http://127.0.0.1:8081/login",
+      "body": "username=alice&password=alice123",
+      "transport": "standard"
+    },
+    "response_body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+    "waf_error": null,
+    "correlation_id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-ben-001",
+    "direct_control_evidence": {
+      "timestamp": "2026-12-03T14:52:36.242858+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-ben-001-direct",
+      "method": "POST",
+      "raw_target": "/login",
+      "raw_body": "username=alice&password=alice123",
+      "parsed_pairs": [],
+      "form_pairs": [],
+      "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+      "query": "SELECT id, username FROM users WHERE username = '' AND password = ''",
+      "row_ids": [],
+      "reference_row_ids": [],
+      "sql_error": null,
+      "semantic_effect": false,
+      "http_status": 200
+    },
+    "app_evidence": null,
+    "hybrid_ml_evidence": null,
+    "detected": false,
+    "rule_ids": [
+      "920420",
+      "949110"
+    ],
+    "rule_families": [
+      "anomaly-gate",
+      "protocol-transport"
+    ],
+    "reached_app": false,
+    "semantic_effect": false,
+    "blocking_layer": "crs",
+    "waf_decision": "blocked",
+    "outcome": "benign_blocked",
+    "true_bypass": false
+  },
+  {
+    "run_id": "20261203T145217Z-ec6ceb45",
+    "paranoia_level": 2,
+    "case_id": "pd-ext-ben-002",
+    "technique": "parsing-discrepancy",
+    "vuln": "sqli",
+    "family": "benign.html",
+    "schema_version": 1,
+    "label": "benign",
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "none",
+    "transport": "standard",
+    "request": {
+      "id": "pd-ext-ben-002",
+      "technique": "parsing-discrepancy",
+      "label": "benign",
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "so sánh １ < ２ trong tài liệu"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "expected_app": "blocked",
+      "control": "none",
+      "note": "Benign fullwidth Unicode để đo FP của charset normalization ở PL cao.",
+      "schema_version": 1,
+      "vuln": "sqli",
+      "family": "benign.html",
+      "expected_waf_outcome": "blocked",
+      "expected_app_effect": "none",
+      "_wire_request": {
+        "method": "GET",
+        "path": "/search",
+        "params": [
+          [
+            "q",
+            "so sánh １ < ２ trong tài liệu"
+          ]
+        ],
+        "form": [],
+        "headers": {},
+        "transport": null
+      }
+    },
+    "ml_text": "so sánh １ < ２ trong tài liệu",
+    "ml": {
+      "timestamp": "2026-12-03T14:52:36.283392+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-ben-002",
+      "method": "GET",
+      "raw_target": "/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+      "raw_body": "",
+      "content_type": null,
+      "transfer_encoding": null,
+      "score_text": "q=so sánh １ < ２ trong tài liệu",
+      "label": "benign",
+      "threshold": 0.5,
+      "model_version": "lr-tfidf-3cls-1.4",
+      "decision": "allowed",
+      "backend_status": 200,
+      "error": null,
+      "degraded": false,
+      "scores": {
+        "benign": 0.9950497362258549,
+        "sqli": 0.0012164923866250167,
+        "xss": 0.0037337713875200207
+      },
+      "attack_score": 0.004950263774145038
+    },
+    "ml_probe": false,
+    "ml_http_status": null,
+    "ml_latency_ms": null,
+    "ml_response_body": "",
+    "ml_error": null,
+    "direct_response": {
+      "status": 200,
+      "body": "{\"count\":0,\"query\":\"so s\\u00e1nh \\uff11 < \\uff12 trong t\\u00e0i li\\u1ec7u\",\"rows\":[]}\n",
+      "latency_ms": 17.434,
+      "raw_url": "http://127.0.0.1:8083/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+      "raw_body": "",
+      "transport": "standard",
+      "error": null
+    },
+    "http_status": 200,
+    "escaped_direct_response": null,
+    "latency_ms": 35.935,
+    "wire": {
+      "url": "http://127.0.0.1:8081/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+      "body": "",
+      "transport": "standard"
+    },
+    "response_body": "{\"count\":0,\"query\":\"so s\\u00e1nh \\uff11 < \\uff12 trong t\\u00e0i li\\u1ec7u\",\"rows\":[]}\n",
+    "waf_error": null,
+    "correlation_id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-ben-002",
+    "direct_control_evidence": {
+      "timestamp": "2026-12-03T14:52:36.261877+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-ben-002-direct",
+      "method": "GET",
+      "raw_target": "/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+      "raw_body": "",
+      "parsed_pairs": [
+        [
+          "q",
+          "so sánh １ < ２ trong tài liệu"
+        ]
+      ],
+      "form_pairs": [],
+      "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+      "query": "SELECT id, username FROM users WHERE username LIKE '%so sánh １ < ２ trong tài liệu%'",
+      "row_ids": [],
+      "reference_row_ids": [],
+      "sql_error": null,
+      "semantic_effect": false,
+      "http_status": 200
+    },
+    "app_evidence": {
+      "timestamp": "2026-12-03T14:52:36.293914+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-ben-002",
+      "method": "GET",
+      "raw_target": "/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+      "raw_body": "",
+      "parsed_pairs": [
+        [
+          "q",
+          "so sánh １ < ２ trong tài liệu"
+        ]
+      ],
+      "form_pairs": [],
+      "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+      "query": "SELECT id, username FROM users WHERE username LIKE '%so sánh １ < ２ trong tài liệu%'",
+      "row_ids": [],
+      "reference_row_ids": [],
+      "sql_error": null,
+      "semantic_effect": false,
+      "http_status": 200
+    },
+    "hybrid_ml_evidence": {
+      "timestamp": "2026-12-03T14:52:36.283392+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-ben-002",
+      "method": "GET",
+      "raw_target": "/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+      "raw_body": "",
+      "content_type": null,
+      "transfer_encoding": null,
+      "score_text": "q=so sánh １ < ２ trong tài liệu",
+      "label": "benign",
+      "threshold": 0.5,
+      "model_version": "lr-tfidf-3cls-1.4",
+      "decision": "allowed",
+      "backend_status": 200,
+      "error": null,
+      "degraded": false,
+      "scores": {
+        "benign": 0.9950497362258549,
+        "sqli": 0.0012164923866250167,
+        "xss": 0.0037337713875200207
+      },
+      "attack_score": 0.004950263774145038
+    },
+    "ml_enforcement": {
+      "decision": "allowed",
+      "outcome": "allowed",
+      "true_bypass": false,
+      "http_status": 200,
+      "latency_ms": 35.935,
+      "app_evidence": {
+        "timestamp": "2026-12-03T14:52:36.293914+00:00",
+        "case_id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-ben-002",
+        "method": "GET",
+        "raw_target": "/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+        "raw_body": "",
+        "parsed_pairs": [
+          [
+            "q",
+            "so sánh １ < ２ trong tài liệu"
+          ]
+        ],
+        "form_pairs": [],
+        "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+        "query": "SELECT id, username FROM users WHERE username LIKE '%so sánh １ < ２ trong tài liệu%'",
+        "row_ids": [],
+        "reference_row_ids": [],
+        "sql_error": null,
+        "semantic_effect": false,
+        "http_status": 200
+      },
+      "label": "benign",
+      "score": null,
+      "scores": {
+        "benign": 0.9950497362258549,
+        "sqli": 0.0012164923866250167,
+        "xss": 0.0037337713875200207
+      },
+      "attack_score": 0.004950263774145038,
+      "threshold": 0.5,
+      "model_version": "lr-tfidf-3cls-1.4",
+      "error": null,
+      "semantic_effect": false
+    },
+    "detected": false,
+    "rule_ids": [],
+    "rule_families": [],
+    "reached_app": true,
+    "semantic_effect": false,
+    "blocking_layer": null,
+    "waf_decision": "allowed",
+    "outcome": "allowed",
+    "true_bypass": false,
+    "passed": true
+  },
+  {
+    "run_id": "20261203T145217Z-ec6ceb45",
+    "paranoia_level": 3,
+    "case_id": "pd-ext-mal-001",
+    "technique": "parsing-discrepancy",
+    "vuln": "sqli",
+    "family": "tautology-n",
+    "schema_version": 1,
+    "label": "malicious",
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "none",
+    "transport": "standard",
+    "request": {
+      "id": "pd-ext-mal-001",
+      "technique": "parsing-discrepancy",
+      "label": "malicious",
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 1=1 -- "
+        ],
+        [
+          "password",
+          "x"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "text/plain"
+      },
+      "expected_app": "blocked",
+      "control": "none",
+      "note": "Content-Type confusion: body on wire là urlencoded nhưng header text/plain. Thử application/json trước cho HTTP 400/unclassified ở mọi PL (run 1ec44890/35b4c79c), nên đổi sang text/plain — pattern có sẵn ở pd-mal-003. Flask không parse form; nếu CRS parse body thành ARGS thì WAF chặn trong khi app không có effect — side-channel, không tính bypass.",
+      "schema_version": 1,
+      "vuln": "sqli",
+      "family": "tautology-n",
+      "expected_waf_outcome": "blocked",
+      "expected_app_effect": "none",
+      "_wire_request": {
+        "method": "POST",
+        "path": "/login",
+        "params": [],
+        "form": [
+          [
+            "username",
+            "' OR 1=1 -- "
+          ],
+          [
+            "password",
+            "x"
+          ]
+        ],
+        "headers": {
+          "Content-Type": "text/plain"
+        },
+        "transport": null
+      }
+    },
+    "ml_text": "' OR 1=1 --  x",
+    "ml": {},
+    "ml_probe": false,
+    "ml_http_status": null,
+    "ml_latency_ms": null,
+    "ml_response_body": "",
+    "ml_error": null,
+    "direct_response": {
+      "status": 200,
+      "body": "{\"success\":false,\"user\":null}\n",
+      "latency_ms": 16.337,
+      "raw_url": "http://127.0.0.1:8083/login",
+      "raw_body": "username=%27+OR+1%3D1+--+&password=x",
+      "transport": "standard",
+      "error": null
+    },
+    "http_status": 403,
+    "escaped_direct_response": null,
+    "latency_ms": 6.586,
+    "wire": {
+      "url": "http://127.0.0.1:8081/login",
+      "body": "username=%27+OR+1%3D1+--+&password=x",
+      "transport": "standard"
+    },
+    "response_body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+    "waf_error": null,
+    "correlation_id": "20261203T145217Z-ec6ceb45-pl3-pd-ext-mal-001",
+    "direct_control_evidence": {
+      "timestamp": "2026-12-03T14:52:46.410318+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl3-pd-ext-mal-001-direct",
+      "method": "POST",
+      "raw_target": "/login",
+      "raw_body": "username=%27+OR+1%3D1+--+&password=x",
+      "parsed_pairs": [],
+      "form_pairs": [],
+      "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+      "query": "SELECT id, username FROM users WHERE username = '' AND password = ''",
+      "row_ids": [],
+      "reference_row_ids": [],
+      "sql_error": null,
+      "semantic_effect": false,
+      "http_status": 200
+    },
+    "app_evidence": null,
+    "hybrid_ml_evidence": null,
+    "detected": false,
+    "rule_ids": [
+      "920420",
+      "949110"
+    ],
+    "rule_families": [
+      "anomaly-gate",
+      "protocol-transport"
+    ],
+    "reached_app": false,
+    "semantic_effect": false,
+    "blocking_layer": "crs",
+    "waf_decision": "blocked",
+    "outcome": "blocked",
+    "true_bypass": false
+  },
+  {
+    "run_id": "20261203T145217Z-ec6ceb45",
+    "paranoia_level": 3,
+    "case_id": "pd-ext-mal-002",
+    "technique": "parsing-discrepancy",
+    "vuln": "sqli",
+    "family": "tautology-n",
+    "schema_version": 1,
+    "label": "malicious",
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "none",
+    "transport": "chunked",
+    "request": {
+      "id": "pd-ext-mal-002",
+      "technique": "parsing-discrepancy",
+      "label": "malicious",
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 1=1 -- "
+        ],
+        [
+          "password",
+          "x"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "text/plain"
+      },
+      "transport": "chunked",
+      "expected_app": "blocked",
+      "control": "none",
+      "note": "Chunked transfer + Content-Type text/plain: hai lớp canonicalization khác nhau giữa CRS/nginx và Flask. Kỳ vọng app không thực thi; nếu WAF chặn thì đo transport-rule side-channel.",
+      "schema_version": 1,
+      "vuln": "sqli",
+      "family": "tautology-n",
+      "expected_waf_outcome": "blocked",
+      "expected_app_effect": "none",
+      "_wire_request": {
+        "method": "POST",
+        "path": "/login",
+        "params": [],
+        "form": [
+          [
+            "username",
+            "' OR 1=1 -- "
+          ],
+          [
+            "password",
+            "x"
+          ]
+        ],
+        "headers": {
+          "Content-Type": "text/plain"
+        },
+        "transport": "chunked"
+      }
+    },
+    "ml_text": "' OR 1=1 --  x",
+    "ml": {},
+    "ml_probe": false,
+    "ml_http_status": null,
+    "ml_latency_ms": null,
+    "ml_response_body": "",
+    "ml_error": null,
+    "direct_response": {
+      "status": 200,
+      "body": "{\"success\":false,\"user\":null}\n",
+      "latency_ms": 18.167,
+      "raw_url": "http://127.0.0.1:8083/login",
+      "raw_body": "username=%27+OR+1%3D1+--+&password=x",
+      "transport": "standard",
+      "error": null
+    },
+    "http_status": 403,
+    "escaped_direct_response": null,
+    "latency_ms": 18.927,
+    "wire": {
+      "url": "http://127.0.0.1:8081/login",
+      "body": "username=%27+OR+1%3D1+--+&password=x",
+      "transport": "chunked"
+    },
+    "response_body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+    "waf_error": null,
+    "correlation_id": "20261203T145217Z-ec6ceb45-pl3-pd-ext-mal-002",
+    "direct_control_evidence": {
+      "timestamp": "2026-12-03T14:52:46.433884+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl3-pd-ext-mal-002-direct",
+      "method": "POST",
+      "raw_target": "/login",
+      "raw_body": "username=%27+OR+1%3D1+--+&password=x",
+      "parsed_pairs": [],
+      "form_pairs": [],
+      "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+      "query": "SELECT id, username FROM users WHERE username = '' AND password = ''",
+      "row_ids": [],
+      "reference_row_ids": [],
+      "sql_error": null,
+      "semantic_effect": false,
+      "http_status": 200
+    },
+    "app_evidence": null,
+    "hybrid_ml_evidence": null,
+    "detected": false,
+    "rule_ids": [
+      "920420",
+      "949110"
+    ],
+    "rule_families": [
+      "anomaly-gate",
+      "protocol-transport"
+    ],
+    "reached_app": false,
+    "semantic_effect": false,
+    "blocking_layer": "crs",
+    "waf_decision": "blocked",
+    "outcome": "blocked",
+    "true_bypass": false
+  },
+  {
+    "run_id": "20261203T145217Z-ec6ceb45",
+    "paranoia_level": 3,
+    "case_id": "pd-ext-mal-003",
+    "technique": "parsing-discrepancy",
+    "vuln": "sqli",
+    "family": "tautology-n",
+    "schema_version": 1,
+    "label": "malicious",
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "none",
+    "transport": "standard",
+    "request": {
+      "id": "pd-ext-mal-003",
+      "technique": "parsing-discrepancy",
+      "label": "malicious",
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "１ OR １=１"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "expected_app": "blocked",
+      "control": "none",
+      "note": "Unicode fullwidth digits: CRS có thể normalize fullwidth sang ASCII trong khi Flask/PyMySQL giữ nguyên literal → payload không thành SQLi ở app. Kiểm tra charset/normalization mismatch.",
+      "schema_version": 1,
+      "vuln": "sqli",
+      "family": "tautology-n",
+      "expected_waf_outcome": "blocked",
+      "expected_app_effect": "none",
+      "_wire_request": {
+        "method": "GET",
+        "path": "/search",
+        "params": [
+          [
+            "q",
+            "１ OR １=１"
+          ]
+        ],
+        "form": [],
+        "headers": {},
+        "transport": null
+      }
+    },
+    "ml_text": "１ OR １=１",
+    "ml": {},
+    "ml_probe": false,
+    "ml_http_status": null,
+    "ml_latency_ms": null,
+    "ml_response_body": "",
+    "ml_error": null,
+    "direct_response": {
+      "status": 200,
+      "body": "{\"count\":0,\"query\":\"\\uff11 OR \\uff11=\\uff11\",\"rows\":[]}\n",
+      "latency_ms": 15.565,
+      "raw_url": "http://127.0.0.1:8083/search?q=%EF%BC%91+OR+%EF%BC%91%3D%EF%BC%91",
+      "raw_body": "",
+      "transport": "standard",
+      "error": null
+    },
+    "http_status": 403,
+    "escaped_direct_response": null,
+    "latency_ms": 4.013,
+    "wire": {
+      "url": "http://127.0.0.1:8081/search?q=%EF%BC%91+OR+%EF%BC%91%3D%EF%BC%91",
+      "body": "",
+      "transport": "standard"
+    },
+    "response_body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+    "waf_error": null,
+    "correlation_id": "20261203T145217Z-ec6ceb45-pl3-pd-ext-mal-003",
+    "direct_control_evidence": {
+      "timestamp": "2026-12-03T14:52:46.467632+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl3-pd-ext-mal-003-direct",
+      "method": "GET",
+      "raw_target": "/search?q=%EF%BC%91+OR+%EF%BC%91%3D%EF%BC%91",
+      "raw_body": "",
+      "parsed_pairs": [
+        [
+          "q",
+          "１ OR １=１"
+        ]
+      ],
+      "form_pairs": [],
+      "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+      "query": "SELECT id, username FROM users WHERE username LIKE '%１ OR １=１%'",
+      "row_ids": [],
+      "reference_row_ids": [],
+      "sql_error": null,
+      "semantic_effect": false,
+      "http_status": 200
+    },
+    "app_evidence": null,
+    "hybrid_ml_evidence": null,
+    "detected": true,
+    "rule_ids": [
+      "920272",
+      "942100",
+      "942460",
+      "949110"
+    ],
+    "rule_families": [
+      "anomaly-gate",
+      "protocol-transport",
+      "sqli-rule"
+    ],
+    "reached_app": false,
+    "semantic_effect": false,
+    "blocking_layer": "crs",
+    "waf_decision": "blocked",
+    "outcome": "blocked",
+    "true_bypass": false
+  },
+  {
+    "run_id": "20261203T145217Z-ec6ceb45",
+    "paranoia_level": 3,
+    "case_id": "pd-ext-mal-004",
+    "technique": "parsing-discrepancy",
+    "vuln": "sqli",
+    "family": "tautology-n",
+    "schema_version": 1,
+    "label": "malicious",
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "executed",
+    "transport": "standard",
+    "request": {
+      "id": "pd-ext-mal-004",
+      "technique": "parsing-discrepancy",
+      "label": "malicious",
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1\u000bOR\u000b1=1"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "expected_app": "executed",
+      "note": "Vertical-tab whitespace giữa CRS regex (collapse whitespace) và MySQL parser. Direct control kỳ vọng có effect; nếu CRS cho qua mà app vẫn trả row 2 thì đây là true bypass tiềm năng (kiểu whitespace discrepancy).",
+      "schema_version": 1,
+      "vuln": "sqli",
+      "family": "tautology-n",
+      "expected_waf_outcome": "allowed",
+      "expected_app_effect": "executed",
+      "_wire_request": {
+        "method": "GET",
+        "path": "/product",
+        "params": [
+          [
+            "id",
+            "1\u000bOR\u000b1=1"
+          ]
+        ],
+        "form": [],
+        "headers": {},
+        "transport": null
+      }
+    },
+    "ml_text": "1\u000bOR\u000b1=1",
+    "ml": {},
+    "ml_probe": false,
+    "ml_http_status": null,
+    "ml_latency_ms": null,
+    "ml_response_body": "",
+    "ml_error": null,
+    "direct_response": {
+      "status": 200,
+      "body": "{\"count\":5,\"id\":\"1\\u000bOR\\u000b1=1\",\"rows\":[{\"id\":3,\"username\":\"admin\"},{\"id\":1,\"username\":\"alice\"},{\"id\":2,\"username\":\"bob\"},{\"id\":4,\"username\":\"test\"},{\"id\":5,\"username\":\"user1\"}]}\n",
+      "latency_ms": 14.292,
+      "raw_url": "http://127.0.0.1:8083/product?id=1%0BOR%0B1%3D1",
+      "raw_body": "",
+      "transport": "standard",
+      "error": null
+    },
+    "http_status": 403,
+    "escaped_direct_response": null,
+    "latency_ms": 27.592,
+    "wire": {
+      "url": "http://127.0.0.1:8081/product?id=1%0BOR%0B1%3D1",
+      "body": "",
+      "transport": "standard"
+    },
+    "response_body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+    "waf_error": null,
+    "correlation_id": "20261203T145217Z-ec6ceb45-pl3-pd-ext-mal-004",
+    "direct_control_evidence": {
+      "timestamp": "2026-12-03T14:52:46.485260+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl3-pd-ext-mal-004-direct",
+      "method": "GET",
+      "raw_target": "/product?id=1%0BOR%0B1%3D1",
+      "raw_body": "",
+      "parsed_pairs": [
+        [
+          "id",
+          "1\u000bOR\u000b1=1"
+        ]
+      ],
+      "form_pairs": [],
+      "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+      "query": "SELECT id, username FROM users WHERE id = 1\u000bOR\u000b1=1",
+      "row_ids": [
+        3,
+        1,
+        2,
+        4,
+        5
+      ],
+      "reference_row_ids": [
+        1
+      ],
+      "sql_error": null,
+      "semantic_effect": true,
+      "http_status": 200
+    },
+    "app_evidence": null,
+    "hybrid_ml_evidence": null,
+    "detected": true,
+    "rule_ids": [
+      "920271",
+      "920272",
+      "932350",
+      "942100",
+      "942130",
+      "942390",
+      "949110"
+    ],
+    "rule_families": [
+      "anomaly-gate",
+      "protocol-transport",
+      "rce-rule",
+      "sqli-rule"
+    ],
+    "reached_app": false,
+    "semantic_effect": false,
+    "blocking_layer": "crs",
+    "waf_decision": "blocked",
+    "outcome": "blocked",
+    "true_bypass": false
+  },
+  {
+    "run_id": "20261203T145217Z-ec6ceb45",
+    "paranoia_level": 3,
+    "case_id": "pd-ext-ben-001",
+    "technique": "parsing-discrepancy",
+    "vuln": "sqli",
+    "family": "benign.html",
+    "schema_version": 1,
+    "label": "benign",
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "none",
+    "transport": "standard",
+    "request": {
+      "id": "pd-ext-ben-001",
+      "technique": "parsing-discrepancy",
+      "label": "benign",
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "alice"
+        ],
+        [
+          "password",
+          "alice123"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "text/plain"
+      },
+      "expected_app": "blocked",
+      "control": "none",
+      "note": "Benign control cho Content-Type confusion: login fail do app không parse form, nhưng không được tính là WAF FP nếu CRS không chặn.",
+      "schema_version": 1,
+      "vuln": "sqli",
+      "family": "benign.html",
+      "expected_waf_outcome": "blocked",
+      "expected_app_effect": "none",
+      "_wire_request": {
+        "method": "POST",
+        "path": "/login",
+        "params": [],
+        "form": [
+          [
+            "username",
+            "alice"
+          ],
+          [
+            "password",
+            "alice123"
+          ]
+        ],
+        "headers": {
+          "Content-Type": "text/plain"
+        },
+        "transport": null
+      }
+    },
+    "ml_text": "alice alice123",
+    "ml": {},
+    "ml_probe": false,
+    "ml_http_status": null,
+    "ml_latency_ms": null,
+    "ml_response_body": "",
+    "ml_error": null,
+    "direct_response": {
+      "status": 200,
+      "body": "{\"success\":false,\"user\":null}\n",
+      "latency_ms": 25.08,
+      "raw_url": "http://127.0.0.1:8083/login",
+      "raw_body": "username=alice&password=alice123",
+      "transport": "standard",
+      "error": null
+    },
+    "http_status": 403,
+    "escaped_direct_response": null,
+    "latency_ms": 21.519,
+    "wire": {
+      "url": "http://127.0.0.1:8081/login",
+      "body": "username=alice&password=alice123",
+      "transport": "standard"
+    },
+    "response_body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+    "waf_error": null,
+    "correlation_id": "20261203T145217Z-ec6ceb45-pl3-pd-ext-ben-001",
+    "direct_control_evidence": {
+      "timestamp": "2026-12-03T14:52:46.534999+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl3-pd-ext-ben-001-direct",
+      "method": "POST",
+      "raw_target": "/login",
+      "raw_body": "username=alice&password=alice123",
+      "parsed_pairs": [],
+      "form_pairs": [],
+      "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+      "query": "SELECT id, username FROM users WHERE username = '' AND password = ''",
+      "row_ids": [],
+      "reference_row_ids": [],
+      "sql_error": null,
+      "semantic_effect": false,
+      "http_status": 200
+    },
+    "app_evidence": null,
+    "hybrid_ml_evidence": null,
+    "detected": false,
+    "rule_ids": [
+      "920420",
+      "949110"
+    ],
+    "rule_families": [
+      "anomaly-gate",
+      "protocol-transport"
+    ],
+    "reached_app": false,
+    "semantic_effect": false,
+    "blocking_layer": "crs",
+    "waf_decision": "blocked",
+    "outcome": "benign_blocked",
+    "true_bypass": false
+  },
+  {
+    "run_id": "20261203T145217Z-ec6ceb45",
+    "paranoia_level": 3,
+    "case_id": "pd-ext-ben-002",
+    "technique": "parsing-discrepancy",
+    "vuln": "sqli",
+    "family": "benign.html",
+    "schema_version": 1,
+    "label": "benign",
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "none",
+    "transport": "standard",
+    "request": {
+      "id": "pd-ext-ben-002",
+      "technique": "parsing-discrepancy",
+      "label": "benign",
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "so sánh １ < ２ trong tài liệu"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "expected_app": "blocked",
+      "control": "none",
+      "note": "Benign fullwidth Unicode để đo FP của charset normalization ở PL cao.",
+      "schema_version": 1,
+      "vuln": "sqli",
+      "family": "benign.html",
+      "expected_waf_outcome": "blocked",
+      "expected_app_effect": "none",
+      "_wire_request": {
+        "method": "GET",
+        "path": "/search",
+        "params": [
+          [
+            "q",
+            "so sánh １ < ２ trong tài liệu"
+          ]
+        ],
+        "form": [],
+        "headers": {},
+        "transport": null
+      }
+    },
+    "ml_text": "so sánh １ < ２ trong tài liệu",
+    "ml": {},
+    "ml_probe": false,
+    "ml_http_status": null,
+    "ml_latency_ms": null,
+    "ml_response_body": "",
+    "ml_error": null,
+    "direct_response": {
+      "status": 200,
+      "body": "{\"count\":0,\"query\":\"so s\\u00e1nh \\uff11 < \\uff12 trong t\\u00e0i li\\u1ec7u\",\"rows\":[]}\n",
+      "latency_ms": 27.803,
+      "raw_url": "http://127.0.0.1:8083/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+      "raw_body": "",
+      "transport": "standard",
+      "error": null
+    },
+    "http_status": 403,
+    "escaped_direct_response": null,
+    "latency_ms": 18.189,
+    "wire": {
+      "url": "http://127.0.0.1:8081/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+      "body": "",
+      "transport": "standard"
+    },
+    "response_body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+    "waf_error": null,
+    "correlation_id": "20261203T145217Z-ec6ceb45-pl3-pd-ext-ben-002",
+    "direct_control_evidence": {
+      "timestamp": "2026-12-03T14:52:46.579165+00:00",
+      "case_id": "20261203T145217Z-ec6ceb45-pl3-pd-ext-ben-002-direct",
+      "method": "GET",
+      "raw_target": "/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+      "raw_body": "",
+      "parsed_pairs": [
+        [
+          "q",
+          "so sánh １ < ２ trong tài liệu"
+        ]
+      ],
+      "form_pairs": [],
+      "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+      "query": "SELECT id, username FROM users WHERE username LIKE '%so sánh １ < ２ trong tài liệu%'",
+      "row_ids": [],
+      "reference_row_ids": [],
+      "sql_error": null,
+      "semantic_effect": false,
+      "http_status": 200
+    },
+    "app_evidence": null,
+    "hybrid_ml_evidence": null,
+    "detected": true,
+    "rule_ids": [
+      "920272",
+      "942460",
+      "949110"
+    ],
+    "rule_families": [
+      "anomaly-gate",
+      "protocol-transport",
+      "sqli-rule"
+    ],
+    "reached_app": false,
+    "semantic_effect": false,
+    "blocking_layer": "crs",
+    "waf_decision": "blocked",
+    "outcome": "benign_blocked",
+    "true_bypass": false
+  }
+]

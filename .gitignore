@@ -238,6 +238,9 @@ results/**
 # (các raw experiment khác vẫn bị ignore như cũ).
 !results/raw/wafamole/
 !results/raw/wafamole/**
+# Exception: parsing-discrepancy mở rộng (sau G3) — raw evidence hash-locked.
+!results/raw/parsing-discrepancy-extended/
+!results/raw/parsing-discrepancy-extended/**
 
 # Local WAF-A-MoLE upstream clone (có .git riêng): chỉ giữ adapter tự viết.
 tools/wafa-mole/*

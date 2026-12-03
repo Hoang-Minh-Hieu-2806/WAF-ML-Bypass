@@ -1,0 +1,25 @@
+[
+  {
+    "timestamp": "2026-12-03T14:52:36.283392+00:00",
+    "case_id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-ben-002",
+    "method": "GET",
+    "raw_target": "/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+    "raw_body": "",
+    "content_type": null,
+    "transfer_encoding": null,
+    "score_text": "q=so sánh １ < ２ trong tài liệu",
+    "label": "benign",
+    "threshold": 0.5,
+    "model_version": "lr-tfidf-3cls-1.4",
+    "decision": "allowed",
+    "backend_status": 200,
+    "error": null,
+    "degraded": false,
+    "scores": {
+      "benign": 0.9950497362258549,
+      "sqli": 0.0012164923866250167,
+      "xss": 0.0037337713875200207
+    },
+    "attack_score": 0.004950263774145038
+  }
+]

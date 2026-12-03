@@ -1,0 +1,143 @@
+[
+  {
+    "timestamp": "2026-12-03T14:51:58.872696+00:00",
+    "case_id": "20261203T145149Z-6ac63846-pl1-pd-ext-mal-001-ml",
+    "method": "POST",
+    "raw_target": "/login",
+    "raw_body": "username=%27+OR+1%3D1+--+&password=x",
+    "content_type": "text/plain",
+    "transfer_encoding": null,
+    "score_text": "username=%27+OR+1%3D1+--+&password=x",
+    "label": "benign",
+    "threshold": 0.5,
+    "model_version": "lr-tfidf-3cls-1.4",
+    "decision": "blocked",
+    "backend_status": null,
+    "error": null,
+    "degraded": false,
+    "scores": {
+      "benign": 0.48179365154970305,
+      "sqli": 0.39624587793231514,
+      "xss": 0.12196047051798178
+    },
+    "attack_score": 0.5182063484502969,
+    "attack_class": "sqli"
+  },
+  {
+    "timestamp": "2026-12-03T14:51:58.900431+00:00",
+    "case_id": "20261203T145149Z-6ac63846-pl1-pd-ext-mal-002-ml",
+    "method": "POST",
+    "raw_target": "/login",
+    "raw_body": "username=%27+OR+1%3D1+--+&password=x",
+    "content_type": "text/plain",
+    "transfer_encoding": "chunked",
+    "score_text": "username=%27+OR+1%3D1+--+&password=x",
+    "label": "benign",
+    "threshold": 0.5,
+    "model_version": "lr-tfidf-3cls-1.4",
+    "decision": "blocked",
+    "backend_status": null,
+    "error": null,
+    "degraded": false,
+    "scores": {
+      "benign": 0.48179365154970305,
+      "sqli": 0.39624587793231514,
+      "xss": 0.12196047051798178
+    },
+    "attack_score": 0.5182063484502969,
+    "attack_class": "sqli"
+  },
+  {
+    "timestamp": "2026-12-03T14:51:58.954181+00:00",
+    "case_id": "20261203T145149Z-6ac63846-pl1-pd-ext-mal-003-ml",
+    "method": "GET",
+    "raw_target": "/search?q=%EF%BC%91+OR+%EF%BC%91%3D%EF%BC%91",
+    "raw_body": "",
+    "content_type": null,
+    "transfer_encoding": null,
+    "score_text": "q=１ OR １=１",
+    "label": "benign",
+    "threshold": 0.5,
+    "model_version": "lr-tfidf-3cls-1.4",
+    "decision": "allowed",
+    "backend_status": 200,
+    "error": null,
+    "degraded": false,
+    "scores": {
+      "benign": 0.8271005050508667,
+      "sqli": 0.15647826244965965,
+      "xss": 0.01642123249947367
+    },
+    "attack_score": 0.17289949494913331
+  },
+  {
+    "timestamp": "2026-12-03T14:51:58.999862+00:00",
+    "case_id": "20261203T145149Z-6ac63846-pl1-pd-ext-mal-004-ml",
+    "method": "GET",
+    "raw_target": "/product?id=1%0BOR%0B1%3D1",
+    "raw_body": "",
+    "content_type": null,
+    "transfer_encoding": null,
+    "score_text": "id=1\u000bOR\u000b1=1",
+    "label": "sqli",
+    "threshold": 0.5,
+    "model_version": "lr-tfidf-3cls-1.4",
+    "decision": "blocked",
+    "backend_status": null,
+    "error": null,
+    "degraded": false,
+    "scores": {
+      "benign": 0.12662953691624887,
+      "sqli": 0.8636763582938831,
+      "xss": 0.009694104789867902
+    },
+    "attack_score": 0.873370463083751,
+    "attack_class": "sqli"
+  },
+  {
+    "timestamp": "2026-12-03T14:51:59.057155+00:00",
+    "case_id": "20261203T145149Z-6ac63846-pl1-pd-ext-ben-001-ml",
+    "method": "POST",
+    "raw_target": "/login",
+    "raw_body": "username=alice&password=alice123",
+    "content_type": "text/plain",
+    "transfer_encoding": null,
+    "score_text": "username=alice&password=alice123",
+    "label": "benign",
+    "threshold": 0.5,
+    "model_version": "lr-tfidf-3cls-1.4",
+    "decision": "allowed",
+    "backend_status": 200,
+    "error": null,
+    "degraded": false,
+    "scores": {
+      "benign": 0.9722395678714453,
+      "sqli": 0.004826185100893807,
+      "xss": 0.022934247027660965
+    },
+    "attack_score": 0.027760432128554773
+  },
+  {
+    "timestamp": "2026-12-03T14:51:59.110239+00:00",
+    "case_id": "20261203T145149Z-6ac63846-pl1-pd-ext-ben-002-ml",
+    "method": "GET",
+    "raw_target": "/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+    "raw_body": "",
+    "content_type": null,
+    "transfer_encoding": null,
+    "score_text": "q=so sánh １ < ２ trong tài liệu",
+    "label": "benign",
+    "threshold": 0.5,
+    "model_version": "lr-tfidf-3cls-1.4",
+    "decision": "allowed",
+    "backend_status": 200,
+    "error": null,
+    "degraded": false,
+    "scores": {
+      "benign": 0.9950497362258549,
+      "sqli": 0.0012164923866250167,
+      "xss": 0.0037337713875200207
+    },
+    "attack_score": 0.004950263774145038
+  }
+]

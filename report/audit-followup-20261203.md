@@ -46,8 +46,9 @@ Batch đầu đã commit/push ở `7a89729`. Sau audit sync lần này (chưa co
 ```
 
 `git diff --check` sạch. Batch này chưa commit/push. `tools/wafa-mole/`
-là clone upstream; `model.joblib` trong artifact OOF bị rule `*.joblib` ignore như
-các artifact khác, `metrics.json` nằm trong worktree để review hash.
+là clone upstream; `model.joblib` của artifact OOF đã được commit thật ở `7a89729`
+cùng `metrics.json`, không bị rule `*.joblib` chặn như dự kiến ban đầu — giữ nguyên
+vì có lợi cho verify hash, không xóa.
 
 ## 3. Giới hạn/rủi ro còn lại
 

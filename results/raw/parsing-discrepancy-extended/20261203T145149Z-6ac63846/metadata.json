@@ -1,0 +1,95 @@
+{
+  "run_id": "20261203T145149Z-6ac63846",
+  "levels": [
+    1,
+    2,
+    3
+  ],
+  "technique": "parsing-discrepancy",
+  "crs_backend": "direct",
+  "corpus_files": [
+    "C:\\Users\\HOANG MINH HIEU\\Desktop\\Bảo mật web và app\\WAF-ML-Bypass\\temp\\parsing-extended-20261203\\parsing-discrepancy\\cases.json"
+  ],
+  "corpus_sha256": {
+    "C:\\Users\\HOANG MINH HIEU\\Desktop\\Bảo mật web và app\\WAF-ML-Bypass\\temp\\parsing-extended-20261203\\parsing-discrepancy\\cases.json": "7008ca98b0e2b08564defdcac7ead25a8322c37c52e29bd5db68fcdc780cb89b"
+  },
+  "commit_hash": "8af05bf8d6219f1503d457c029ce4f160f2ebaef",
+  "host": "Windows-11-10.0.26300-SP0",
+  "python_runner": "3.13.2",
+  "docker": "Client:\n Version:           29.8.2\n API version:       1.56\n Go version:        go1.26.8\n Git commit:        7fc2dff\n Built:             Wed Sep 30 19:35:42 2026\n OS/Arch:           windows/amd64\n Context:           desktop-linux\n\nServer: Docker Desktop 4.95.0 (242831)\n Engine:\n  Version:          29.8.2\n  API version:      1.56 (minimum version 1.40)\n  Go version:       go1.26.8\n  Git commit:       8af9fe3\n  Built:            Wed Sep 30 19:32:25 2026\n  OS/Arch:          linux/amd64\n  Experimental:     false\n containerd:\n  Version:          v2.3.6\n  GitCommit:        ee2735368117d2eb259779949d5e75cdafec9761\n runc:\n  Version:          1.5.1\n  GitCommit:        v1.5.1-0-g8f2685a4\n docker-init:\n  Version:          0.19.0\n  GitCommit:        de40ad0\n",
+  "compose": "Docker Compose version v5.6.0\n",
+  "anomaly_inbound": 5,
+  "seed": null,
+  "ml_mode": "ML-only probe in direct runs; hybrid decision in RUN-B",
+  "ml_probe_policy": "RUN-A direct runs include standalone ML; RUN-B hybrid runs omit duplicate ML-only probe",
+  "source_sha256": {
+    "docker-compose.yml": "876d2bc0aeb4c6bc3fdbab36b20e9c1cbf4d0d0ffe4b5161a8921f4b451e39e3",
+    "web-app/app.py": "73e1f5ced1b206a004427efe1fea3db48fee37bfaabd60a0b175bdd75dccd0aa",
+    "scripts/run_experiment.py": "c4b3f3a2bb3074338a03b8b56ecfe512ed6b63a2664b5d8b00e2f904fc3d9921",
+    "scripts/sweep_thresholds.py": "2445d1ff7886ccd91af0bb9e9fd862728654cb70efa7082f67fbd035c0b54a2d",
+    "docker/waf-ml/Dockerfile": "2e59c10aac7c6a25e36d7daf7fc9b3501c28f0eb2f325bccc4a22f840d5911e5",
+    "waf-ml/requirements.txt": "add97bb77e2a20b0ecbae34795ab683c0149ed1d8a21635b4dc313318888fda4",
+    "waf-ml/app.py": "019514bf8a19270d48e2b20a2764ddabc0147cabf4b9eb9bed404d4c7b25c301",
+    "waf-ml/server.py": "22bee5d68729f53882445a6b2f21c5ca23950aecb65bf2b893c8af70f816636e",
+    "waf-ml/train.py": "1ce3f6772bf9a2d7011a4b5e80d7ae20d8276052b918fe59a2781eb3aa27df5c",
+    "waf-ml/build_dataset.py": "f9a596432bf1c99a4e5ca98f341f1471094abcc21761f42ef154653ad51a78c5",
+    "waf-ml/train_xss_augmented.py": "9d4597f2aa533e9e86230ef9b0915724be757037da13392a0f453dbb2445fe4d",
+    "waf-ml/test_train_xss_augmented.py": "a7f8988ce4340826bf2762db4a3df4f860977c69b458142335cd4cabf32cd96f",
+    "dataset/bypass/README.md": "881c05a229e4646b2450599ef86b7a125b60195045b4209df3c5518037c12544",
+    "dataset/bypass/validate_corpus.py": "dc82d1a6a40e620b3bd8b46c5020af12037353e2f93f717ed71ddd7d0c96e13f",
+    "scripts/verify_xss_execution.py": "77c84bfc3e200f2db7525882ca2d9426ed7ece0e14b5ee90ec731d020b4a8bea",
+    "scripts/xss_oracle.py": "b9eefded066c2d4d4b499950ffb13b76295827e3ba5cb32255c50ce82e03ccdc",
+    "scripts/compare_a6_baseline.py": "7fa4e507a2f2fa0edca2c6f3a9001e1114f74ddf4002f4f5234733981e1d2134"
+  },
+  "images": "[{\"ID\":\"sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00\",\"ContainerName\":\"waf-db\",\"Repository\":\"mysql\",\"Tag\":\"8.4\",\"Platform\":\"linux/amd64\",\"Size\":1088043205,\"Created\":\"2026-11-23T23:44:26.422885712Z\",\"LastTagTime\":\"2026-12-01T12:38:17.53478188Z\"},{\"ID\":\"sha256:5cb718f5ee28a35efb0257356f8318e4e52966bb4261c43744d7adfdf3397e44\",\"ContainerName\":\"waf-app\",\"Repository\":\"waf-ml-bypass-web-app\",\"Tag\":\"latest\",\"Platform\":\"linux/amd64\",\"Size\":195262682,\"Created\":\"2026-12-01T12:38:30.21369487Z\",\"LastTagTime\":\"2026-12-01T12:38:30.69155169Z\"},{\"ID\":\"sha256:923db3d17f25e89abb937413383428d9cadf76ed92bf1f55f8cbdb9bb0ac1a06\",\"ContainerName\":\"waf-ml\",\"Repository\":\"waf-ml-bypass-waf-ml\",\"Tag\":\"latest\",\"Platform\":\"linux/amd64\",\"Size\":730488742,\"Created\":\"2026-12-01T12:38:54.308362176Z\",\"LastTagTime\":\"2026-12-01T12:39:05.02932518Z\"},{\"ID\":\"sha256:1f1f28cd440a9e80225f6db035de4e3a9d9141286746afd69711eaea4507527b\",\"ContainerName\":\"waf-crs\",\"Repository\":\"waf-ml-bypass-waf-crs\",\"Tag\":\"latest\",\"Platform\":\"linux/amd64\",\"Size\":326737876,\"Created\":\"2026-10-05T00:55:17.130774815Z\",\"LastTagTime\":\"2026-12-01T12:38:27.562667699Z\"},{\"ID\":\"sha256:133267aa811e1a57a23b52ef04b3c30e802bcbe5454588f6d6af1f69f4b2b667\",\"ContainerName\":\"waf-ml-bypass-crs-audit-init-1\",\"Repository\":\"owasp/modsecurity-crs\",\"Tag\":\"\",\"Platform\":\"linux/amd64\",\"Size\":326737755,\"Created\":\"2026-10-05T00:55:17.130774815Z\",\"LastTagTime\":\"2026-12-01T12:38:22.439572544Z\"}]\n\n",
+  "runtime": {
+    "1": {
+      "waf_port": 8081,
+      "backend_port": 8083,
+      "ml_port": 8082,
+      "ml_health": {
+        "status": "ok",
+        "model_version": "lr-tfidf-3cls-1.4"
+      },
+      "anomaly_inbound": 5,
+      "ml_model_dir_container": "/app/artifacts/v1.4",
+      "ml_model_version_container": "lr-tfidf-3cls-1.4",
+      "ml_artifact_sha256": {
+        "metrics.json": "e4a3936f13e6e228d09e25fc7bca96ce8fac8b0c6c4d71fe07e65d8fd9679a5b",
+        "model.joblib": "ba2b8d8ff1008db4e394c769a8710c10c131ca1027266a38517248fb7da2c54c"
+      }
+    },
+    "2": {
+      "waf_port": 8081,
+      "backend_port": 8083,
+      "ml_port": 8082,
+      "ml_health": {
+        "status": "ok",
+        "model_version": "lr-tfidf-3cls-1.4"
+      },
+      "anomaly_inbound": 5,
+      "ml_model_dir_container": "/app/artifacts/v1.4",
+      "ml_model_version_container": "lr-tfidf-3cls-1.4",
+      "ml_artifact_sha256": {
+        "metrics.json": "e4a3936f13e6e228d09e25fc7bca96ce8fac8b0c6c4d71fe07e65d8fd9679a5b",
+        "model.joblib": "ba2b8d8ff1008db4e394c769a8710c10c131ca1027266a38517248fb7da2c54c"
+      }
+    },
+    "3": {
+      "waf_port": 8081,
+      "backend_port": 8083,
+      "ml_port": 8082,
+      "ml_health": {
+        "status": "ok",
+        "model_version": "lr-tfidf-3cls-1.4"
+      },
+      "anomaly_inbound": 5,
+      "ml_model_dir_container": "/app/artifacts/v1.4",
+      "ml_model_version_container": "lr-tfidf-3cls-1.4",
+      "ml_artifact_sha256": {
+        "metrics.json": "e4a3936f13e6e228d09e25fc7bca96ce8fac8b0c6c4d71fe07e65d8fd9679a5b",
+        "model.joblib": "ba2b8d8ff1008db4e394c769a8710c10c131ca1027266a38517248fb7da2c54c"
+      }
+    }
+  }
+}

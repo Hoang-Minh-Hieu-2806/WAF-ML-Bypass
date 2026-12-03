@@ -1,0 +1,637 @@
+[
+  {
+    "transaction": {
+      "client_ip": "172.18.0.1",
+      "time_stamp": "Thu Dec  3 14:52:36 2026",
+      "server_id": "7b4051c7943cc0e8185f49bcb4b0c7709c48c8f9",
+      "client_port": 36786,
+      "host_ip": "172.18.0.4",
+      "host_port": 8080,
+      "unique_id": "179630955697.553216",
+      "is_interrupted": true,
+      "request": {
+        "method": "POST",
+        "http_version": "1.1",
+        "hostname": "localhost",
+        "uri": "/login",
+        "headers": {
+          "Accept-Encoding": "identity",
+          "Content-Length": "36",
+          "X-Lab-Case-Id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-mal-001",
+          "Host": "localhost:8081",
+          "User-Agent": "experiment-runner/1.0",
+          "Accept": "application/json",
+          "Content-Type": "text/plain",
+          "Connection": "close"
+        }
+      },
+      "response": {
+        "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+        "http_code": 403,
+        "headers": {
+          "Server": "nginx",
+          "Date": "Thu, 03 Dec 2026 14:52:36 GMT",
+          "Content-Length": "146",
+          "Content-Type": "text/html",
+          "Access-Control-Allow-Origin": "*",
+          "Connection": "close",
+          "Access-Control-Max-Age": "3600",
+          "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "Access-Control-Allow-Headers": "*"
+        }
+      },
+      "producer": {
+        "modsecurity": "ModSecurity v3.0.17 (Linux)",
+        "connector": "ModSecurity-nginx v1.0.4",
+        "secrules_engine": "Enabled",
+        "components": [
+          "OWASP_CRS/4.30.0\""
+        ]
+      },
+      "messages": [
+        {
+          "message": "Request content type is not allowed by policy",
+          "details": {
+            "match": "Matched \"Operator `Within' with parameter `|application/x-www-form-urlencoded| |multipart/form-data| |text/xml| |application/xml| |application/soap+xml| |application/json|' against variable `TX:content_type' (Value: `|text/plain|' )",
+            "reference": "o0,10v220,10t:lowercase",
+            "ruleId": "920420",
+            "file": "/etc/modsecurity.d/owasp-crs/rules/REQUEST-920-PROTOCOL-ENFORCEMENT.conf",
+            "lineNumber": "983",
+            "data": "|text/plain|",
+            "severity": "2",
+            "ver": "OWASP_CRS/4.30.0",
+            "rev": "",
+            "tags": [
+              "modsecurity",
+              "modsecurity",
+              "application-multi",
+              "language-multi",
+              "platform-multi",
+              "attack-protocol",
+              "paranoia-level/1",
+              "OWASP_CRS",
+              "OWASP_CRS/PROTOCOL-ENFORCEMENT",
+              "capec/1000/255/153"
+            ],
+            "maturity": "0",
+            "accuracy": "0"
+          }
+        },
+        {
+          "message": "Inbound Anomaly Score Exceeded (Total Score: 5)",
+          "details": {
+            "match": "Matched \"Operator `Ge' with parameter `5' against variable `TX:BLOCKING_INBOUND_ANOMALY_SCORE' (Value: `5' )",
+            "reference": "",
+            "ruleId": "949110",
+            "file": "/etc/modsecurity.d/owasp-crs/rules/REQUEST-949-BLOCKING-EVALUATION.conf",
+            "lineNumber": "222",
+            "data": "",
+            "severity": "0",
+            "ver": "OWASP_CRS/4.30.0",
+            "rev": "",
+            "tags": [
+              "modsecurity",
+              "anomaly-evaluation",
+              "OWASP_CRS"
+            ],
+            "maturity": "0",
+            "accuracy": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "transaction": {
+      "client_ip": "172.18.0.1",
+      "time_stamp": "Thu Dec  3 14:52:36 2026",
+      "server_id": "7b4051c7943cc0e8185f49bcb4b0c7709c48c8f9",
+      "client_port": 36798,
+      "host_ip": "172.18.0.4",
+      "host_port": 8080,
+      "unique_id": "179630955695.562846",
+      "is_interrupted": true,
+      "request": {
+        "method": "POST",
+        "http_version": "1.1",
+        "hostname": "localhost",
+        "uri": "/login",
+        "headers": {
+          "Accept-Encoding": "identity",
+          "Host": "localhost:8081",
+          "X-Lab-Case-ID": "20261203T145217Z-ec6ceb45-pl2-pd-ext-mal-002",
+          "User-Agent": "experiment-runner/1.0",
+          "Accept": "application/json",
+          "Transfer-Encoding": "chunked",
+          "Content-Type": "text/plain"
+        }
+      },
+      "response": {
+        "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+        "http_code": 403,
+        "headers": {
+          "Server": "nginx",
+          "Date": "Thu, 03 Dec 2026 14:52:36 GMT",
+          "Content-Length": "146",
+          "Content-Type": "text/html",
+          "Access-Control-Allow-Origin": "*",
+          "Connection": "keep-alive",
+          "Access-Control-Max-Age": "3600",
+          "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "Access-Control-Allow-Headers": "*"
+        }
+      },
+      "producer": {
+        "modsecurity": "ModSecurity v3.0.17 (Linux)",
+        "connector": "ModSecurity-nginx v1.0.4",
+        "secrules_engine": "Enabled",
+        "components": [
+          "OWASP_CRS/4.30.0\""
+        ]
+      },
+      "messages": [
+        {
+          "message": "Request content type is not allowed by policy",
+          "details": {
+            "match": "Matched \"Operator `Within' with parameter `|application/x-www-form-urlencoded| |multipart/form-data| |text/xml| |application/xml| |application/soap+xml| |application/json|' against variable `TX:content_type' (Value: `|text/plain|' )",
+            "reference": "o0,10v228,10t:lowercase",
+            "ruleId": "920420",
+            "file": "/etc/modsecurity.d/owasp-crs/rules/REQUEST-920-PROTOCOL-ENFORCEMENT.conf",
+            "lineNumber": "983",
+            "data": "|text/plain|",
+            "severity": "2",
+            "ver": "OWASP_CRS/4.30.0",
+            "rev": "",
+            "tags": [
+              "modsecurity",
+              "modsecurity",
+              "application-multi",
+              "language-multi",
+              "platform-multi",
+              "attack-protocol",
+              "paranoia-level/1",
+              "OWASP_CRS",
+              "OWASP_CRS/PROTOCOL-ENFORCEMENT",
+              "capec/1000/255/153"
+            ],
+            "maturity": "0",
+            "accuracy": "0"
+          }
+        },
+        {
+          "message": "Inbound Anomaly Score Exceeded (Total Score: 5)",
+          "details": {
+            "match": "Matched \"Operator `Ge' with parameter `5' against variable `TX:BLOCKING_INBOUND_ANOMALY_SCORE' (Value: `5' )",
+            "reference": "",
+            "ruleId": "949110",
+            "file": "/etc/modsecurity.d/owasp-crs/rules/REQUEST-949-BLOCKING-EVALUATION.conf",
+            "lineNumber": "222",
+            "data": "",
+            "severity": "0",
+            "ver": "OWASP_CRS/4.30.0",
+            "rev": "",
+            "tags": [
+              "modsecurity",
+              "anomaly-evaluation",
+              "OWASP_CRS"
+            ],
+            "maturity": "0",
+            "accuracy": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "transaction": {
+      "client_ip": "172.18.0.1",
+      "time_stamp": "Thu Dec  3 14:52:36 2026",
+      "server_id": "7b4051c7943cc0e8185f49bcb4b0c7709c48c8f9",
+      "client_port": 36804,
+      "host_ip": "172.18.0.4",
+      "host_port": 8080,
+      "unique_id": "179630955659.314882",
+      "is_interrupted": true,
+      "request": {
+        "method": "GET",
+        "http_version": "1.1",
+        "hostname": "localhost",
+        "uri": "/search?q=%EF%BC%91+OR+%EF%BC%91%3D%EF%BC%91",
+        "headers": {
+          "Accept-Encoding": "identity",
+          "Host": "localhost:8081",
+          "X-Lab-Case-Id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-mal-003",
+          "User-Agent": "experiment-runner/1.0",
+          "Accept": "application/json",
+          "Connection": "close"
+        }
+      },
+      "response": {
+        "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+        "http_code": 403,
+        "headers": {
+          "Server": "nginx",
+          "Date": "Thu, 03 Dec 2026 14:52:36 GMT",
+          "Content-Length": "146",
+          "Content-Type": "text/html",
+          "Access-Control-Allow-Origin": "*",
+          "Connection": "close",
+          "Access-Control-Max-Age": "3600",
+          "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "Access-Control-Allow-Headers": "*"
+        }
+      },
+      "producer": {
+        "modsecurity": "ModSecurity v3.0.17 (Linux)",
+        "connector": "ModSecurity-nginx v1.0.4",
+        "secrules_engine": "Enabled",
+        "components": [
+          "OWASP_CRS/4.30.0\""
+        ]
+      },
+      "messages": [
+        {
+          "message": "SQL Injection Attack Detected via libinjection",
+          "details": {
+            "match": "detected SQLi using libinjection.",
+            "reference": "v14,14t:urlDecodeUni",
+            "ruleId": "942100",
+            "file": "/etc/modsecurity.d/owasp-crs/rules/REQUEST-942-APPLICATION-ATTACK-SQLI.conf",
+            "lineNumber": "46",
+            "data": "Matched Data: 1&1 found within ARGS:q: 1 OR 1=1",
+            "severity": "2",
+            "ver": "OWASP_CRS/4.30.0",
+            "rev": "",
+            "tags": [
+              "application-multi",
+              "language-multi",
+              "platform-multi",
+              "attack-sqli",
+              "paranoia-level/1",
+              "OWASP_CRS",
+              "OWASP_CRS/ATTACK-SQLI",
+              "capec/1000/152/248/66"
+            ],
+            "maturity": "0",
+            "accuracy": "0"
+          }
+        },
+        {
+          "message": "Inbound Anomaly Score Exceeded (Total Score: 5)",
+          "details": {
+            "match": "Matched \"Operator `Ge' with parameter `5' against variable `TX:BLOCKING_INBOUND_ANOMALY_SCORE' (Value: `5' )",
+            "reference": "",
+            "ruleId": "949110",
+            "file": "/etc/modsecurity.d/owasp-crs/rules/REQUEST-949-BLOCKING-EVALUATION.conf",
+            "lineNumber": "222",
+            "data": "",
+            "severity": "0",
+            "ver": "OWASP_CRS/4.30.0",
+            "rev": "",
+            "tags": [
+              "modsecurity",
+              "anomaly-evaluation",
+              "OWASP_CRS"
+            ],
+            "maturity": "0",
+            "accuracy": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "transaction": {
+      "client_ip": "172.18.0.1",
+      "time_stamp": "Thu Dec  3 14:52:36 2026",
+      "server_id": "7b4051c7943cc0e8185f49bcb4b0c7709c48c8f9",
+      "client_port": 36820,
+      "host_ip": "172.18.0.4",
+      "host_port": 8080,
+      "unique_id": "179630955698.287374",
+      "is_interrupted": true,
+      "request": {
+        "method": "GET",
+        "http_version": "1.1",
+        "hostname": "localhost",
+        "uri": "/product?id=1%0BOR%0B1%3D1",
+        "headers": {
+          "Accept-Encoding": "identity",
+          "Host": "localhost:8081",
+          "X-Lab-Case-Id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-mal-004",
+          "User-Agent": "experiment-runner/1.0",
+          "Accept": "application/json",
+          "Connection": "close"
+        }
+      },
+      "response": {
+        "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+        "http_code": 403,
+        "headers": {
+          "Server": "nginx",
+          "Date": "Thu, 03 Dec 2026 14:52:36 GMT",
+          "Content-Length": "146",
+          "Content-Type": "text/html",
+          "Access-Control-Allow-Origin": "*",
+          "Connection": "close",
+          "Access-Control-Max-Age": "3600",
+          "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "Access-Control-Allow-Headers": "*"
+        }
+      },
+      "producer": {
+        "modsecurity": "ModSecurity v3.0.17 (Linux)",
+        "connector": "ModSecurity-nginx v1.0.4",
+        "secrules_engine": "Enabled",
+        "components": [
+          "OWASP_CRS/4.30.0\""
+        ]
+      },
+      "messages": [
+        {
+          "message": "Invalid character in request (non printable characters)",
+          "details": {
+            "match": "Matched \"Operator `ValidateByteRange' with parameter `9,10,13,32-126,128-255' against variable `ARGS:id' (Value: `1\\x0bOR\\x0b1=1' )",
+            "reference": "o13,1o16,1v4,26t:urlDecodeUnio1,1o4,1v16,8t:urlDecodeUni",
+            "ruleId": "920271",
+            "file": "/etc/modsecurity.d/owasp-crs/rules/REQUEST-920-PROTOCOL-ENFORCEMENT.conf",
+            "lineNumber": "1488",
+            "data": "ARGS:id=1\\x0bOR\\x0b1=1",
+            "severity": "2",
+            "ver": "OWASP_CRS/4.30.0",
+            "rev": "",
+            "tags": [
+              "modsecurity",
+              "application-multi",
+              "language-multi",
+              "platform-multi",
+              "attack-protocol",
+              "paranoia-level/2",
+              "OWASP_CRS",
+              "OWASP_CRS/PROTOCOL-ENFORCEMENT",
+              "capec/1000/210/272"
+            ],
+            "maturity": "0",
+            "accuracy": "0"
+          }
+        },
+        {
+          "message": "SQL Injection Attack Detected via libinjection",
+          "details": {
+            "match": "detected SQLi using libinjection.",
+            "reference": "v16,8",
+            "ruleId": "942100",
+            "file": "/etc/modsecurity.d/owasp-crs/rules/REQUEST-942-APPLICATION-ATTACK-SQLI.conf",
+            "lineNumber": "46",
+            "data": "Matched Data: 1&1 found within ARGS:id: 1\\x0bOR\\x0b1=1",
+            "severity": "2",
+            "ver": "OWASP_CRS/4.30.0",
+            "rev": "",
+            "tags": [
+              "application-multi",
+              "language-multi",
+              "platform-multi",
+              "attack-sqli",
+              "paranoia-level/1",
+              "OWASP_CRS",
+              "OWASP_CRS/ATTACK-SQLI",
+              "capec/1000/152/248/66"
+            ],
+            "maturity": "0",
+            "accuracy": "0"
+          }
+        },
+        {
+          "message": "SQL Injection Attack: SQL Boolean-based attack detected",
+          "details": {
+            "match": "Matched \"Operator `StrEq' with parameter `' against variable `TX:1' (Value: `1' )",
+            "reference": "o4,4o5,1o7,1v16,8t:urlDecodeUni,t:replaceComments",
+            "ruleId": "942130",
+            "file": "/etc/modsecurity.d/owasp-crs/rules/REQUEST-942-APPLICATION-ATTACK-SQLI.conf",
+            "lineNumber": "699",
+            "data": "Matched Data: \\x0b1=1 found within ARGS:id: 1",
+            "severity": "2",
+            "ver": "OWASP_CRS/4.30.0",
+            "rev": "",
+            "tags": [
+              "modsecurity",
+              "modsecurity",
+              "application-multi",
+              "language-multi",
+              "platform-multi",
+              "attack-sqli",
+              "paranoia-level/2",
+              "OWASP_CRS",
+              "OWASP_CRS/ATTACK-SQLI",
+              "capec/1000/152/248/66"
+            ],
+            "maturity": "0",
+            "accuracy": "0"
+          }
+        },
+        {
+          "message": "SQL Injection Attack using (X)OR",
+          "details": {
+            "match": "Matched \"Operator `Rx' with parameter `(?i)\\bx?or\\b(?:[\\s\\x0b]+[0-9]{1,10}(?:[\\s\\x0b]*[<->])?|[\\s\\x0b]*[\\\"'][^=]+[\\\"'])|[\\\"'][\\s\\x0b]+\\bx?or\\b[\\s\\x0b]+[^!\\+\\-<->]+[!\\+\\-<->]' against variable `ARGS:id' (Value: `1\\x0bOR\\x0b1=1' )",
+            "reference": "o2,5v16,8t:urlDecodeUni",
+            "ruleId": "942390",
+            "file": "/etc/modsecurity.d/owasp-crs/rules/REQUEST-942-APPLICATION-ATTACK-SQLI.conf",
+            "lineNumber": "1156",
+            "data": "Matched Data: OR\\x0b1= found within ARGS:id: 1\\x0bOR\\x0b1=1",
+            "severity": "2",
+            "ver": "OWASP_CRS/4.30.0",
+            "rev": "",
+            "tags": [
+              "modsecurity",
+              "application-multi",
+              "language-multi",
+              "platform-multi",
+              "attack-sqli",
+              "paranoia-level/2",
+              "OWASP_CRS",
+              "OWASP_CRS/ATTACK-SQLI",
+              "capec/1000/152/248/66"
+            ],
+            "maturity": "0",
+            "accuracy": "0"
+          }
+        },
+        {
+          "message": "Inbound Anomaly Score Exceeded (Total Score: 25)",
+          "details": {
+            "match": "Matched \"Operator `Ge' with parameter `5' against variable `TX:BLOCKING_INBOUND_ANOMALY_SCORE' (Value: `25' )",
+            "reference": "",
+            "ruleId": "949110",
+            "file": "/etc/modsecurity.d/owasp-crs/rules/REQUEST-949-BLOCKING-EVALUATION.conf",
+            "lineNumber": "222",
+            "data": "",
+            "severity": "0",
+            "ver": "OWASP_CRS/4.30.0",
+            "rev": "",
+            "tags": [
+              "modsecurity",
+              "anomaly-evaluation",
+              "OWASP_CRS"
+            ],
+            "maturity": "0",
+            "accuracy": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "transaction": {
+      "client_ip": "172.18.0.1",
+      "time_stamp": "Thu Dec  3 14:52:36 2026",
+      "server_id": "7b4051c7943cc0e8185f49bcb4b0c7709c48c8f9",
+      "client_port": 36834,
+      "host_ip": "172.18.0.4",
+      "host_port": 8080,
+      "unique_id": "179630955694.895992",
+      "is_interrupted": true,
+      "request": {
+        "method": "POST",
+        "http_version": "1.1",
+        "hostname": "localhost",
+        "uri": "/login",
+        "headers": {
+          "Accept-Encoding": "identity",
+          "Content-Length": "32",
+          "X-Lab-Case-Id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-ben-001",
+          "Host": "localhost:8081",
+          "User-Agent": "experiment-runner/1.0",
+          "Accept": "application/json",
+          "Content-Type": "text/plain",
+          "Connection": "close"
+        }
+      },
+      "response": {
+        "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n",
+        "http_code": 403,
+        "headers": {
+          "Server": "nginx",
+          "Date": "Thu, 03 Dec 2026 14:52:36 GMT",
+          "Content-Length": "146",
+          "Content-Type": "text/html",
+          "Access-Control-Allow-Origin": "*",
+          "Connection": "close",
+          "Access-Control-Max-Age": "3600",
+          "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "Access-Control-Allow-Headers": "*"
+        }
+      },
+      "producer": {
+        "modsecurity": "ModSecurity v3.0.17 (Linux)",
+        "connector": "ModSecurity-nginx v1.0.4",
+        "secrules_engine": "Enabled",
+        "components": [
+          "OWASP_CRS/4.30.0\""
+        ]
+      },
+      "messages": [
+        {
+          "message": "Request content type is not allowed by policy",
+          "details": {
+            "match": "Matched \"Operator `Within' with parameter `|application/x-www-form-urlencoded| |multipart/form-data| |text/xml| |application/xml| |application/soap+xml| |application/json|' against variable `TX:content_type' (Value: `|text/plain|' )",
+            "reference": "o0,10v220,10t:lowercase",
+            "ruleId": "920420",
+            "file": "/etc/modsecurity.d/owasp-crs/rules/REQUEST-920-PROTOCOL-ENFORCEMENT.conf",
+            "lineNumber": "983",
+            "data": "|text/plain|",
+            "severity": "2",
+            "ver": "OWASP_CRS/4.30.0",
+            "rev": "",
+            "tags": [
+              "modsecurity",
+              "modsecurity",
+              "application-multi",
+              "language-multi",
+              "platform-multi",
+              "attack-protocol",
+              "paranoia-level/1",
+              "OWASP_CRS",
+              "OWASP_CRS/PROTOCOL-ENFORCEMENT",
+              "capec/1000/255/153"
+            ],
+            "maturity": "0",
+            "accuracy": "0"
+          }
+        },
+        {
+          "message": "Inbound Anomaly Score Exceeded (Total Score: 5)",
+          "details": {
+            "match": "Matched \"Operator `Ge' with parameter `5' against variable `TX:BLOCKING_INBOUND_ANOMALY_SCORE' (Value: `5' )",
+            "reference": "",
+            "ruleId": "949110",
+            "file": "/etc/modsecurity.d/owasp-crs/rules/REQUEST-949-BLOCKING-EVALUATION.conf",
+            "lineNumber": "222",
+            "data": "",
+            "severity": "0",
+            "ver": "OWASP_CRS/4.30.0",
+            "rev": "",
+            "tags": [
+              "modsecurity",
+              "anomaly-evaluation",
+              "OWASP_CRS"
+            ],
+            "maturity": "0",
+            "accuracy": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "transaction": {
+      "client_ip": "172.18.0.1",
+      "time_stamp": "Thu Dec  3 14:52:36 2026",
+      "server_id": "7b4051c7943cc0e8185f49bcb4b0c7709c48c8f9",
+      "client_port": 36846,
+      "host_ip": "172.18.0.4",
+      "host_port": 8080,
+      "unique_id": "179630955656.466737",
+      "is_interrupted": false,
+      "request": {
+        "method": "GET",
+        "http_version": "1.1",
+        "hostname": "localhost",
+        "uri": "/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+        "headers": {
+          "Accept-Encoding": "identity",
+          "Host": "localhost:8081",
+          "X-Lab-Case-Id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-ben-002",
+          "User-Agent": "experiment-runner/1.0",
+          "Accept": "application/json",
+          "Connection": "close"
+        }
+      },
+      "response": {
+        "body": "",
+        "http_code": 200,
+        "headers": {
+          "x-ml-score": "0.004950263774145038",
+          "Content-Length": "86",
+          "x-ml-decision": "allowed",
+          "x-ml-attack-score": "0.004950263774145038",
+          "Connection": "close",
+          "x-ml-model-version": "lr-tfidf-3cls-1.4",
+          "Content-Type": "application/json",
+          "x-lab-case-id": "20261203T145217Z-ec6ceb45-pl2-pd-ext-ben-002",
+          "Date": "Thu, 03 Dec 2026 14:52:36 GMT",
+          "Server": "nginx",
+          "Access-Control-Allow-Headers": "*"
+        }
+      },
+      "producer": {
+        "modsecurity": "ModSecurity v3.0.17 (Linux)",
+        "connector": "ModSecurity-nginx v1.0.4",
+        "secrules_engine": "Enabled",
+        "components": [
+          "OWASP_CRS/4.30.0\""
+        ]
+      },
+      "messages": []
+    }
+  }
+]

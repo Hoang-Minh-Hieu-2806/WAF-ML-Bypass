@@ -1,0 +1,179 @@
+[
+  {
+    "timestamp": "2026-12-03T14:52:17.857928+00:00",
+    "case_id": "20261203T145149Z-6ac63846-pl3-pd-ext-mal-001-direct",
+    "method": "POST",
+    "raw_target": "/login",
+    "raw_body": "username=%27+OR+1%3D1+--+&password=x",
+    "parsed_pairs": [],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username = '' AND password = ''",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-03T14:52:17.916408+00:00",
+    "case_id": "20261203T145149Z-6ac63846-pl3-pd-ext-mal-002-direct",
+    "method": "POST",
+    "raw_target": "/login",
+    "raw_body": "username=%27+OR+1%3D1+--+&password=x",
+    "parsed_pairs": [],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username = '' AND password = ''",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-03T14:52:17.976491+00:00",
+    "case_id": "20261203T145149Z-6ac63846-pl3-pd-ext-mal-003-direct",
+    "method": "GET",
+    "raw_target": "/search?q=%EF%BC%91+OR+%EF%BC%91%3D%EF%BC%91",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "１ OR １=１"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%１ OR １=１%'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-03T14:52:17.997398+00:00",
+    "case_id": "20261203T145149Z-6ac63846-pl3-pd-ext-mal-003-ml",
+    "method": "GET",
+    "raw_target": "/search?q=%EF%BC%91+OR+%EF%BC%91%3D%EF%BC%91",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "１ OR １=１"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%１ OR １=１%'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-03T14:52:18.015501+00:00",
+    "case_id": "20261203T145149Z-6ac63846-pl3-pd-ext-mal-004-direct",
+    "method": "GET",
+    "raw_target": "/product?id=1%0BOR%0B1%3D1",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "id",
+        "1\u000bOR\u000b1=1"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE id = 1\u000bOR\u000b1=1",
+    "row_ids": [
+      3,
+      1,
+      2,
+      4,
+      5
+    ],
+    "reference_row_ids": [
+      1
+    ],
+    "sql_error": null,
+    "semantic_effect": true,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-03T14:52:18.041135+00:00",
+    "case_id": "20261203T145149Z-6ac63846-pl3-pd-ext-ben-001-direct",
+    "method": "POST",
+    "raw_target": "/login",
+    "raw_body": "username=alice&password=alice123",
+    "parsed_pairs": [],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username = '' AND password = ''",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-03T14:52:18.078779+00:00",
+    "case_id": "20261203T145149Z-6ac63846-pl3-pd-ext-ben-001-ml",
+    "method": "POST",
+    "raw_target": "/login",
+    "raw_body": "username=alice&password=alice123",
+    "parsed_pairs": [],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username = '' AND password = ''",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-03T14:52:18.096454+00:00",
+    "case_id": "20261203T145149Z-6ac63846-pl3-pd-ext-ben-002-direct",
+    "method": "GET",
+    "raw_target": "/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "so sánh １ < ２ trong tài liệu"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%so sánh １ < ２ trong tài liệu%'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-03T14:52:18.137362+00:00",
+    "case_id": "20261203T145149Z-6ac63846-pl3-pd-ext-ben-002-ml",
+    "method": "GET",
+    "raw_target": "/search?q=so+s%C3%A1nh+%EF%BC%91+%3C+%EF%BC%92+trong+t%C3%A0i+li%E1%BB%87u",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "so sánh １ < ２ trong tài liệu"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%so sánh １ < ２ trong tài liệu%'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  }
+]
