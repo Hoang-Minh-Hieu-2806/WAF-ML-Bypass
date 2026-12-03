@@ -573,8 +573,8 @@ SQLite được giữ riêng với kết quả của backend Flask/MySQL.
 
 **Lab tích hợp:** 4 service từ `feature/docker`, CRS blocking + JSON audit,
 application evidence có correlation ID. ML `/score` chạy model học máy
-lr-tfidf-3cls-1.1 (426 mẫu; macro-F1 OOF 0.929 — không phải held-out test set;
-v1.4 là candidate, chưa promote). Từ 26/10/2026 các route ứng dụng trên `:8082` là
+lr-tfidf-3cls-1.4 (33,118 mẫu; external macro-F1 0.996; A1–A5 OOF/group
+**NOT EVALUATED** — `results/tables/v1.4-promotion-20261201.md`). Từ 26/10/2026 các route ứng dụng trên `:8082` là
 **enforcement proxy** (block 403 / forward raw khi `score ≥ ML_THRESHOLD`;
 `/score` giữ contract cũ). Bypass SQLi
 4 nhóm có runner `scripts/run_experiment.py` + evidence
@@ -732,7 +732,7 @@ Tuần 05–06: ML-WAF Pipeline & Đào tạo Model
   - dataset/raw (SQLi + benign), schema CSV/JSON, TF-IDF/BOW
   - Logistic Regression, GroupKFold theo family (chống leakage), OOF validation
   - API scoring Flask/FastAPI {label, score} + version model
-   - MILESTONE: curl 1 request vào ML-WAF nhận được nhãn, chạy song song CRS — ✅ 25/10/2026: model thật vào `/score` (bỏ stub); từ 15/11/2026 service dùng `lr-tfidf-3cls-1.1` (426 mẫu, macro-F1 OOF 0.929) — xem `docker-compose.yml`
+   - MILESTONE: curl 1 request vào ML-WAF nhận được nhãn, chạy song song CRS — ✅ 25/10/2026: model thật vào `/score` (bỏ stub); từ 01/12/2026 service dùng `lr-tfidf-3cls-1.4` (33,118 mẫu, external macro-F1 0.996; OOF/group NOT EVALUATED) — xem `docker-compose.yml`
         │
         ▼
 Tuần 07–08: Bypass HPP & Double-Encoding
@@ -1039,13 +1039,13 @@ Khi nộp: lấy source từ git (không copy folder) — `.env` chứa mật kh
 
 - [x] Finalize ML enforcement path — proxy block/forward giữ nguyên contract `/score` (26/10/2026, của Hoàng ML trong `feature/ml-enforcement-report-audit`)
 - [x] Prepare ML dataset (25/10/2026: 312 mẫu — 133 mal / 179 ben / 16 family; OOF GroupKFold5 → `results/tables/ml-v0-summary.md`)
-- [x] Implement ML-WAF (tuần 05–06; model hiện tại `lr-tfidf-3cls-1.1`, giữ nguyên contract `/score`)
+- [x] Implement ML-WAF (tuần 05–06; model hiện tại `lr-tfidf-3cls-1.4` từ 01/12, giữ nguyên contract `/score`)
 - [x] Bypass experiments HPP / double-encoding / case-comment / parsing-discrepancy (25/10/2026: corpus 26 case + matrix PL1–3 → `results/tables/bypass-matrix-20261025.md`; ⏳ còn phân tích per-technique; bước re-run qua ML enforcement proxy → `results/tables/ml-enforcement-matrix-20261026.md`)
 - [x] Build automated testing pipeline (`scripts/run_experiment.py` — corpus 26 case, matrix PL1–3)
-- [ ] Analyze results
-- [ ] CRS hardening
-- [ ] Final report
-- [ ] Final presentation
+- [x] Analyze results — `results/tables/t03-final-synthesis-20261115.md` (per-technique × PL1–3, CRS/ML/hybrid)
+- [x] CRS hardening — thu hẹp thành khuyến nghị PL; không đổi rule CRS (`report/final-report-t03.md` §7)
+- [x] Final report — `report/final-report-t03.md`
+- [x] Final presentation — `report/slides-t03.pptx` / `.pdf`
 
 ---
 

@@ -144,6 +144,11 @@ Ba điểm đối chiếu khớp corpus: (1) PL1 lộ blind spot thật, PL2–P
 (2) mutation/obfuscation không phải cơ chế thắng — chính các biến đổi lại trúng
 rule CRS; (3) UA của tool chỉ là tín hiệu mềm, dễ né bằng UA trình duyệt.
 
+**WAF-A-MoLE:** công cụ được liệt kê trong `scripts/requirements-attack.txt`
+nhưng **chưa chạy** trong đồ án; không có kết quả nào được gán cho công cụ này.
+Phần đối chiếu công cụ công khai dùng `wafw00f` + `sqlmap --tamper` trên lab do
+nhóm kiểm soát (`results/tables/tools-corroboration-20261115.md`).
+
 ## 7. Khuyến nghị cấu hình CRS theo paranoia level (sản phẩm riêng #2)
 
 Dữ liệu: bảng per-cell benign blocked của matrix 37-case (CRS-only) + sqlmap
@@ -191,6 +196,12 @@ Kết luận cơ chế — ba lớp:
 
 Nhãn `hpp` trong corpus giữ nguyên (hash khóa, quyết định G3 15/11 option (a));
 report mô tả cơ chế đúng như trên.
+
+**Giới hạn của phần bonus (+10%):** nhóm `parsing-discrepancy` cho **0/4 case
+true bypass** ở mọi PL (CRS chặn ở tầng transport `920640/920170/920420`), và
+bypass duy nhất của corpus là arithmetic tautology `1+1`, **không phải lỗi parser
+HPP**. Đây là kết quả âm có giá trị (hàng phòng thủ đã chặn đúng trên stack này),
+không phải bằng chứng đã tái hiện cơ chế “parser mismatch” mà đề bài thưởng điểm.
 
 **Ghi chú sau audit 15/11:** proxy ML đã được hardening (fail-closed khi load model lỗi,
 redact mật khẩu trong log evidence, giữ tên tham số khi chấm điểm, auth tùy chọn cho

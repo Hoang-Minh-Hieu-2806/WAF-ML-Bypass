@@ -9,9 +9,9 @@ Client -> 127.0.0.1:8082 -> waf-ml:5001 -> web-app:5000 -> db:3306
                               └─ /score (contract API)
 ```
 
-`waf-ml` chạy model lr-tfidf-1.0 (LogisticRegression + TF-IDF n-gram ký tự,
-train trong container; F1 0.9076 / FPR 0.0168 — OOF validation GroupKFold5
-group=family trên n=312). `/score` giữ contract; route ứng dụng được chấm rồi
+`waf-ml` chạy model `lr-tfidf-3cls-1.4` (LogisticRegression + TF-IDF char_wb,
+fit 33,118 mẫu; external macro-F1 0.996; A1–A5 family-disjoint OOF/group
+**NOT EVALUATED** — `results/tables/v1.4-promotion-20261201.md`). `/score` giữ contract; route ứng dụng được chấm rồi
 block/forward end-to-end với threshold cấu hình. MySQL không publish port ra host;
 các HTTP port chỉ bind loopback. Bridge Docker không chặn outbound Internet.
 

@@ -47,8 +47,8 @@ python scripts/run_experiment.py --crs-backend ml --levels 1 2 3
 ```
 
 Kỳ vọng: CRS health/benign 200 và SQLi 403. `/score` trả score của model thật
-`lr-tfidf-1.0` (F1 0.9076 — **OOF GroupKFold5 trên n=312**, không phải held-out
-test set). ML enforcement proxy cho benign qua backend và trả 403 cho SQLi
+`lr-tfidf-3cls-1.4` (33,118 mẫu; external macro-F1 0.996; family-disjoint
+OOF/group **NOT EVALUATED**). ML enforcement proxy cho benign qua backend và trả 403 cho SQLi
 có score ≥ `ML_THRESHOLD` (default 0.5). Runner
 `scripts/run_experiment.py` kiểm chứng thêm direct controls,
 audit SQLi `942xxx`, inbound block `949110` và application evidence. Mỗi run
@@ -84,9 +84,9 @@ Các test app dùng database mock; smoke runner mới kiểm chứng MySQL thậ
 - App JSONL: `logs/application/integrated/app.jsonl`; stdout SQL vẫn có.
 - `.env`, logs và raw results không commit. Không lưu Compose config đầy đủ
   hoặc container environment vào evidence vì có thể chứa mật khẩu `.env`.
-- ML `/score` chạy model lr-tfidf-1.0 (train thật trong container); đánh giá
-  **OOF validation** n=312 GroupKFold5: F1 0.9076, FPR 1.68% —
-  `results/tables/ml-v0-summary.md`. Từ 26/10/2026 các route ứng dụng trên
+- ML `/score` chạy model `lr-tfidf-3cls-1.4` (33,118 mẫu; external macro-F1 0.996;
+  family-disjoint OOF/group **NOT EVALUATED** —
+  `results/tables/v1.4-promotion-20261201.md`). Từ 26/10/2026 các route ứng dụng trên
   `:8082` là **enforcement proxy** (`CRS → ML → web-app` khi chạy hybrid;
   mặc định compose vẫn CRS-only `waf-crs → web-app:5000`).
 
