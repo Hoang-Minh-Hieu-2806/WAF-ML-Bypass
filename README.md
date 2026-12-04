@@ -1,10 +1,20 @@
+# TL;DR (English)
+
+- T03 is a local, Docker-based study of signature-based OWASP CRS and a three-class ML web application firewall.
+- We measured four SQL injection evasion families with request, WAF, and application-effect evidence.
+- The frozen 37-case lab corpus produced one true bypass; requests that passed without an application effect were not counted as bypasses.
+- CRS PL3 blocked all 10 accented Vietnamese search terms in a paired 10-term lab sample; PL1 and PL2 blocked none of the accented terms.
+- The served model remains `lr-tfidf-3cls-1.4` and CRS remains at PL1; candidates v1.5–v1.11 were not promoted.
+- Family-disjoint evaluation is still **NOT EVALUATED** for the original 33,118 HttpParams/Mendeley training rows because those sources lack family labels.
+- The dataset expansion track closed at v1.11: its full-fit external macro-F1 gain over v1.4 was 0.0020, below the stated 0.01 practical-significance threshold.
+
 # T03 — ML-based WAF & Evasion Techniques
 
 > **Nghiên cứu WAF học máy và kỹ thuật né tránh: tái lập tấn công đối kháng trên môi trường phòng thí nghiệm**
 
 <p align="center">
 
-![Status](https://img.shields.io/badge/status-in%20development-yellow)
+![Status](https://img.shields.io/badge/status-completed-brightgreen)
 ![Project](https://img.shields.io/badge/project-T03-blue)
 ![Security](https://img.shields.io/badge/domain-Web%20Security-red)
 ![WAF](https://img.shields.io/badge/WAF-ModSecurity%20%7C%20ML-orange)
@@ -183,7 +193,7 @@ Các kỹ thuật được nghiên cứu trong môi trường lab do nhóm kiể
 
 ## 🔬 Experimental Pipeline
 
-Mỗi thí nghiệm sẽ được thực hiện theo pipeline:
+Các thí nghiệm được thực hiện theo pipeline:
 
 ```text
 Original Payload
@@ -212,7 +222,7 @@ Send to WAF
                  Analyze Cause
 ```
 
-Đối với mỗi test case, nhóm sẽ ghi nhận:
+Với mỗi test case, nhóm ghi nhận:
 
 - WAF decision;
 - HTTP response;
@@ -291,17 +301,8 @@ Total Malicious Requests
 
 ## 📋 Experimental Matrix
 
-Kết quả cuối cùng dự kiến được tổng hợp:
-
-| Technique | Total Tests | CRS Blocked | CRS Bypass | ML Blocked | ML Bypass |
-|---|---:|---:|---:|---:|---:|
-| Baseline | TBD | TBD | TBD | TBD | TBD |
-| HPP / Fragmentation | TBD | TBD | TBD | TBD | TBD |
-| Double Encoding | TBD | TBD | TBD | TBD | TBD |
-| Case + SQL Comment | TBD | TBD | TBD | TBD | TBD |
-| Parsing Discrepancy | TBD | TBD | TBD | TBD | TBD |
-
-`TBD` sẽ được thay thế bằng kết quả thực nghiệm thực tế.
+Kết quả đã được tổng hợp trong [báo cáo cuối](./report/final-report-t03.md) và
+[bảng synthesis theo kỹ thuật, PL và đường WAF](./results/tables/t03-final-synthesis-20261115.md).
 
 ---
 
@@ -309,7 +310,7 @@ Kết quả cuối cùng dự kiến được tổng hợp:
 
 Một phần của đồ án là nghiên cứu ảnh hưởng của **Paranoia Level** đối với khả năng phát hiện.
 
-Dự kiến đánh giá:
+Đã đo PL1–PL3 và đối chiếu detection, bypass, false positive cùng rule được kích hoạt:
 
 ```text
 Paranoia Level 1
@@ -717,7 +718,9 @@ DOI:
 
 ## 🗓️ Project Roadmap
 
-Đồ án triển khai trong **12 tuần (triển khai lặp)**, theo kế hoạch nội bộ của nhóm.
+Đồ án được triển khai trong **12 tuần (triển khai lặp)** theo kế hoạch nội bộ.
+Roadmap dưới đây là kế hoạch ban đầu; trạng thái thực tế và kết quả đã hoàn tất
+nằm ở [Project Status](#-project-status) và [báo cáo cuối](./report/final-report-t03.md).
 
 ```text
 Tuần 01–02: Tổng quan & Lab Docker
@@ -1023,9 +1026,9 @@ Repository này thể hiện các kỹ năng phục vụ CV:
 
 ## 🚧 Project Status
 
-**Status (01/12/2026): lab + CRS + enforcement proxy + corpus 37 case × PL1–3 + bảng per-technique/hybrid + report/slide/demo đã hoàn thành; G3 đã ký; `main` đã merge. Model serve là `lr-tfidf-3cls-1.4` (promote theo yêu cầu chủ đồ án 01/12; A1–A5 OOF/group vẫn NOT EVALUATED — xem `results/tables/v1.4-promotion-20261201.md`). v1.5/v1.5.1/v1.6 là candidate, không serve.**
+**Status (04/12/2026): đồ án T03 đã hoàn tất và báo cáo đã chốt; lab, CRS, ML enforcement proxy, corpus 37 case, thí nghiệm PL1–PL3, report và slide đều có evidence. Nhánh `main` đã hợp nhất audit. Model serve giữ nguyên `lr-tfidf-3cls-1.4`, CRS PL1; không candidate nào từ v1.5 đến v1.11 được promote. A1–A5 family-disjoint cho 33,118 dòng gốc vẫn NOT EVALUATED — xem [quyết định v1.4](./results/tables/v1.4-promotion-20261201.md) và [bổ sung dataset expansion trong báo cáo cuối](./report/final-report-t03.md).**
 
-**Cập nhật audit 03/12/2026:** WAF-A-MoLE đã chạy PL1–PL3 (`results/tables/wafamole-corroboration-20261203.md`, 0 bypass); OOF pseudo-family của v1.4 macro-F1 0.9975 (`results/tables/v1.4-oof-group-disjoint-20261203.md`, không thay thế family metadata thật); parsing-discrepancy mở rộng 6 case vẫn 0 true bypass kèm root-cause (`results/tables/parsing-discrepancy-extended-20261203.md`). Không promote, không đổi model/CRS default; chi tiết `report/audit-followup-20261203.md`.
+**Cập nhật audit 03–04/12/2026:** WAF-A-MoLE PL1–PL3 có 0 true bypass; pseudo-family OOF v1.4 đạt macro-F1 0.9975 nhưng không thay thế family metadata thật; parsing-discrepancy mở rộng có 0 true bypass. Dataset expansion v1.8–v1.11 đã đóng mà không promote; 33,118 dòng gốc vẫn NOT EVALUATED family-disjoint. Phép đo CRS tiếng Việt ghi nhận 10/10 từ khóa có dấu bị chặn ở PL3 và 0/10 ở PL1–PL2. Xem phần [khuyến nghị CRS theo PL](./report/final-report-t03.md#crs-vietnamese-false-positive) và phần [dataset expansion v1.8–v1.11](./report/final-report-t03.md#dataset-expansion-v1-8-v1-11) trong báo cáo cuối.
 
 Khi nộp: lấy source từ git (không copy folder) — `.env` chứa mật khẩu lab và bị gitignore; các file `results/raw/experiments/*/results.json` cần thiết để kiểm tra hash đã được force-add vào `results/raw/locked/` (bản gốc vẫn bị ignore).
 
@@ -1042,12 +1045,12 @@ Khi nộp: lấy source từ git (không copy folder) — `.env` chứa mật kh
 - [x] ModSecurity + OWASP CRS: baseline SQLite PL1–PL3 (13 case) + tích hợp Flask/MySQL (18/10/2026)
 - [x] Hợp đồng tích hợp và tài liệu: `docs/architecture.md`, `docs/interfaces.md`, `docs/quickstart-lab.md`, `docs/waf-crs.md`
 
-### In Progress
+### Completed
 
 - [x] Finalize ML enforcement path — proxy block/forward giữ nguyên contract `/score` (26/10/2026, của Hoàng ML trong `feature/ml-enforcement-report-audit`)
 - [x] Prepare ML dataset (25/10/2026: 312 mẫu — 133 mal / 179 ben / 16 family; OOF GroupKFold5 → `results/tables/ml-v0-summary.md`)
 - [x] Implement ML-WAF (tuần 05–06; model hiện tại `lr-tfidf-3cls-1.4` từ 01/12, giữ nguyên contract `/score`)
-- [x] Bypass experiments HPP / double-encoding / case-comment / parsing-discrepancy (25/10/2026: corpus 26 case + matrix PL1–3 → `results/tables/bypass-matrix-20261025.md`; ⏳ còn phân tích per-technique; bước re-run qua ML enforcement proxy → `results/tables/ml-enforcement-matrix-20261026.md`)
+- [x] Bypass experiments HPP / double-encoding / case-comment / parsing-discrepancy (corpus khóa 37 case; kết quả theo kỹ thuật tại `results/tables/t03-final-synthesis-20261115.md`)
 - [x] Build automated testing pipeline (`scripts/run_experiment.py` — corpus 26 case, matrix PL1–3)
 - [x] Analyze results — `results/tables/t03-final-synthesis-20261115.md` (per-technique × PL1–3, CRS/ML/hybrid)
 - [x] CRS hardening — thu hẹp thành khuyến nghị PL; không đổi rule CRS (`report/final-report-t03.md` §7)

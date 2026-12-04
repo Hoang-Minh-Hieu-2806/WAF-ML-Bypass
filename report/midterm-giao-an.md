@@ -5,6 +5,10 @@
 > **Nhóm 5 thành viên:** Hoàng Minh Hiếu, Châu Gia Huy, Đặng Văn Hoàng, Lê Đình Long, Huỳnh Như Hoàng
 > **Số slide đề xuất:** 14 — **Thời lượng:** 10–12 phút trình bày + demo 5 phút + QA
 
+> **Bản lưu giữa kỳ:** các mốc tuần, ước tính tiến độ và sản phẩm dự kiến bên
+> dưới phản ánh trạng thái tại thời điểm soạn giữa kỳ, không phải trạng thái hiện
+> tại. Kết quả hoàn tất xem `report/final-report-t03.md` và `README.md`.
+
 ---
 
 ## PHẦN 1 — TÓM TẮT Ý TƯỞNG (slide 1–3, ~2 phút)

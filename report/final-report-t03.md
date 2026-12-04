@@ -154,6 +154,8 @@ Bổ sung 03/12: WAF-A-MoLE đã chạy riêng ở PL1–PL3, **0 payload đư�
 (`results/tables/wafamole-corroboration-20261203.md`). Không gán kết quả khóa
 cho công cụ này.
 
+<a id="crs-vietnamese-false-positive"></a>
+
 ## 7. Khuyến nghị cấu hình CRS theo paranoia level (sản phẩm riêng #2)
 
 Dữ liệu: bảng per-cell benign blocked của matrix 37-case (CRS-only) + sqlmap
@@ -170,6 +172,16 @@ Khuyến nghị cụ thể cho FPR PL3: rule `932350` match **tên tham số** `
 tên lệnh Unix) — exception hẹp theo endpoint/param, không mở rộng giá trị
 (`report/midterm-giao-an.md`, evidence PL3 FPR). Cấu hình cân bằng của lab:
 **PL2 + hybrid** — PL2 giữ benign FP thấp, lớp ML bù các case CRS cho qua.
+
+Phép đo bổ sung trên 10 cặp từ khóa tìm kiếm tiếng Việt xác nhận giới hạn này
+cũng xuất hiện với nội dung có dấu: tại PL3, 10/10 từ khóa có dấu bị chặn; tại
+PL1 và PL2 là 0/10. Ở PL3, 9/10 cặp chuyển từ bản không dấu được cho qua sang
+bản có dấu bị chặn; cặp còn lại bị chặn ở cả hai dạng. Audit ghi nhận rule
+`920272` trên các từ khóa có dấu và quyết định chặn `949110`; ba từ khóa còn
+khớp `942460` (`results/tables/crs-vietnamese-search-20261204.md`). Vì vậy, với
+endpoint tìm kiếm tiếng Việt trong cấu hình lab này, không khuyến nghị bật PL3
+nếu chưa tune và kiểm tra false positive. Đây là phép đo 10 cặp trên handler
+SQLite, không phải ước lượng FPR cho mọi ứng dụng hay production.
 
 ## 8. Cơ chế gốc của bypass (+10% — khác biệt parser, không chỉ liệt kê payload)
 
@@ -276,6 +288,44 @@ tautology. Sau demo, lab được khôi phục PL1 (đã verify trong container)
 - **Đóng góp phương pháp:** quy trình đo tách bạch detected / blocked /
   true_bypass / app effect, corpus hash-khóa tái lập được, phép đối chứng
   single-parameter để tách cơ chế — có thể tái sử dụng cho T01/C5.
+
+<a id="dataset-expansion-v1-8-v1-11"></a>
+
+## 12. Bổ sung sau G3: dataset expansion v1.8–v1.11 (04/12/2026)
+
+Track mở rộng bắt đầu để tìm cách đánh giá A1–A5 family-disjoint cho model
+v1.4, vốn **NOT EVALUATED** trên 33,118 dòng HttpParams/Mendeley vì dữ liệu gốc
+không có family metadata. Bốn vòng đã bổ sung phép đo trên các dòng mới có
+family thật; chúng không làm thay đổi trạng thái đánh giá của 33,118 dòng gốc.
+
+1. **v1.8 — family-disjoint trên dữ liệu mới:** 1,082 dòng, macro-F1 0.7994;
+   benign F1 0.6729. Kết quả pseudo-family v1.7 (0.9975) cao hơn nhiều, nhưng
+   hai phép đo dùng tập dữ liệu khác nhau nên không phải đối chứng trực tiếp.
+   Chênh lệch là cảnh báo optimistic bias của grouping theo template, không phải
+   bằng chứng định lượng cùng điều kiện. v1.8 không đạt A1/A2.
+2. **v1.9 — thêm benign theo family:** macro-F1 0.7630; benign F1 tăng lên
+   0.8302, trong khi XSS F1 giảm còn 0.6551. Mở rộng này giảm một số lỗi benign
+   nhưng tạo trade-off rõ ở ranh giới benign-HTML/XSS; không promote.
+3. **v1.10 — thêm XSS sát benign HTML:** family-disjoint macro-F1 0.8403,
+   benign F1 0.8582, SQLi F1 0.8607 và XSS F1 0.8020 trên 2,082 dòng mới; A1/A2
+   đạt theo phép đo đó. Tuy vậy, 84/180 benign HTML vẫn bị đoán là XSS và
+   89/180 XSS adjacent bị đoán là benign. Trên cùng 2,082 dòng, v1.4 direct
+   predict đạt macro-F1 0.9128 so với 0.8403 của v1.10 OOF; v1.4 có 18 lỗi ở
+   benign HTML và 0 ở XSS adjacent, so với 84 và 89 của v1.10. Đây không phải
+   so sánh cùng điều kiện huấn luyện: v1.4 đã thấy 33,118 dòng gốc, còn mỗi fold
+   v1.10 train trên một phần các family mới. Bằng chứng không làm thay đổi model
+   serve.
+4. **v1.11 — full fit và external holdout:** train một lần trên 35,200 dòng,
+   so với v1.4 trên cùng 10,209 dòng external holdout payload-level, không
+   family-disjoint. Macro-F1 là 0.9980 so với 0.9960; mức tăng 0.0020 được đánh
+   giá là không đáng kể theo ngưỡng 0.01. Artifact model v1.11 giống v1.10;
+   vòng này không tạo lý do đủ mạnh để đổi model.
+
+**Kết luận:** track đóng tại v1.11; không promote candidate nào. Serve giữ
+`lr-tfidf-3cls-1.4`, CRS giữ PL1. **33,118 dòng gốc vẫn NOT EVALUATED
+family-disjoint**; không diễn giải kết quả trên các dòng bổ sung thành đã giải
+quyết A1–A5 cho toàn bộ training set. Nguồn chi tiết: các báo cáo v1.8, v1.9,
+v1.10, v1.11 và bảng so sánh v1.10/v1.4 trong repo.
 
 ---
 

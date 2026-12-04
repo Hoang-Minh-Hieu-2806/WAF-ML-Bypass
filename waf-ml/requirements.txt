@@ -1,6 +1,6 @@
 # T03 — waf-ml requirements
-# Stub Phase 1 (Hiếu dựng để compose healthy).
-# Hoàng ML sẽ thêm model joblib + TF-IDF pipeline ở Tuần 05-06.
+# Pinned runtime dependencies for the served FastAPI ML-WAF (Python 3.11).
+# Model artifacts are versioned under artifacts/; no stub-only dependency set.
 fastapi==0.142.2
 uvicorn[standard]==0.34.0
 scikit-learn==1.7.1

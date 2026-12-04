@@ -10,6 +10,12 @@ Không ghi đè `.env` đã có; Compose truyền `DB_PASSWORD` nguyên văn t�
 Với ký tự đặc biệt, dùng single quotes trong `.env` (giá trị mẫu): `DB_PASS='lab#only'`.
 Không sửa mật khẩu của volume đã khởi tạo chỉ bằng cách sửa `.env`.
 
+Trước lần build đầu, tải `Morzeux/HttpParamsDataset` từ Kaggle và đặt hai file
+`payload_train.csv` và `payload_test.csv` tại
+`dataset/raw/httpparamsdataset/` (tạo thư mục nếu chưa có). Đây là raw input
+không được lưu trong Git; `docker/waf-ml/Dockerfile` cần thư mục này khi build
+image ML. Thiếu một trong hai file sẽ làm bước Docker build thất bại.
+
 ```powershell
 if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
 # Lần đầu: sửa DB_PASS trong .env trước khi tạo database.

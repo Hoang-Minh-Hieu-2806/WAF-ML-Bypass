@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            waf-ml/requirements.txt
+            web-app/requirements.txt
+      - name: Install runtime and CI dependencies
+        run: >-
+          python -m pip install -r waf-ml/requirements.txt
+          -r web-app/requirements.txt pytest==8.4.2 httpx==0.28.1 ruff==0.17.6
+      - name: Test CRS helpers
+        working-directory: waf-crs
+        run: python -m pytest -q
+      - name: Test experiment helpers
+        working-directory: scripts
+        run: python -m pytest -q
+      - name: Test web app
+        working-directory: web-app
+        run: python -m pytest -q
+      - name: Start loopback backend and ML service for contract tests
+        env:
+          ML_MODEL_DIR: artifacts/v1.4
+          ML_BACKEND: http://127.0.0.1:5002
+          ML_EVIDENCE_LOG: /tmp/ci-ml-evidence.jsonl
+        run: |
+          python -u .github/scripts/ci_backend.py > /tmp/ci-backend.log 2>&1 &
+          (cd waf-ml && python -m uvicorn app:app --host 127.0.0.1 --port 5001) > /tmp/ci-ml.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:5001/health; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/ci-backend.log /tmp/ci-ml.log
+          exit 1
+      - name: Test ML service and training helpers
+        working-directory: waf-ml
+        env:
+          ML_MODEL_DIR: artifacts/v1.4
+          ML_BACKEND: http://127.0.0.1:5002
+          ML_EVIDENCE_LOG: /tmp/ci-ml-evidence.jsonl
+        run: python -m pytest -q
+      - name: Report Ruff findings without failing on style
+        run: ruff check waf-crs scripts web-app waf-ml --output-format=github --exit-zero

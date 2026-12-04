@@ -5,6 +5,10 @@
 > §14 checklist R0–R13, §9.5 tiêu chí chấp nhận A1–A7, §12.1 run matrix,
 > §16 risk register. Kế hoạch này là **lập lịch thực thi**, không đổi thiết kế.
 > **Ngày lập:** 12/11/2026.
+>
+> **Lưu trữ:** đây là kế hoạch theo cửa sổ 13–26/11/2026, không phải bảng
+> trạng thái hiện hành. Kết quả cuối và trạng thái hoàn tất xem
+> `report/final-report-t03.md` và `README.md`.
 
 ---
 

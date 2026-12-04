@@ -1,6 +1,8 @@
 # Technical Design v3.1 — Mở rộng WAF SQLi → SQLi + XSS
 
 > **Trạng thái tài liệu:** THIẾT KẾ + AUDIT. Chưa triển khai. Chưa merge/commit/restore.
+> **Ảnh chụp thiết kế:** trạng thái trên mô tả thời điểm lập thiết kế; triển khai
+> và kết quả cuối cùng được ghi trong `report/final-report-t03.md`.
 > **v3.1** = v3 + 9 chỉnh sửa bắt buộc từ review chủ dự án (X5 accounting, ML
 > enforcement policy, browser verification tách app-control/WAF-path, ML
 > acceptance, timeline không vòng lặp, endpoint an toàn, schema làm rõ,
