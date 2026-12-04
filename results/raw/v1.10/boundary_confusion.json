@@ -1,0 +1,89 @@
+{
+  "self.benign.html18.v2": {
+    "v1_9": {
+      "rows": 180,
+      "correct": 27,
+      "accuracy": 0.15,
+      "confusion": [
+        [
+          27,
+          0,
+          153
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "benign_rows": 180,
+      "benign_correct": 27,
+      "benign_errors": 153,
+      "benign_error_targets": {
+        "xss": 153
+      }
+    },
+    "v1_10": {
+      "rows": 180,
+      "correct": 96,
+      "accuracy": 0.5333333333333333,
+      "confusion": [
+        [
+          96,
+          0,
+          84
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "benign_rows": 180,
+      "benign_correct": 96,
+      "benign_errors": 84,
+      "benign_error_targets": {
+        "xss": 84
+      }
+    }
+  },
+  "self.xss.html18-adjacent.v1": {
+    "v1_9": null,
+    "v1_10": {
+      "rows": 180,
+      "correct": 91,
+      "accuracy": 0.5055555555555555,
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          89,
+          0,
+          91
+        ]
+      ],
+      "benign_rows": 0,
+      "benign_correct": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    }
+  }
+}
