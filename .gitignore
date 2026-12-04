@@ -190,6 +190,9 @@ lightning_logs/
 # Large / generated data in raw and processed (placeholders stay tracked)
 dataset/raw/*
 !dataset/raw/.gitkeep
+!dataset/raw/candidate-sources-20261204/
+!dataset/raw/candidate-sources-20261204/seclists/
+!dataset/raw/candidate-sources-20261204/seclists/**
 dataset/processed/*
 !dataset/processed/.gitkeep
 
@@ -241,6 +244,8 @@ results/**
 # Exception: parsing-discrepancy mở rộng (sau G3) — raw evidence hash-locked.
 !results/raw/parsing-discrepancy-extended/
 !results/raw/parsing-discrepancy-extended/**
+!results/raw/v1.8/
+!results/raw/v1.8/**
 
 # Local WAF-A-MoLE upstream clone (có .git riêng): chỉ giữ adapter tự viết.
 tools/wafa-mole/*

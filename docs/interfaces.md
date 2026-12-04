@@ -86,3 +86,13 @@ tham chiếu trên cùng connection. SQL error/echo/HTTP 200 không đủ chứn
 bypass. True bypass của CRS dùng tiêu chí được cho qua + không có SQLi detection
 + semantic effect. Lưu riêng detected/blocked/reached/effect để có thể báo thêm
 tiêu chí blocking-based nếu định nghĩa rõ.
+
+## 6. Dataset expansion sources/licenses (04/12/2026)
+
+| Nguồn | License | Family metadata | Dùng trong v1.8 |
+|---|---|---|---|
+| `T03-self-generated-v18` (`waf-ml/dataset_expansion.py`) | Tạo nội bộ cho nghiên cứu học thuật phi thương mại | Có, do generator định nghĩa rõ (`self.sqli.*`, `self.xss.*`, `self.benign.*`) | Có |
+| `SecLists@master`, `Fuzzing/Databases/SQLi/Generic-SQLi.txt`, `Fuzzing/Databases/SQLi/sqli.auth.bypass.txt`, `Fuzzing/XSS/robot-friendly/XSS-Jhaddix.txt` | MIT, `https://github.com/danielmiessler/SecLists/blob/master/LICENSE` | Có theo category/file của nguồn (`seclists.sqli.generic`, `seclists.sqli.auth_bypass`, `seclists.xss.jhaddix`) | Có, giữ attribution + hash file gốc |
+| HTTP CSIC 2010 | Research/fair-use, không rõ điều khoản phân phối | Không có family thật, chỉ normal/anomalous | Không; loại vì không đủ điều kiện family-disjoint |
+
+Mọi dòng append trong v1.8 có `source` + `family`; dữ liệu v1.4 giữ nguyên.
