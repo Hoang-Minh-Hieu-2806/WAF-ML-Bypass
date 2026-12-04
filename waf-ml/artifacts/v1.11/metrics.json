@@ -1,0 +1,130 @@
+{
+  "model_version": "lr-tfidf-3cls-1.11",
+  "generated_at": "2026-12-04T11:37:42.825111+00:00",
+  "sklearn_version": "1.9.1",
+  "dataset": {
+    "v1_4_fit_rows": 33118,
+    "v1_4_fit_duplicates_removed": 0,
+    "v1_8_new_rows_kept": 1082,
+    "v1_9_targeted_rows_added": 820,
+    "v1_10_adjacent_rows_added": 180,
+    "total_new_family_rows": 2082,
+    "total_fit_rows": 35200
+  },
+  "evaluation_external_holdout": {
+    "scope": "HttpParams external test; payload-level, NOT group-disjoint",
+    "rows": 10209,
+    "v1_4_baseline": {
+      "rows": 10209,
+      "accuracy": 0.999510236066216,
+      "macro_f1": 0.9960145378516216,
+      "per_class": {
+        "benign": {
+          "precision": 0.9992211838006231,
+          "recall": 1.0,
+          "f1": 0.9996104402025711,
+          "support": 6415
+        },
+        "sqli": {
+          "precision": 1.0,
+          "recall": 0.9997235277854576,
+          "f1": 0.9998617447808654,
+          "support": 3617
+        },
+        "xss": {
+          "precision": 1.0,
+          "recall": 0.9774011299435028,
+          "f1": 0.9885714285714285,
+          "support": 177
+        }
+      },
+      "confusion_labels": [
+        "benign",
+        "sqli",
+        "xss"
+      ],
+      "confusion_matrix": [
+        [
+          6415,
+          0,
+          0
+        ],
+        [
+          1,
+          3616,
+          0
+        ],
+        [
+          4,
+          0,
+          173
+        ]
+      ]
+    },
+    "v1_11_full_fit": {
+      "rows": 10209,
+      "accuracy": 0.9997061416397296,
+      "macro_f1": 0.997982051431091,
+      "per_class": {
+        "benign": {
+          "precision": 0.9995325646618884,
+          "recall": 1.0,
+          "f1": 0.9997662276942259,
+          "support": 6415
+        },
+        "sqli": {
+          "precision": 1.0,
+          "recall": 0.9997235277854576,
+          "f1": 0.9998617447808654,
+          "support": 3617
+        },
+        "xss": {
+          "precision": 1.0,
+          "recall": 0.9887005649717514,
+          "f1": 0.9943181818181818,
+          "support": 177
+        }
+      },
+      "confusion_labels": [
+        "benign",
+        "sqli",
+        "xss"
+      ],
+      "confusion_matrix": [
+        [
+          6415,
+          0,
+          0
+        ],
+        [
+          1,
+          3616,
+          0
+        ],
+        [
+          2,
+          0,
+          175
+        ]
+      ]
+    }
+  },
+  "comparison": {
+    "delta": {
+      "macro_f1": 0.0019675135794693377,
+      "accuracy": 0.0001959055735135662,
+      "per_class_f1": {
+        "benign": 0.00015578749165479078,
+        "sqli": 0.0,
+        "xss": 0.005746753246753222
+      }
+    },
+    "improvement_negligible": true
+  },
+  "source_sha256": {
+    "train_v111.py": "83170bd49dd9ad951a54c31e6d752d45a5e17fe63898bbe61c8a4a2f12e4a55e",
+    "dataset_expansion_v110.py": "11de7a3f77e1d8a882a7e132d9e44a00043766e2d3a92dfef26984a58c7d9234"
+  },
+  "decision": "no promote; close dataset expansion track; serve stays lr-tfidf-3cls-1.4",
+  "model_sha256": "1fe84525e6f735ae82b3e173bf80d50bc7caf3582113537a01d0aedef8a7ca21"
+}
