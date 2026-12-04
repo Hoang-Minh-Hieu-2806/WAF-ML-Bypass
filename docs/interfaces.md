@@ -96,3 +96,18 @@ tiêu chí blocking-based nếu định nghĩa rõ.
 | HTTP CSIC 2010 | Research/fair-use, không rõ điều khoản phân phối | Không có family thật, chỉ normal/anomalous | Không; loại vì không đủ điều kiện family-disjoint |
 
 Mọi dòng append trong v1.8 có `source` + `family`; dữ liệu v1.4 giữ nguyên.
+
+## 7. Hash evidence trong report
+
+Lỗi lặp lại: file JSON ghi ở chế độ text trên Windows dùng CRLF, còn blob Git
+chuẩn hoá về LF; `Get-FileHash` trên working tree vì vậy cho hash khác blob đã
+commit, còn `.joblib` nhị phân thì trùng. Hash trong report phải là hash của
+bytes cuối cùng được commit, không phải object Python đang có trong RAM.
+
+Quy trình: sau khi mọi file evidence đã ghi xong (ghi JSON với `newline="\n"` để
+disk và blob cùng LF), `git add` chúng, rồi gọi
+`waf-ml/report_hashes.py::verify_and_write_hashes(file_paths, ref=":") -> dict`
+(CLI: `python waf-ml/report_hashes.py <path...> [--ref HEAD]`). Hàm băm file đã
+đóng trên đĩa, đối chiếu với blob Git; nếu disk khác blob thì raise, phải sửa
+line endings rồi stage lại. Paste dict trả về vào bảng/report, commit report sau
+cùng. Không gõ hash tay từ biến hay working tree chưa đối chiếu.
