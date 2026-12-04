@@ -1,0 +1,211 @@
+{
+  "protocol": "v1.4 served model direct predict vs v1.10 family-disjoint OOF on the same rows",
+  "rows": 2082,
+  "families": 35,
+  "v1_4_model_version": "lr-tfidf-3cls-1.4",
+  "v1_10_model_version": "lr-tfidf-3cls-1.10",
+  "v1_4_metrics": {
+    "rows": 2082,
+    "accuracy": 0.9193083573487032,
+    "macro_f1": 0.9127999506507926,
+    "per_class": {
+      "benign": {
+        "precision": 0.8857868020304569,
+        "recall": 0.9694444444444444,
+        "f1": 0.9257294429708223,
+        "support": 1080
+      },
+      "sqli": {
+        "precision": 0.9786666666666667,
+        "recall": 0.7414141414141414,
+        "f1": 0.8436781609195402,
+        "support": 495
+      },
+      "xss": {
+        "precision": 0.9523809523809523,
+        "recall": 0.9861932938856016,
+        "f1": 0.9689922480620154,
+        "support": 507
+      }
+    },
+    "confusion_labels": [
+      "benign",
+      "sqli",
+      "xss"
+    ],
+    "confusion_matrix": [
+      [
+        1047,
+        8,
+        25
+      ],
+      [
+        128,
+        367,
+        0
+      ],
+      [
+        7,
+        0,
+        500
+      ]
+    ]
+  },
+  "v1_10_metrics": {
+    "rows": 2082,
+    "accuracy": 0.8453410182516811,
+    "macro_f1": 0.8402984779466189,
+    "per_class": {
+      "benign": {
+        "precision": 0.8402839396628217,
+        "recall": 0.8768518518518519,
+        "f1": 0.8581785228817399,
+        "support": 1080
+      },
+      "sqli": {
+        "precision": 0.8865096359743041,
+        "recall": 0.8363636363636363,
+        "f1": 0.8607068607068608,
+        "support": 495
+      },
+      "xss": {
+        "precision": 0.8176229508196722,
+        "recall": 0.7869822485207101,
+        "f1": 0.8020100502512563,
+        "support": 507
+      }
+    },
+    "confusion_labels": [
+      "benign",
+      "sqli",
+      "xss"
+    ],
+    "confusion_matrix": [
+      [
+        947,
+        48,
+        85
+      ],
+      [
+        77,
+        414,
+        4
+      ],
+      [
+        103,
+        5,
+        399
+      ]
+    ]
+  },
+  "boundary_families": {
+    "self.benign.html18.v2": {
+      "v1_4": {
+        "rows": 180,
+        "correct": 162,
+        "accuracy": 0.9,
+        "error_rows": 18,
+        "error_targets": {
+          "xss": 18
+        },
+        "confusion": [
+          [
+            162,
+            0,
+            18
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "v1_10": {
+        "rows": 180,
+        "correct": 96,
+        "accuracy": 0.5333333333333333,
+        "confusion": [
+          [
+            96,
+            0,
+            84
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "benign_rows": 180,
+        "benign_correct": 96,
+        "benign_errors": 84,
+        "benign_error_targets": {
+          "xss": 84
+        }
+      }
+    },
+    "self.xss.html18-adjacent.v1": {
+      "v1_4": {
+        "rows": 180,
+        "correct": 180,
+        "accuracy": 1.0,
+        "error_rows": 0,
+        "error_targets": {},
+        "confusion": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            180
+          ]
+        ]
+      },
+      "v1_10": {
+        "rows": 180,
+        "correct": 91,
+        "accuracy": 0.5055555555555555,
+        "confusion": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            89,
+            0,
+            91
+          ]
+        ],
+        "benign_rows": 0,
+        "benign_correct": 0,
+        "benign_errors": 0,
+        "benign_error_targets": {}
+      }
+    }
+  }
+}
