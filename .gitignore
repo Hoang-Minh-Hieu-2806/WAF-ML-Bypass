@@ -246,6 +246,8 @@ results/**
 !results/raw/parsing-discrepancy-extended/**
 !results/raw/v1.8/
 !results/raw/v1.8/**
+!results/raw/v1.9/
+!results/raw/v1.9/**
 
 # Local WAF-A-MoLE upstream clone (có .git riêng): chỉ giữ adapter tự viết.
 tools/wafa-mole/*
