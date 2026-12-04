@@ -1,0 +1,945 @@
+{
+  "note": "OOF fold models recomputed from existing v1.8 data; artifact/serve unchanged",
+  "model_version": "lr-tfidf-3cls-1.8",
+  "reproduced_macro_f1": 0.799418091002927,
+  "validation": {
+    "valid": true,
+    "issues": [],
+    "folds": [
+      {
+        "fold": 1,
+        "train_size": 816,
+        "validation_size": 266,
+        "validation_classes": [
+          "benign",
+          "sqli",
+          "xss"
+        ],
+        "validation_distribution": {
+          "benign": 30,
+          "sqli": 156,
+          "xss": 80
+        },
+        "validation_families": [
+          "seclists.sqli.generic",
+          "self.benign.html18",
+          "self.benign.misc18",
+          "self.sqli.comment18",
+          "self.xss.attribute18",
+          "self.xss.event18",
+          "self.xss.svg18"
+        ],
+        "family_disjoint": true
+      },
+      {
+        "fold": 2,
+        "train_size": 825,
+        "validation_size": 257,
+        "validation_classes": [
+          "benign",
+          "sqli",
+          "xss"
+        ],
+        "validation_distribution": {
+          "benign": 65,
+          "sqli": 152,
+          "xss": 40
+        },
+        "validation_families": [
+          "self.benign.markup18",
+          "self.benign.numeric18",
+          "self.sqli.arith18",
+          "self.sqli.poly18",
+          "self.sqli.stack18",
+          "self.xss.mixed18",
+          "self.xss.polyglot18"
+        ],
+        "family_disjoint": true
+      },
+      {
+        "fold": 3,
+        "train_size": 852,
+        "validation_size": 230,
+        "validation_classes": [
+          "benign",
+          "sqli",
+          "xss"
+        ],
+        "validation_distribution": {
+          "benign": 41,
+          "sqli": 109,
+          "xss": 80
+        },
+        "validation_families": [
+          "seclists.sqli.auth_bypass",
+          "self.benign.sqlwords18",
+          "self.sqli.enc18",
+          "self.sqli.quote18",
+          "self.xss.css18",
+          "self.xss.enc18",
+          "self.xss.iframe18",
+          "self.xss.script18"
+        ],
+        "family_disjoint": true
+      },
+      {
+        "fold": 4,
+        "train_size": 753,
+        "validation_size": 329,
+        "validation_classes": [
+          "benign",
+          "sqli",
+          "xss"
+        ],
+        "validation_distribution": {
+          "benign": 124,
+          "sqli": 78,
+          "xss": 127
+        },
+        "validation_families": [
+          "seclists.xss.jhaddix",
+          "self.benign.attackwords18",
+          "self.benign.code18",
+          "self.benign.search18",
+          "self.sqli.time18",
+          "self.sqli.union18",
+          "self.xss.img18"
+        ],
+        "family_disjoint": true
+      }
+    ],
+    "n_splits": 4,
+    "family_count_per_class": {
+      "benign": 8,
+      "sqli": 10,
+      "xss": 11
+    },
+    "checks": {
+      "families_disjoint": true,
+      "all_three_classes_per_fold": true,
+      "family_counts_reported_per_class": true,
+      "at_least_two_families_per_class": true
+    },
+    "random_state": 29,
+    "attempts": [
+      {
+        "n_splits": 5,
+        "valid": false,
+        "random_state": 29,
+        "issues": [
+          "fold 1: validation classes=[np.str_('benign'), np.str_('xss')]",
+          "fold 4: validation classes=[np.str_('sqli'), np.str_('xss')]"
+        ]
+      },
+      {
+        "n_splits": 4,
+        "valid": true,
+        "random_state": 29,
+        "issues": []
+      }
+    ],
+    "fallback": "reduced_stratified_group_4",
+    "protocol": "StratifiedGroupKFold(4, group=family)"
+  },
+  "per_family": {
+    "seclists.sqli.auth_bypass": {
+      "rows": 90,
+      "true_counts": {
+        "sqli": 90
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          90,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "errors_total": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "seclists.sqli.generic": {
+      "rows": 145,
+      "true_counts": {
+        "sqli": 145
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          24,
+          107,
+          14
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "errors_total": 38,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "seclists.xss.jhaddix": {
+      "rows": 107,
+      "true_counts": {
+        "xss": 107
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          38,
+          68
+        ]
+      ],
+      "errors_total": 39,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "self.benign.attackwords18": {
+      "rows": 15,
+      "true_counts": {
+        "benign": 15
+      },
+      "confusion": [
+        [
+          2,
+          13,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "errors_total": 13,
+      "benign_errors": 13,
+      "benign_error_targets": {
+        "sqli": 13
+      }
+    },
+    "self.benign.code18": {
+      "rows": 61,
+      "true_counts": {
+        "benign": 61
+      },
+      "confusion": [
+        [
+          61,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "errors_total": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "self.benign.html18": {
+      "rows": 24,
+      "true_counts": {
+        "benign": 24
+      },
+      "confusion": [
+        [
+          2,
+          0,
+          22
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "errors_total": 22,
+      "benign_errors": 22,
+      "benign_error_targets": {
+        "xss": 22
+      }
+    },
+    "self.benign.markup18": {
+      "rows": 10,
+      "true_counts": {
+        "benign": 10
+      },
+      "confusion": [
+        [
+          3,
+          3,
+          4
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "errors_total": 7,
+      "benign_errors": 7,
+      "benign_error_targets": {
+        "xss": 4,
+        "sqli": 3
+      }
+    },
+    "self.benign.misc18": {
+      "rows": 6,
+      "true_counts": {
+        "benign": 6
+      },
+      "confusion": [
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "errors_total": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "self.benign.numeric18": {
+      "rows": 55,
+      "true_counts": {
+        "benign": 55
+      },
+      "confusion": [
+        [
+          11,
+          44,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "errors_total": 44,
+      "benign_errors": 44,
+      "benign_error_targets": {
+        "sqli": 44
+      }
+    },
+    "self.benign.search18": {
+      "rows": 48,
+      "true_counts": {
+        "benign": 48
+      },
+      "confusion": [
+        [
+          41,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "errors_total": 7,
+      "benign_errors": 7,
+      "benign_error_targets": {
+        "sqli": 7
+      }
+    },
+    "self.benign.sqlwords18": {
+      "rows": 41,
+      "true_counts": {
+        "benign": 41
+      },
+      "confusion": [
+        [
+          19,
+          22,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "errors_total": 22,
+      "benign_errors": 22,
+      "benign_error_targets": {
+        "sqli": 22
+      }
+    },
+    "self.sqli.arith18": {
+      "rows": 72,
+      "true_counts": {
+        "sqli": 72
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          72,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "errors_total": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "self.sqli.comment18": {
+      "rows": 11,
+      "true_counts": {
+        "sqli": 11
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "errors_total": 1,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "self.sqli.enc18": {
+      "rows": 7,
+      "true_counts": {
+        "sqli": 7
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "errors_total": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "self.sqli.poly18": {
+      "rows": 72,
+      "true_counts": {
+        "sqli": 72
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          72,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "errors_total": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "self.sqli.quote18": {
+      "rows": 12,
+      "true_counts": {
+        "sqli": 12
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "errors_total": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "self.sqli.stack18": {
+      "rows": 8,
+      "true_counts": {
+        "sqli": 8
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "errors_total": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "self.sqli.time18": {
+      "rows": 6,
+      "true_counts": {
+        "sqli": 6
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "errors_total": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "self.sqli.union18": {
+      "rows": 72,
+      "true_counts": {
+        "sqli": 72
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          72,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "errors_total": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "self.xss.attribute18": {
+      "rows": 40,
+      "true_counts": {
+        "xss": 40
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          40
+        ]
+      ],
+      "errors_total": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "self.xss.css18": {
+      "rows": 20,
+      "true_counts": {
+        "xss": 20
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "errors_total": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "self.xss.enc18": {
+      "rows": 20,
+      "true_counts": {
+        "xss": 20
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "errors_total": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "self.xss.event18": {
+      "rows": 20,
+      "true_counts": {
+        "xss": 20
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "errors_total": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "self.xss.iframe18": {
+      "rows": 20,
+      "true_counts": {
+        "xss": 20
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "errors_total": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "self.xss.img18": {
+      "rows": 20,
+      "true_counts": {
+        "xss": 20
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "errors_total": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "self.xss.mixed18": {
+      "rows": 20,
+      "true_counts": {
+        "xss": 20
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "errors_total": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "self.xss.polyglot18": {
+      "rows": 20,
+      "true_counts": {
+        "xss": 20
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "errors_total": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "self.xss.script18": {
+      "rows": 20,
+      "true_counts": {
+        "xss": 20
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "errors_total": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "self.xss.svg18": {
+      "rows": 20,
+      "true_counts": {
+        "xss": 20
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "errors_total": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    }
+  },
+  "benign_error_rank": [
+    [
+      "self.benign.numeric18",
+      44,
+      55
+    ],
+    [
+      "self.benign.html18",
+      22,
+      24
+    ],
+    [
+      "self.benign.sqlwords18",
+      22,
+      41
+    ],
+    [
+      "self.benign.attackwords18",
+      13,
+      15
+    ],
+    [
+      "self.benign.markup18",
+      7,
+      10
+    ],
+    [
+      "self.benign.search18",
+      7,
+      48
+    ]
+  ]
+}
