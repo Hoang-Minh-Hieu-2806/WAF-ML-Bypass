@@ -25,4 +25,4 @@ Riêng `man hinh` khớp `932236` trên `ARGS:q` ở PL2 và PL3, tổng điểm
 
 Run ID `20261203T173218Z-6fea3bad` dùng giờ UTC. Thư mục cục bộ `results/raw/crs-vietnamese/20261203T173218Z-6fea3bad/` chứa `controls.json`, `rows.csv`, `summary.json`, `metadata.json`, ba bản cấu hình CRS, `waf/audit.log` và `backend/app.jsonl`. Git theo dõi bản CSV bên cạnh báo cáo. Thư mục raw tuân theo chính sách ignore hiện có của repo.
 
-SHA-256 của CSV gốc là `4a51f2675b29d531bda6db21dd041209926e78f566c65c2e3c610608e7ca9caf`.
+SHA-256 của CSV gốc là `2f0c743279939da5798860596fe8bf5b5bad1f800fe1df96bb13772188e8d9b7`.
