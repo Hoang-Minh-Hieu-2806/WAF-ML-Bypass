@@ -7,6 +7,7 @@
 - The served model remains `lr-tfidf-3cls-1.4` and CRS remains at PL1; candidates v1.5–v1.11 were not promoted.
 - Family-disjoint evaluation is still **NOT EVALUATED** for the original 33,118 HttpParams/Mendeley training rows because those sources lack family labels.
 - The dataset expansion track closed at v1.11: its full-fit external macro-F1 gain over v1.4 was 0.0020, below the stated 0.01 practical-significance threshold.
+- One-page visual evidence dashboard: [dashboard.html](./dashboard.html).
 
 # T03 — ML-based WAF & Evasion Techniques
 
@@ -15,6 +16,7 @@
 <p align="center">
 
 ![Status](https://img.shields.io/badge/status-completed-brightgreen)
+[![CI](https://github.com/Hoang-Minh-Hieu-2806/WAF-ML-Bypass/actions/workflows/ci.yml/badge.svg)](https://github.com/Hoang-Minh-Hieu-2806/WAF-ML-Bypass/actions/workflows/ci.yml)
 ![Project](https://img.shields.io/badge/project-T03-blue)
 ![Security](https://img.shields.io/badge/domain-Web%20Security-red)
 ![WAF](https://img.shields.io/badge/WAF-ModSecurity%20%7C%20ML-orange)

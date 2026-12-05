@@ -10,9 +10,9 @@ size: 16:9
 # T03 — WAF học máy và kỹ thuật né tránh
 ## Tái lập tấn công đối kháng
 
-Nhóm [tên nhóm] · GVHD [tên GV] · 15/11/2026
+Nhóm T03 · 5 thành viên · 04/12/2026
 
-Số liệu: v1.4 serve từ 01/12 (G3 đã ký) · corpus 37-case hash-khóa
+Serve: v1.4 · v1.5–v1.11 không promote · 37 case khóa hash
 
 ---
 
@@ -130,16 +130,16 @@ Flask first-value-wins → MySQL đánh giá `WHERE id = 1+1` → row 2
 
 ---
 
-# 10. Model: v1.1 ↔ v1.4 ↔ v1.5/1.5.1
+# 10. Model: v1.1 ↔ v1.4 ↔ candidates v1.5–v1.11
 
-| | v1.1 (baseline) | v1.4 (serve từ 01/12) | v1.5/1.5.1 (thí nghiệm) |
+| | v1.1 (baseline) | v1.4 (đang serve) | v1.5–v1.11 (thử nghiệm) |
 |---|---|---|---|
-| Macro-F1 | 0.929 (OOF lab) | **0.996** (external 10,211) | kém hơn v1.4 |
-| WAF-path corpus | baseline khóa | **0 lệch** so với v1.1; RUN-A/B 01/12 | chưa chạy đầy đủ |
-| Gate | A1–A7 PASS | A7 28/30; A1–A5 thật **NOT EVALUATED**; pseudo-family OOF 0.9975 (03/12) | FAIL promote |
+| Macro-F1 | 0.929 (OOF lab) | **0.996** (external 10,211) | v1.11: 0.998 (+0.002) |
+| WAF-path corpus | baseline khóa | **0 lệch** so với v1.1; RUN-A/B 01/12 | không candidate nào promote |
+| Gate | A1–A7 PASS | A7 28/30; A1–A5 thật **NOT EVALUATED**; pseudo-family OOF 0.9975 (03/12) | track đóng; không đổi serve |
 
-v1.4 đã được chủ đồ án promote 01/12; giới hạn OOF thật vẫn khai báo,
-không đổi thành PASS. Chi tiết `results/tables/v1.4-promotion-20261201.md`.
+A1–A5 family-disjoint thật: **NOT EVALUATED**. Dataset track đóng ở v1.11
+(macro-F1 chỉ +0.002 trên holdout, dưới ngưỡng 0.01); giữ v1.4.
 
 ---
 
