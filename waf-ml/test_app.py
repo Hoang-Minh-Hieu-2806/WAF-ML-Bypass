@@ -40,9 +40,10 @@ class ScoreContract(unittest.TestCase):
             self.assertEqual(status, 200, text)
             body = json.loads(body_text)
             self.assertEqual(body["model_version"], version)
-            if version == "lr-tfidf-3cls-1.1" or version.startswith("stub-3cls"):
+            if isinstance(body["score"], dict):
                 self.assertEqual(set(body), {"label", "score", "model_version", "degraded"})
                 self.assertIn(body["label"], {"benign", "sqli", "xss"})
+                self.assertIsInstance(body["degraded"], bool)
                 self.assertEqual(set(body["score"]), {"benign", "sqli", "xss"})
                 self.assertAlmostEqual(sum(body["score"].values()), 1.0, places=4)
             else:

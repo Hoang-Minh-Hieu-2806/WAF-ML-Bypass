@@ -21,10 +21,12 @@ jobs:
           cache-dependency-path: |
             waf-ml/requirements.txt
             web-app/requirements.txt
+            scripts/requirements-browser.txt
       - name: Install runtime and CI dependencies
         run: >-
           python -m pip install -r waf-ml/requirements.txt
-          -r web-app/requirements.txt pytest==8.4.2 httpx==0.28.1 ruff==0.17.6
+          -r web-app/requirements.txt -r scripts/requirements-browser.txt
+          pytest==8.4.2 httpx==0.28.1 ruff==0.17.6
       - name: Test CRS helpers
         working-directory: waf-crs
         run: python -m pytest -q
