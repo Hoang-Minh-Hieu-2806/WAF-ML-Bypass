@@ -50,7 +50,7 @@
   <div class="card"><b>1</b> confirmed true bypass in 37-case corpus</div>
   <div class="card"><b>0</b> WAF-A-MoLE true bypasses at PL1–PL3</div>
   <div class="card"><b>10/10</b> accented Vietnamese terms blocked at PL3 vs 0/10 at PL1</div>
-  <div class="card"><b>3/3</b> branches + final tag at <code>f895dd7</code></div>
+  <div class="card"><b>3/3</b> branches + final tag aligned</div>
 </div>
 
 <section>
@@ -60,7 +60,7 @@
   <li>✅ CRS PL1–PL3 measured; PL3 blocks more malicious traffic but over-blocks benign, so PL1 remains the lab default.</li>
   <li>✅ Three-class ML-WAF served with <code>/score</code> contract; A1/A2 candidates evaluated honestly, none promoted.</li>
   <li>✅ Dataset-expansion track closed at v1.11 with a +0.0020 external macro-F1 gain, below the 0.01 threshold.</li>
-  <li>✅ CI green on GitHub Actions, all test steps passing; final annotated tag points to <code>f895dd7</code>.</li>
+  <li>✅ CI green on GitHub Actions, all test steps passing; final annotated tag points to the same commit as <code>main</code>.</li>
 </ul>
 <div class="note">Honest caveats stay visible: original 33,118 rows are family-disjoint <strong>NOT EVALUATED</strong>; external holdout is payload-level, not family-disjoint. See <a href="waf-ml/MODEL_CARD.md">model card</a> and <a href="report/final-report-t03.md">final report</a>.</div>
 </section>
