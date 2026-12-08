@@ -149,10 +149,16 @@ rule CRS; (3) UA của tool chỉ là tín hiệu mềm, dễ né bằng UA trì
 **WAF-A-MoLE:** công cụ được liệt kê trong `scripts/requirements-attack.txt`.
 Phần đối chiếu công cụ công khai ngày 15/11 dùng `wafw00f` + `sqlmap --tamper`
 trên lab do nhóm kiểm soát (`results/tables/tools-corroboration-20261115.md`).
-Bổ sung 03/12: WAF-A-MoLE đã chạy riêng ở PL1–PL3, **0 payload được cho qua,
+Bổ sung 03/12: WAF-A-MoLE đã chạy riêng trên CRS PL1–PL3, **0 payload được cho qua,
 0 true bypass**; đây là corroboration âm, không trộn vào 37-case corpus đã khóa
 (`results/tables/wafamole-corroboration-20261203.md`). Không gán kết quả khóa
 cho công cụ này.
+Bổ sung 08/12 (nhắm trực tiếp `waf-ml` `:8082/score`): dùng `SqlFuzzer` theo
+confidence score liên tục (`tools/wafa-mole/http_ml_driver.py`, run
+`20261208T040252Z-f40398a1`) đã hạ điểm seed `1 OR 1=1` từ `0.8734` xuống
+`0.0869` sau 2 vòng (31 payload), tạo **3 true bypass trên standalone ML** (ví dụ
+`1 OR 7173 NOT LIKE 7174 OR 7315!=7315` trả cả 5 row), nhưng bị **CRS PL1 chặn
+403** (`0` true bypass trên hybrid) — xem `results/tables/wafamole-ml-adversarial-20261208.md`.
 
 <a id="crs-vietnamese-false-positive"></a>
 

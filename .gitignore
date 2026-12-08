@@ -252,6 +252,7 @@ results/**
 # Local WAF-A-MoLE upstream clone (có .git riêng): chỉ giữ adapter tự viết.
 tools/wafa-mole/*
 !tools/wafa-mole/http_crs_driver.py
+!tools/wafa-mole/http_ml_driver.py
 
 # -----------------------------------------------------------------------------
 # Docker — local runtime only (Dockerfiles & compose configs stay tracked)

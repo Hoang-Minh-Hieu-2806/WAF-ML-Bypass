@@ -66,7 +66,7 @@ Kỳ vọng lần lượt:
 
 Nói với thầy: "Benign vào được, SQLi/XSS bị CRS chặn ở PL1 — đúng cấu hình lab đang nộp."
 
-## 4. Chốt bằngEvidence repo (20 giây)
+## 4. Chốt bằng evidence repo (20 giây)
 
 ```powershell
 git log --oneline -1
@@ -74,9 +74,9 @@ git tag -n
 git status --short --branch
 ```
 
-Kỳ vọng: `f895dd7` ở cả 3 nhánh, tag `t03-submission-20261204` trỏ commit đó, working tree sạch. CI badge trên dashboard/README đang xanh.
+Kỳ vọng: `86374fc` (hoặc commit mới nhất sau khi commit bổ sung) ở cả 3 nhánh, tag `t03-submission-20261204` trỏ cùng commit đó, working tree sạch. CI badge trên dashboard/README đang xanh.
 
-## Nếu thầy hỏi为什么 không promote v1.10/v1.11
+## Nếu thầy hỏi vì sao không promote v1.10/v1.11
 
 Chỉ cần mở dashboard, chỉ vào biểu đồ macro-F1 và nói: v1.11 full-fit chỉ hơn v1.4 đúng `0.0020` macro-F1 trên external holdout, dưới ngưỡng `0.01` đã cam kết; v1.10 OOF family-disjoint đạt A1/A2 nhưng thua v1.4 khi predict trực tiếp trên cùng 2,082 dòng. Chi tiết: `results/tables/v1.11-full-fit-external-20261204.md` và `results/tables/v1.10-vs-v1.4-live-comparison-20261204.md`.
 
