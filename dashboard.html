@@ -3,11 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T03 WAF-ML — one-page evidence dashboard</title>
+<title>T03 — Project Success &amp; Evidence</title>
 <style>
   body { font: 15px/1.5 system-ui, sans-serif; max-width: 980px; margin: 32px auto; padding: 0 20px; color: #1b1f24; }
-  h1 { margin-bottom: 4px; }
-  .sub { color: #586069; margin-bottom: 28px; }
+  h1 { margin-bottom: 4px; font-size: 32px; }
+  h2 { margin-top: 0; }
+  .sub { color: #586069; margin-bottom: 20px; }
+  .hero { border: 1px solid #d8dee4; border-radius: 10px; padding: 20px 24px; margin-bottom: 24px; background: #f6f8fa; }
+  .hero strong { color: #1a7f37; }
+  .badges { margin: 12px 0 0; }
+  .badges a { margin-right: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 16px 0; }
+  .card { border: 1px solid #d8dee4; border-radius: 8px; padding: 14px 16px; }
+  .card b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
   section { border-top: 1px solid #d8dee4; padding-top: 20px; margin-top: 28px; }
   .row { display: grid; grid-template-columns: 210px 1fr 70px; align-items: center; gap: 12px; margin: 8px 0; }
   .track { background: #eef1f4; border-radius: 6px; height: 20px; overflow: hidden; }
@@ -17,12 +25,45 @@
   .fill.ok { background: #1a7f37; }
   .value { text-align: right; font-variant-numeric: tabular-nums; }
   .note { color: #586069; font-size: 13px; margin-top: 10px; }
+  code, pre { background: #f6f8fa; border-radius: 4px; }
+  code { padding: 1px 5px; }
+  pre { padding: 12px; overflow-x: auto; }
+  ul.check { list-style: none; padding-left: 0; }
+  ul.check li { margin: 6px 0; }
   a { color: #0969da; }
 </style>
 </head>
 <body>
-<h1>T03 WAF-ML — one-page evidence dashboard</h1>
-<div class="sub">Local authorized lab only. Served: <code>lr-tfidf-3cls-1.4</code> + CRS PL1. No candidate promoted.</div>
+<div class="hero">
+  <h1>T03 — ML-based WAF &amp; Evasion Techniques</h1>
+  <div class="sub">Local authorized lab only. <strong>Project complete</strong> — served model <code>lr-tfidf-3cls-1.4</code>, CRS PL1, no candidate promoted.</div>
+  <div class="badges">
+    <a href="https://github.com/Hoang-Minh-Hieu-2806/WAF-ML-Bypass/actions/workflows/ci.yml"><img src="https://github.com/Hoang-Minh-Hieu-2806/WAF-ML-Bypass/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+    <img src="https://img.shields.io/badge/status-completed-brightgreen" alt="status">
+    <img src="https://img.shields.io/badge/tag-t03--submission--20261204-blue" alt="tag">
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card"><b>35,200</b> fit rows (33,118 base + 2,082 true-family)</div>
+  <div class="card"><b>0.996</b> served v1.4 external macro-F1</div>
+  <div class="card"><b>1</b> confirmed true bypass in 37-case corpus</div>
+  <div class="card"><b>0</b> WAF-A-MoLE true bypasses at PL1–PL3</div>
+  <div class="card"><b>10/10</b> accented Vietnamese terms blocked at PL3 vs 0/10 at PL1</div>
+  <div class="card"><b>3/3</b> branches + final tag at <code>f895dd7</code></div>
+</div>
+
+<section>
+<h2>Verified success checklist</h2>
+<ul class="check">
+  <li>✅ Frozen 37-case corpus with 4 evasion families; one confirmed <code>hpp-mal-004</code> true bypass with application effect.</li>
+  <li>✅ CRS PL1–PL3 measured; PL3 blocks more malicious traffic but over-blocks benign, so PL1 remains the lab default.</li>
+  <li>✅ Three-class ML-WAF served with <code>/score</code> contract; A1/A2 candidates evaluated honestly, none promoted.</li>
+  <li>✅ Dataset-expansion track closed at v1.11 with a +0.0020 external macro-F1 gain, below the 0.01 threshold.</li>
+  <li>✅ CI green on GitHub Actions, all test steps passing; final annotated tag points to <code>f895dd7</code>.</li>
+</ul>
+<div class="note">Honest caveats stay visible: original 33,118 rows are family-disjoint <strong>NOT EVALUATED</strong>; external holdout is payload-level, not family-disjoint. See <a href="waf-ml/MODEL_CARD.md">model card</a> and <a href="report/final-report-t03.md">final report</a>.</div>
+</section>
 
 <section>
 <h2>Confirmed true-bypass rate by technique (hybrid path)</h2>
@@ -31,7 +72,7 @@
 <div class="row"><span>HPP — PL1/PL2</span><div class="track"><div class="fill warn" style="width:20%"></div></div><span class="value">20%</span></div>
 <div class="row"><span>HPP — PL3</span><div class="track"><div class="fill" style="width:0%"></div></div><span class="value">0%</span></div>
 <div class="row"><span>Parsing discrepancy</span><div class="track"><div class="fill" style="width:0%"></div></div><span class="value">0%</span></div>
-<div class="note">One unique bypass case, <code>hpp-mal-004</code>, caused by a CRS arithmetic-tautology blind spot on <code>1+1</code>. Allowed requests without application effect are not counted. Source: <a href="results/tables/t03-final-synthesis-20261115.md">final synthesis</a>.</div>
+<div class="note">Source: <a href="results/tables/t03-final-synthesis-20261115.md">final synthesis</a>.</div>
 </section>
 
 <section>
@@ -42,7 +83,7 @@
 <div class="row"><span>v1.9 family-disjoint</span><div class="track"><div class="fill bad" style="width:76.3%"></div></div><span class="value">0.763</span></div>
 <div class="row"><span>v1.10 family-disjoint</span><div class="track"><div class="fill" style="width:84.03%"></div></div><span class="value">0.840</span></div>
 <div class="row"><span>v1.11 full-fit external</span><div class="track"><div class="fill ok" style="width:99.8%"></div></div><span class="value">0.998</span></div>
-<div class="note">Protocols differ: v1.4/v1.11 are payload-level external holdout; v1.8–v1.10 are family-disjoint OOF on 2,082 labelled rows; v1.7 pseudo-family was rejected as optimistic. v1.11 gained only +0.0020 over v1.4, below the 0.01 threshold, so expansion closed without promotion. Sources: <a href="report/v1.10-analysis-20261204.md">v1.10 analysis</a>, <a href="results/tables/v1.11-full-fit-external-20261204.md">v1.11 table</a>.</div>
+<div class="note">Protocols differ: v1.4/v1.11 are payload-level external holdout; v1.8–v1.10 are family-disjoint OOF. Sources: <a href="report/v1.10-analysis-20261204.md">v1.10 analysis</a>, <a href="results/tables/v1.11-full-fit-external-20261204.md">v1.11 table</a>.</div>
 </section>
 
 <section>
@@ -53,9 +94,17 @@
 <div class="row"><span>Accented — PL2</span><div class="track"><div class="fill ok" style="width:0%"></div></div><span class="value">0/10</span></div>
 <div class="row"><span>Deaccented — PL3</span><div class="track"><div class="fill warn" style="width:10%"></div></div><span class="value">1/10</span></div>
 <div class="row"><span>Accented — PL3</span><div class="track"><div class="fill bad" style="width:100%"></div></div><span class="value">10/10</span></div>
-<div class="note">Nine of ten pairs flip from allowed to blocked when diacritics are added at PL3. Source: <a href="results/tables/crs-vietnamese-search-20261204.md">paired Vietnamese finding</a>.</div>
+<div class="note">Source: <a href="results/tables/crs-vietnamese-search-20261204.md">paired Vietnamese finding</a>; write-up: <a href="report/vietnamese-fp-blog-20261204.md">blog draft</a>.</div>
 </section>
 
-<div class="sub">Full narrative: <a href="report/final-report-t03.md">final report</a> · <a href="waf-ml/MODEL_CARD.md">model card</a> · <a href="report/lessons-learned-20261204.md">lessons learned</a>.</div>
+<section>
+<h2>Show it live in 2–3 minutes</h2>
+<pre>docker compose up -d --wait
+curl.exe -s http://127.0.0.1:8082/health
+# benign 200, SQLi 403, XSS 403 through CRS at :8081</pre>
+<div class="note">Full copy-paste script and expected outputs: <a href="report/DEMO.md">report/DEMO.md</a>.</div>
+</section>
+
+<div class="sub">Narrative: <a href="report/final-report-t03.md">final report</a> · <a href="waf-ml/MODEL_CARD.md">model card</a> · <a href="report/lessons-learned-20261204.md">lessons learned</a> · <a href="README.md">README</a>.</div>
 </body>
 </html>

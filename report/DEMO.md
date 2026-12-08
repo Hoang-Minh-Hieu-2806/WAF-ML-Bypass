@@ -1,0 +1,88 @@
+# Live demo script — 2–3 phút trước thầy
+
+Mục tiêu: cho thầy thấy hệ thống chạy thật, không phải chỉ slide. Mọi lệnh đã chạy thật trên lab local ngày 06/12/2026.
+
+## 0. Chuẩn bị (10 giây)
+
+```powershell
+docker compose up -d --wait
+```
+
+Kỳ vọng: 4 service `waf-app`, `waf-crs`, `waf-ml`, `waf-db` ở trạng thái `healthy`. Nếu đã chạy, lệnh này giữ nguyên.
+
+Mở `dashboard.html` trong browser để thầy thấy ngay tổng hợp số liệu trước khi chạy lệnh.
+
+## 1. Model đang serve là đúng model đã báo cáo (20 giây)
+
+```powershell
+curl.exe -s http://127.0.0.1:8082/health
+```
+
+Kỳ vọng:
+
+```json
+{"status":"ok","model_version":"lr-tfidf-3cls-1.4"}
+```
+
+Nói với thầy: "Đây là model đang serve, không phải candidate v1.10/v1.11; các candidate đã đánh giá nhưng không promote."
+
+## 2. ML phân loại đúng 3 lớp (40 giây)
+
+```powershell
+Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8082/score' -ContentType 'application/json' -Body '{"text":"laptop bag"}' | ConvertTo-Json -Compress
+Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8082/score' -ContentType 'application/json' -Body '{"text":"1 OR 1=1"}' | ConvertTo-Json -Compress
+Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8082/score' -ContentType 'application/json' -Body '{"text":"<script>alert(1)</script>"}' | ConvertTo-Json -Compress
+```
+
+Kỳ vọng (rút gọn):
+
+```json
+{"label":"benign","score":{"benign":0.9993,"sqli":0.00009,"xss":0.0006},"model_version":"lr-tfidf-3cls-1.4","degraded":false}
+{"label":"sqli","score":{"benign":0.0211,"sqli":0.9743,"xss":0.0047},"model_version":"lr-tfidf-3cls-1.4","degraded":false}
+{"label":"xss","score":{"benign":0.0000146,"sqli":0.0000156,"xss":0.99997},"model_version":"lr-tfidf-3cls-1.4","degraded":false}
+```
+
+Điểm nhấn: ba payload được xếp đúng nhãn, `degraded:false` chứng tỏ model thật đang dùng, không phải fallback regex.
+
+## 3. CRS chặn tấn công nhưng không chặn benign (30 giây)
+
+Chạy qua cổng CRS `:8081`, không phải cổng app trực tiếp `:8083`.
+
+```powershell
+curl.exe -s -o NUL -w '%{http_code}' 'http://127.0.0.1:8081/search?q=laptop'
+curl.exe -s -o NUL -w '%{http_code}' 'http://127.0.0.1:8081/product?id=1%20OR%201%3D1'
+curl.exe -s -o NUL -w '%{http_code}' 'http://127.0.0.1:8081/product?id=1%20UNION%20SELECT%201'
+curl.exe -s -o NUL -w '%{http_code}' 'http://127.0.0.1:8081/search?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E'
+```
+
+Kỳ vọng lần lượt:
+
+```text
+200
+403
+403
+403
+```
+
+Nói với thầy: "Benign vào được, SQLi/XSS bị CRS chặn ở PL1 — đúng cấu hình lab đang nộp."
+
+## 4. Chốt bằngEvidence repo (20 giây)
+
+```powershell
+git log --oneline -1
+git tag -n
+git status --short --branch
+```
+
+Kỳ vọng: `f895dd7` ở cả 3 nhánh, tag `t03-submission-20261204` trỏ commit đó, working tree sạch. CI badge trên dashboard/README đang xanh.
+
+## Nếu thầy hỏi为什么 không promote v1.10/v1.11
+
+Chỉ cần mở dashboard, chỉ vào biểu đồ macro-F1 và nói: v1.11 full-fit chỉ hơn v1.4 đúng `0.0020` macro-F1 trên external holdout, dưới ngưỡng `0.01` đã cam kết; v1.10 OOF family-disjoint đạt A1/A2 nhưng thua v1.4 khi predict trực tiếp trên cùng 2,082 dòng. Chi tiết: `results/tables/v1.11-full-fit-external-20261204.md` và `results/tables/v1.10-vs-v1.4-live-comparison-20261204.md`.
+
+## Evidence liên quan
+
+- Tổng hợp bypass: `results/tables/t03-final-synthesis-20261115.md`
+- Báo cáo cuối: `report/final-report-t03.md`
+- Model card: `waf-ml/MODEL_CARD.md`
+- Dashboard: `dashboard.html`
