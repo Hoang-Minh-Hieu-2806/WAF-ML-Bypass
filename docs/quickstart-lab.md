@@ -10,11 +10,11 @@ Không ghi đè `.env` đã có; Compose truyền `DB_PASSWORD` nguyên văn t�
 Với ký tự đặc biệt, dùng single quotes trong `.env` (giá trị mẫu): `DB_PASS='lab#only'`.
 Không sửa mật khẩu của volume đã khởi tạo chỉ bằng cách sửa `.env`.
 
-Trước lần build đầu, tải `Morzeux/HttpParamsDataset` từ Kaggle và đặt hai file
-`payload_train.csv` và `payload_test.csv` tại
-`dataset/raw/httpparamsdataset/` (tạo thư mục nếu chưa có). Đây là raw input
-không được lưu trong Git; `docker/waf-ml/Dockerfile` cần thư mục này khi build
-image ML. Thiếu một trong hai file sẽ làm bước Docker build thất bại.
+Hai file `payload_train.csv` và `payload_test.csv` của HttpParamsDataset đã được
+force-add vào Git tại `dataset/raw/httpparamsdataset/`, nên clone sạch build được
+ngay. Chỉ `xss_dataset.csv` của Mendeley là input ngoài, cần khi train lại từ đầu;
+xem [SETUP.md](../SETUP.md). `docker/waf-ml/Dockerfile` cần thư mục HttpParams
+khi build image ML.
 
 ```powershell
 if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
