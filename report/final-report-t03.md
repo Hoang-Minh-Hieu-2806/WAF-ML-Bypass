@@ -349,3 +349,7 @@ v1.10, v1.11 và bảng so sánh v1.10/v1.4 trong repo.
 | R0–R13 / G2 sign-off | `results/gates/R13-checklist-20261112.md` |
 | Thí nghiệm dataset v1.5/v1.5.1 + trial nguồn mới | `results/tables/v1.5-kaggle-full-20261114.md`, `v1.5.1-source-weighted-kaggle-20261114.md`, `dataset-source-trial-20261115.md` |
 | Run evidence (local, gitignored) | `results/raw/experiments/20261114T112812Z-1f47c60b/`, `20261114T113212Z-ee819911/`, `results/raw/sqlmap/` |
+
+### Post-G3 model candidate addendum (2026-12-09)
+
+The family-labelled v1.12 experiment was completed after the v1.11 dataset track had closed. It improved family OOF macro-F1 on 2,080 added rows (0.9132 to 0.9287 against v1.4 predictions) and slightly improved the payload-level HttpParams holdout (+0.0010 macro-F1). Its 37-case RUN-A/RUN-B also removed the known HPP true bypass from the ML path, but introduced a new allow for `de-mal-003` (`pass_without_effect`) at ML-only PL1?PL3 and hybrid PL1?PL2. This violates the pre-set no-new-miss gate. **v1.12 is not promoted; v1.4 remains the serving model.** The base data still lacks true family metadata, near-duplicate leakage is not evaluated, and these results do not change signed G3 evidence. Full metrics, exclusions, hashes, WAF comparison, and reproduction details: `results/tables/v1.12-family-candidate-20261209.md`.

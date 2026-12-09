@@ -180,3 +180,15 @@ HTTP 200  {"rows":[{"id":2,"username":"bob"}]}            # app lỗ hổng th�
 ```
 
 Bypass thật = effect quan sát được, không chỉ HTTP 200
+
+<!-- _class: lead -->
+
+# 14. Sau G3: candidate v1.12 (09/12/2026)
+
+- 2,080 d?ng c? family th?t, 35 families; family OOF macro-F1 0.9132 ? 0.9287
+- HttpParams external macro-F1 ch? t?ng 0.0010; payload-level, kh?ng family-disjoint
+- ML ch?n `hpp-mal-004`, nh?ng cho `de-mal-003` qua (kh?ng c? app effect)
+- Gate ?kh?ng miss m?i? th?t b?i ? **kh?ng promote; serve v?n v1.4**
+- G3/corpus/hash ?? k? kh?ng ??i
+
+Chi ti?t v? hashes: `results/tables/v1.12-family-candidate-20261209.md`
