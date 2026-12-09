@@ -101,19 +101,36 @@ def _decision(label, score):
     return _attack_score(score) >= ML_THRESHOLD if isinstance(score, dict) else score >= ML_THRESHOLD
 
 
-def _score_text(raw_query: bytes, body: bytes, content_type: str) -> str:
-    values = [f"{key}={value}" for key, value in parse_qsl(
-        raw_query.decode("utf-8", errors="replace"), keep_blank_values=True)]
+_SECRET_KEY = re.compile(r"password|passwd|pwd|token|secret|authorization", re.IGNORECASE)
+
+
+def _score_fields(raw_query: bytes, body: bytes, content_type: str):
+    fields = list(parse_qsl(raw_query.decode("utf-8", errors="replace"),
+                            keep_blank_values=True))
     if body:
         decoded = body.decode("utf-8", errors="replace")
         if content_type.split(";", 1)[0].strip().lower() == "application/x-www-form-urlencoded":
-            values.extend(f"{key}={value}" for key, value in parse_qsl(decoded, keep_blank_values=True))
+            fields.extend(parse_qsl(decoded, keep_blank_values=True))
         else:
-            values.append(decoded)
-    return " ".join(values)
+            fields.append((None, decoded))
+    return fields
 
 
-_SECRET_KEY = re.compile(r"password|passwd|pwd|token|secret|authorization", re.IGNORECASE)
+def _score_text(raw_query: bytes, body: bytes, content_type: str) -> str:
+    return " ".join(f"{key}={value}" if key is not None else value
+                    for key, value in _score_fields(raw_query, body, content_type))
+
+
+def _evidence_text(raw_query: bytes, body: bytes, content_type: str) -> str:
+    parts = []
+    for key, value in _score_fields(raw_query, body, content_type):
+        if key is None:
+            parts.append("[REDACTED]" if _SECRET_KEY.search(value) else value)
+        elif _SECRET_KEY.search(unquote_plus(key)):
+            parts.append(f"{key}=[REDACTED]")
+        else:
+            parts.append(f"{key}={value}")
+    return " ".join(parts)
 
 
 def _redact_form_secrets(raw_body: str, content_type: str) -> str:
@@ -125,6 +142,12 @@ def _redact_form_secrets(raw_body: str, content_type: str) -> str:
         return f"{key}=[REDACTED]" if _SECRET_KEY.search(unquote_plus(key)) else match.group(0)
 
     return re.sub(r"([^&=]+)=([^&]*)", replace, raw_body)
+
+
+def _evidence_body(raw_body: str, content_type: str) -> str:
+    if content_type.split(";", 1)[0].strip().lower() == "application/x-www-form-urlencoded":
+        return _redact_form_secrets(raw_body, content_type)
+    return "[REDACTED]" if _SECRET_KEY.search(raw_body) else raw_body
 
 
 def _write_evidence(record):
@@ -182,7 +205,8 @@ async def enforce(path: str, request: Request):
     body = await request.body()
     raw_query = request.scope.get("query_string", b"")
     raw_path = "/" + path + (("?" + raw_query.decode("ascii", errors="replace")) if raw_query else "")
-    text = _score_text(raw_query, body, request.headers.get("content-type", ""))
+    content_type = request.headers.get("content-type", "")
+    text = _score_text(raw_query, body, content_type)
     label, score_value = _predict(text)
     attack_score = _attack_score(score_value)
     blocked = _decision(label, score_value)
@@ -192,11 +216,10 @@ async def enforce(path: str, request: Request):
     record = {
         "timestamp": datetime.now(timezone.utc).isoformat(), "case_id": case_id,
         "method": request.method, "raw_target": raw_path,
-        "raw_body": _redact_form_secrets(body.decode("utf-8", errors="replace"),
-                                         request.headers.get("content-type", "")),
-        "content_type": request.headers.get("content-type"),
+        "raw_body": _evidence_body(body.decode("utf-8", errors="replace"), content_type),
+        "content_type": content_type,
         "transfer_encoding": request.headers.get("transfer-encoding"),
-        "score_text": text, "label": label, "threshold": ML_THRESHOLD,
+        "score_text": _evidence_text(raw_query, body, content_type), "label": label, "threshold": ML_THRESHOLD,
         "model_version": MODEL_VERSION, "decision": "blocked" if blocked else "allowed",
         "backend_status": None, "error": None, "degraded": _pipeline is None,
     }

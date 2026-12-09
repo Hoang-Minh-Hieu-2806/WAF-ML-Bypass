@@ -121,6 +121,19 @@ class PredictionAndPolicyTests(unittest.TestCase):
         self.assertEqual(ml_app._score_text(b"", b'{"q":"x"}', "application/json"),
                          '{"q":"x"}')
 
+    def test_evidence_text_and_body_redact_secrets(self):
+        form = "application/x-www-form-urlencoded"
+        self.assertIn("password=lab-only", ml_app._score_text(
+            b"user=alice&password=lab-only", b"", form))
+        self.assertIn("password=[REDACTED]", ml_app._evidence_text(
+            b"user=alice&password=lab-only", b"", form))
+        self.assertEqual(ml_app._evidence_body("password=lab-only", form),
+                         "password=[REDACTED]")
+        self.assertEqual(ml_app._evidence_text(b"", b'{"password":"lab-only"}',
+                                               "application/json"), "[REDACTED]")
+        self.assertEqual(ml_app._evidence_body('{"password":"lab-only"}',
+                                              "application/json"), "[REDACTED]")
+
 
 class FailClosedAndProxyTests(unittest.TestCase):
     def test_model_load_fails_closed_without_opt_in(self):
