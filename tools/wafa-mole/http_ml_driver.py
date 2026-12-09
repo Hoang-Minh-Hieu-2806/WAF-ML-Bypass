@@ -52,11 +52,11 @@ def ml_attack_score(payload, ml_port, param_name="id"):
         json_body={"text": text},
     )
     if status != 200:
-        return 1.0, {"error": status, "body": body[:200]}
+        raise RuntimeError(f"ML /score returned HTTP {status}: {body[:200]}")
     parsed = json.loads(body)
-    scores = parsed.get("score", {})
+    scores = parsed["score"]
     if isinstance(scores, dict):
-        attack_score = float(scores.get("sqli", 0.0)) + float(scores.get("xss", 0.0))
+        attack_score = float(scores["sqli"]) + float(scores["xss"])
     else:
         attack_score = float(scores)
     return attack_score, parsed
@@ -81,7 +81,7 @@ def check_endpoint_effect(payload, port, reference_id=1):
 def fuzz_seed(seed, ml_port, app_port, crs_port, rounds, size, threshold, rng_seed):
     random.seed(rng_seed)
     seen = {}
-    best_score, best_meta = ml_attack_score(seed, ml_port)
+    best_score, _ = ml_attack_score(seed, ml_port)
     best_payload = seed
     seen[seed] = {"payload": seed, "attack_score": best_score, "round": 0}
     history = [{"round": 0, "best_score": round(best_score, 6), "best_payload": best_payload}]

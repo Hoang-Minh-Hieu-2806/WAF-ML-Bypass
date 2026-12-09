@@ -1,4 +1,4 @@
-import argparse, hashlib, json, os, random, sys, uuid
+import argparse, hashlib, json, random, sys, uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
