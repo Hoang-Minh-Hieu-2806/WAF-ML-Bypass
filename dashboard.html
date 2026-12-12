@@ -59,7 +59,7 @@
   <li>✅ Frozen 37-case corpus with 4 evasion families; one confirmed <code>hpp-mal-004</code> true bypass with application effect.</li>
   <li>✅ CRS PL1–PL3 measured; PL3 blocks more malicious traffic but over-blocks benign, so PL1 remains the lab default.</li>
   <li>✅ Three-class ML-WAF served with <code>/score</code> contract; A1/A2 candidates evaluated honestly, none promoted.</li>
-  <li>✅ Dataset-expansion track closed at v1.11 with a +0.0020 external macro-F1 gain, below the 0.01 threshold.</li>
+  <li>✅ Dataset-expansion track closed at v1.11 with a +0.0020 external macro-F1 gain, below the 0.01 threshold; v1.12 (+0.0010 external) was not promoted either.</li>
   <li>✅ CI green on GitHub Actions, all test steps passing; final annotated tag points to the same commit as <code>main</code>.</li>
 </ul>
 <div class="note">Honest caveats stay visible: original 33,118 rows are family-disjoint <strong>NOT EVALUATED</strong>; external holdout is payload-level, not family-disjoint. See <a href="waf-ml/MODEL_CARD.md">model card</a> and <a href="report/final-report-t03.md">final report</a>.</div>
@@ -83,6 +83,7 @@
 <div class="row"><span>v1.9 family-disjoint</span><div class="track"><div class="fill bad" style="width:76.3%"></div></div><span class="value">0.763</span></div>
 <div class="row"><span>v1.10 family-disjoint</span><div class="track"><div class="fill" style="width:84.03%"></div></div><span class="value">0.840</span></div>
 <div class="row"><span>v1.11 full-fit external</span><div class="track"><div class="fill ok" style="width:99.8%"></div></div><span class="value">0.998</span></div>
+<div class="row"><span>v1.12 family OOF</span><div class="track"><div class="fill" style="width:92.87%"></div></div><span class="value">0.929</span></div>
 <div class="note">Protocols differ: v1.4/v1.11 are payload-level external holdout; v1.8–v1.10 are family-disjoint OOF. Sources: <a href="report/v1.10-analysis-20261204.md">v1.10 analysis</a>, <a href="results/tables/v1.11-full-fit-external-20261204.md">v1.11 table</a>.</div>
 </section>
 
