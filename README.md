@@ -4,7 +4,7 @@
 - We measured four SQL injection evasion families with request, WAF, and application-effect evidence.
 - The frozen 37-case lab corpus produced one true bypass; requests that passed without an application effect were not counted as bypasses.
 - CRS PL3 blocked all 10 accented Vietnamese search terms in a paired 10-term lab sample; PL1 and PL2 blocked none of the accented terms.
-- The served model remains `lr-tfidf-3cls-1.4` and CRS remains at PL1; candidates v1.5–v1.12 were not promoted.
+- The served model remains `lr-tfidf-3cls-1.4` and CRS remains at PL1; candidates v1.5–v1.13 were not promoted.
 - Family-disjoint evaluation is still **NOT EVALUATED** for the original 33,118 HttpParams/Mendeley training rows because those sources lack family labels.
 - The dataset expansion track closed at v1.11: its full-fit external macro-F1 gain over v1.4 was 0.0020, below the stated 0.01 practical-significance threshold. A later v1.12 candidate (09/12) gained +0.0010 external macro-F1 and was also not promoted.
 - One-page visual evidence dashboard: [dashboard.html](./dashboard.html).
