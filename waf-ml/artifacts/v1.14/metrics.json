@@ -1,0 +1,590 @@
+{
+  "model_version": "lr-tfidf-3cls-1.14",
+  "generated_at": "2026-12-12T15:54:54.051444+00:00",
+  "sklearn_version": "1.9.1",
+  "threshold": 0.5,
+  "features": "TfidfVectorizer char_wb ngram_range=(1,2), sublinear_tf=True, min_df=1",
+  "model": "LogisticRegression C=2.0, max_iter=2000, multiclass",
+  "data_policy": "v1.14 broadens attack payload coverage with public SecLists data, capped per family. It is NOT production traffic and does not add real benign request distribution.",
+  "dataset": {
+    "original_fit_rows": 33118,
+    "v1_4_fit_rows": 33048,
+    "v1_4_fit_duplicates_removed": 0,
+    "v1_4_fit_rows_excluded_lab_overlap": 70,
+    "v1_8_new_rows_kept": 1084,
+    "v1_9_targeted_rows_added": 820,
+    "v1_10_adjacent_rows_added": 180,
+    "v1_13_seclists_rows_added": 230,
+    "v1_14_seclists_rows_added": 1406,
+    "total_new_family_rows": 3716,
+    "total_fit_rows": 36764,
+    "class_counts": {
+      "benign": 18207,
+      "sqli": 8012,
+      "xss": 10545
+    },
+    "new_family_count": 56,
+    "family_count_per_class_new": {
+      "benign": 13,
+      "sqli": 17,
+      "xss": 26
+    },
+    "v1_14_family_rows": {
+      "seclists.xss.ende_eva": 155,
+      "seclists.xss.ende_h4k": 182,
+      "seclists.xss.ende_mario": 31,
+      "seclists.xss.ende_xssattacks": 14,
+      "seclists.xss.rsnake": 12,
+      "seclists.xss.vectors_mario": 137,
+      "seclists.xss.payloadbox": 279,
+      "seclists.xss.fuzzing": 17,
+      "seclists.xss.ofjaaah": 201,
+      "seclists.xss.portswigger": 298,
+      "seclists.sqli.oracle_fuzzdb": 54,
+      "seclists.sqli.mysql_fuzzdb": 4,
+      "seclists.sqli.nosql": 22
+    },
+    "source_sha256": {
+      "generic-sqli.txt": "ad3ac3ffded287387805c90bd346784ed44f37338bd2fd13b1d3f5622bd00655",
+      "sqli-auth-bypass.txt": "3a699966a91de0d6bc2532d5919c1da6fd9c6761d470a04038ec05e90a44741b",
+      "xss-jhaddix.txt": "908fcdea02e4e88c1e94ca0990f325f3733c2683a7a618290ec8c6d12b10f08f",
+      "generic-blind-sqli.txt": "22ba3d13dfb64307ecf34aa1c572840774ecd1f84fdd86b44998b0a16d76069a",
+      "mssql-sqli.txt": "294c2b98fcb89c911c2d0bb33ce789a1cbd03b06c3c5876712f4d0ca70a3f709",
+      "quick-sqli.txt": "99301faba9413833c02cf9d74a5a32a06482aea5b373f8e843edbca3ca2b0b7e",
+      "sqli-polyglots.txt": "098c986d85783cf01dfdcec6d4d2b839d234c36a1f2e0dc2a130d7b3de4ba9a3",
+      "xss-brutelogic.txt": "9faf159b2952897d957b1a94906bd9e1d8be54fcde13952128527646e1a2d6c2",
+      "xss-bypass-brutelogic.txt": "4e4364eaec0ef608e1b2f450e41406c60962eb56ed611a840ef58a1b31f488d1",
+      "xss-somdev.txt": "5832233207ab4bb41c23beaca76a0f00aa83d81e3383c32636db868302ecb6d0",
+      "xss-no-parens-portswigger.txt": "e16f917ab4c9b45230cd4b8d7a56a23373c83840558ada53003c7467eaefd330",
+      "xss-ende-evation.txt": "c707377e3f4d1863185706877f0adc7ee478f7efb661e53471432d607f397ea7",
+      "xss-ende-h4k.txt": "5c8eb2bf8dc03ba040d070e05b124db7ba83509277f7c3e94d7ced9f76c75cdf",
+      "xss-ende-mario.txt": "d3ade525ac105e9a4a64cabcc965b096bb72d8866f3d995bed5b32b5c75ec623",
+      "xss-ende-xssattacks.txt": "e466e200124add76bbcc5a1fea141865697ff1dbec507233cdcd7cf9502a4820",
+      "xss-rsnake.txt": "bb601e32bb9cace19db8a3676a6255dc04283b7e07c35969bf66a7caf7d82e50",
+      "xss-vectors-mario.txt": "e2750a3d0011c5c1ae281d335fdb6489693b58589e1229a4405a5853a2b0807d",
+      "xss-payloadbox.txt": "82a1fbe1a5b8d0f5076416996b337d14579ec9a558b04fe67e9c0ec10b2d2cb5",
+      "xss-fuzzing.txt": "7897685342bc26c0f2e717679beb582f2024637018e760fd1eed88957fae3634",
+      "xss-ofjaaah.txt": "b83f95d4756d5c7767bbdcc6b1bb4296a6cd287b67944d004c36f1ba9712510c",
+      "xss-portswigger.txt": "344b5f92e66607d578ab5cf70181466dca4383a343c6bbe0362f6c2724c2fcbc",
+      "oracle-sqli.txt": "5f0329bfa5aa8b7559841c6fd7b4ca36f8558750c958f07132b1844335a0b859",
+      "mysql-sqli.txt": "f4aa035bf77a5faf6fb1f558a5043653ffbfa707ca05e433ccc42b6d1bc16c04",
+      "nosql.txt": "f161a8cac3221bab78e89d96c8280c8aaea2d353835bc8777fb8fdf8611de0af",
+      "dataset_expansion_v114.py": "6de8bcb669e1798c2b22378829c2381e3cad0de9d6b8a0ae58ee63ed90a11f9b",
+      "train_v114.py": "bd50f7d75542b30dac4ec6b5912132d75ba7a464dbcd6c5881f75366b79f8359",
+      "http_train": "dfa6e59c87b2bafc485c9cb14d37e3f86607d180e5a22e7c46dae6d3d1dd6a16",
+      "http_test": "d8015e256ce4499c8ac7a8be8dd25de6487cf018601edf1a03a408a2c8f0e39d"
+    }
+  },
+  "evaluation_family_disjoint_new_only": {
+    "scope": "all rows with author-defined/source-defined families (v1.8 + v1.9 + v1.10 + v1.13 + v1.14)",
+    "protocol": "StratifiedGroupKFold(5, group=family)",
+    "validation": {
+      "valid": true,
+      "issues": [],
+      "folds": [
+        {
+          "fold": 1,
+          "train_size": 2960,
+          "validation_size": 756,
+          "validation_classes": [
+            "benign",
+            "sqli",
+            "xss"
+          ],
+          "validation_distribution": {
+            "benign": 216,
+            "sqli": 145,
+            "xss": 395
+          },
+          "validation_families": [
+            "seclists.sqli.generic",
+            "seclists.xss.bypass_brutelogic",
+            "seclists.xss.portswigger",
+            "self.benign.code18",
+            "self.benign.numeric18",
+            "self.benign.unicode19",
+            "self.xss.attribute18",
+            "self.xss.css18",
+            "self.xss.event18"
+          ],
+          "family_disjoint": true
+        },
+        {
+          "fold": 2,
+          "train_size": 2978,
+          "validation_size": 738,
+          "validation_classes": [
+            "benign",
+            "sqli",
+            "xss"
+          ],
+          "validation_distribution": {
+            "benign": 209,
+            "sqli": 126,
+            "xss": 403
+          },
+          "validation_families": [
+            "seclists.sqli.auth_bypass",
+            "seclists.sqli.quick",
+            "seclists.xss.brutelogic",
+            "seclists.xss.ende_mario",
+            "seclists.xss.ende_xssattacks",
+            "seclists.xss.no_parens_portswigger",
+            "seclists.xss.ofjaaah",
+            "self.benign.html18",
+            "self.benign.misc18",
+            "self.benign.sqlwords18.v2",
+            "self.sqli.enc18",
+            "self.sqli.stack18",
+            "self.xss.enc18",
+            "self.xss.svg18"
+          ],
+          "family_disjoint": true
+        },
+        {
+          "fold": 3,
+          "train_size": 2966,
+          "validation_size": 750,
+          "validation_classes": [
+            "benign",
+            "sqli",
+            "xss"
+          ],
+          "validation_distribution": {
+            "benign": 228,
+            "sqli": 125,
+            "xss": 397
+          },
+          "validation_families": [
+            "seclists.sqli.blind_fuzzdb",
+            "seclists.xss.ende_h4k",
+            "seclists.xss.fuzzing",
+            "seclists.xss.somdev",
+            "seclists.xss.vectors_mario",
+            "self.benign.html18.v2",
+            "self.benign.search18",
+            "self.sqli.poly18",
+            "self.sqli.quote18",
+            "self.sqli.time18",
+            "self.xss.mixed18",
+            "self.xss.polyglot18"
+          ],
+          "family_disjoint": true
+        },
+        {
+          "fold": 4,
+          "train_size": 2985,
+          "validation_size": 731,
+          "validation_classes": [
+            "benign",
+            "sqli",
+            "xss"
+          ],
+          "validation_distribution": {
+            "benign": 205,
+            "sqli": 128,
+            "xss": 398
+          },
+          "validation_families": [
+            "seclists.sqli.oracle_fuzzdb",
+            "seclists.sqli.polyglots",
+            "seclists.xss.jhaddix",
+            "seclists.xss.payloadbox",
+            "seclists.xss.rsnake",
+            "self.benign.attackwords18",
+            "self.benign.markup18",
+            "self.benign.numeric18.v2",
+            "self.sqli.arith18"
+          ],
+          "family_disjoint": true
+        },
+        {
+          "fold": 5,
+          "train_size": 2975,
+          "validation_size": 741,
+          "validation_classes": [
+            "benign",
+            "sqli",
+            "xss"
+          ],
+          "validation_distribution": {
+            "benign": 221,
+            "sqli": 125,
+            "xss": 395
+          },
+          "validation_families": [
+            "seclists.sqli.mssql_fuzzdb",
+            "seclists.sqli.mysql_fuzzdb",
+            "seclists.sqli.nosql",
+            "seclists.xss.ende_eva",
+            "self.benign.attackwords18.v2",
+            "self.benign.sqlwords18",
+            "self.sqli.comment18",
+            "self.sqli.union18",
+            "self.xss.html18-adjacent.v1",
+            "self.xss.iframe18",
+            "self.xss.img18",
+            "self.xss.script18"
+          ],
+          "family_disjoint": true
+        }
+      ],
+      "n_splits": 5,
+      "family_count_per_class": {
+        "benign": 13,
+        "sqli": 17,
+        "xss": 26
+      },
+      "checks": {
+        "families_disjoint": true,
+        "all_three_classes_per_fold": true,
+        "family_counts_reported_per_class": true,
+        "at_least_two_families_per_class": true
+      },
+      "random_state": 29,
+      "attempts": [
+        {
+          "n_splits": 5,
+          "valid": true,
+          "random_state": 29,
+          "issues": []
+        }
+      ],
+      "fallback": "none",
+      "protocol": "StratifiedGroupKFold(5, group=family)"
+    },
+    "metrics": {
+      "rows": 3716,
+      "accuracy": 0.9265339074273412,
+      "macro_f1": 0.9167490809646818,
+      "per_class": {
+        "benign": {
+          "precision": 0.9550321199143469,
+          "recall": 0.8266913809082483,
+          "f1": 0.8862394436164928,
+          "support": 1079
+        },
+        "sqli": {
+          "precision": 0.9203125,
+          "recall": 0.9075500770416025,
+          "f1": 0.9138867339022498,
+          "support": 649
+        },
+        "xss": {
+          "precision": 0.9159663865546218,
+          "recall": 0.9869215291750503,
+          "f1": 0.9501210653753026,
+          "support": 1988
+        }
+      },
+      "confusion_labels": [
+        "benign",
+        "sqli",
+        "xss"
+      ],
+      "confusion_matrix": [
+        [
+          892,
+          38,
+          149
+        ],
+        [
+          29,
+          589,
+          31
+        ],
+        [
+          13,
+          13,
+          1962
+        ]
+      ]
+    }
+  },
+  "evaluation_full_dataset_holdout": {
+    "scope": "HttpParams external test; payload-level, NOT group-disjoint",
+    "rows": 10197,
+    "v1_4_baseline": {
+      "rows": 10197,
+      "accuracy": 0.9995096597038344,
+      "macro_f1": 0.9957340821110433,
+      "per_class": {
+        "benign": {
+          "precision": 0.9992211838006231,
+          "recall": 1.0,
+          "f1": 0.9996104402025711,
+          "support": 6415
+        },
+        "sqli": {
+          "precision": 1.0,
+          "recall": 0.9997235277854576,
+          "f1": 0.9998617447808654,
+          "support": 3617
+        },
+        "xss": {
+          "precision": 1.0,
+          "recall": 0.9757575757575757,
+          "f1": 0.9877300613496932,
+          "support": 165
+        }
+      },
+      "confusion_labels": [
+        "benign",
+        "sqli",
+        "xss"
+      ],
+      "confusion_matrix": [
+        [
+          6415,
+          0,
+          0
+        ],
+        [
+          1,
+          3616,
+          0
+        ],
+        [
+          4,
+          0,
+          161
+        ]
+      ]
+    },
+    "v1_14_candidate": {
+      "rows": 10197,
+      "accuracy": 0.9998038638815337,
+      "macro_f1": 0.9988887902513088,
+      "per_class": {
+        "benign": {
+          "precision": 0.9996883278790712,
+          "recall": 1.0,
+          "f1": 0.9998441396508728,
+          "support": 6415
+        },
+        "sqli": {
+          "precision": 1.0,
+          "recall": 0.9997235277854576,
+          "f1": 0.9998617447808654,
+          "support": 3617
+        },
+        "xss": {
+          "precision": 1.0,
+          "recall": 0.9939393939393939,
+          "f1": 0.9969604863221885,
+          "support": 165
+        }
+      },
+      "confusion_labels": [
+        "benign",
+        "sqli",
+        "xss"
+      ],
+      "confusion_matrix": [
+        [
+          6415,
+          0,
+          0
+        ],
+        [
+          1,
+          3616,
+          0
+        ],
+        [
+          1,
+          0,
+          164
+        ]
+      ]
+    }
+  },
+  "boundary_family_comparison": {
+    "self.benign.html18.v2": {
+      "v1_13": {
+        "rows": 180,
+        "correct": 74,
+        "accuracy": 0.4111111111111111,
+        "confusion": [
+          [
+            74,
+            0,
+            106
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "benign_rows": 180,
+        "benign_correct": 74,
+        "benign_errors": 106,
+        "benign_error_targets": {
+          "xss": 106
+        }
+      },
+      "v1_14": {
+        "rows": 180,
+        "correct": 37,
+        "accuracy": 0.20555555555555555,
+        "confusion": [
+          [
+            37,
+            0,
+            143
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "benign_rows": 180,
+        "benign_correct": 37,
+        "benign_errors": 143,
+        "benign_error_targets": {
+          "xss": 143
+        }
+      }
+    },
+    "self.xss.html18-adjacent.v1": {
+      "v1_13": {
+        "rows": 180,
+        "correct": 95,
+        "accuracy": 0.5277777777777778,
+        "confusion": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            85,
+            0,
+            95
+          ]
+        ],
+        "benign_rows": 0,
+        "benign_correct": 0,
+        "benign_errors": 0,
+        "benign_error_targets": {}
+      },
+      "v1_14": {
+        "rows": 180,
+        "correct": 179,
+        "accuracy": 0.9944444444444445,
+        "confusion": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            179
+          ]
+        ],
+        "benign_rows": 0,
+        "benign_correct": 0,
+        "benign_errors": 0,
+        "benign_error_targets": {}
+      }
+    }
+  },
+  "comparison_v1_13_to_v1_14": {
+    "v1_13": {
+      "macro_f1": 0.8616245331864381,
+      "per_class": {
+        "benign": {
+          "precision": 0.8663551401869158,
+          "recall": 0.8591288229842446,
+          "f1": 0.8627268496975338,
+          "support": 1079
+        },
+        "sqli": {
+          "precision": 0.8848797250859106,
+          "recall": 0.9050966608084359,
+          "f1": 0.894874022589053,
+          "support": 569
+        },
+        "xss": {
+          "precision": 0.8297872340425532,
+          "recall": 0.824773413897281,
+          "f1": 0.8272727272727273,
+          "support": 662
+        }
+      }
+    },
+    "v1_14": {
+      "macro_f1": 0.9167490809646818,
+      "per_class": {
+        "benign": {
+          "precision": 0.9550321199143469,
+          "recall": 0.8266913809082483,
+          "f1": 0.8862394436164928,
+          "support": 1079
+        },
+        "sqli": {
+          "precision": 0.9203125,
+          "recall": 0.9075500770416025,
+          "f1": 0.9138867339022498,
+          "support": 649
+        },
+        "xss": {
+          "precision": 0.9159663865546218,
+          "recall": 0.9869215291750503,
+          "f1": 0.9501210653753026,
+          "support": 1988
+        }
+      }
+    }
+  },
+  "promotion": "candidate_only; no promote decision by agent",
+  "gates": {
+    "A1_macro_f1": {
+      "threshold": 0.8,
+      "value": 0.9167490809646818,
+      "pass": true
+    },
+    "A2_per_class_f1": {
+      "benign": {
+        "threshold": 0.7,
+        "value": 0.8862394436164928,
+        "pass": true
+      },
+      "sqli": {
+        "threshold": 0.7,
+        "value": 0.9138867339022498,
+        "pass": true
+      },
+      "xss": {
+        "threshold": 0.7,
+        "value": 0.9501210653753026,
+        "pass": true
+      }
+    }
+  },
+  "model_sha256": "83616db31729a665c9684096a04782ad6695effd17135d90f93dbc99c1181294"
+}

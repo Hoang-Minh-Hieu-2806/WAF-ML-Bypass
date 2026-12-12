@@ -100,7 +100,9 @@ Mọi dòng append trong v1.8 có `source` + `family`; dữ liệu v1.4 giữ ng
 v1.13 (09/12/2026) bổ sung 8 file SecLists khác (cùng MIT) dưới
 `dataset/raw/candidate-sources-20261204/seclists/`, mỗi file một family
 `seclists.*`; hash từng file nằm trong `metrics.json.source_sha256` của
-`waf-ml/artifacts/v1.13/`. Candidate only, không promote.
+`waf-ml/artifacts/v1.13/`. v1.14 (12/12/2026) mở rộng lên 21 file SecLists
+(cap 300 dòng/family để cân bằng lớp), hash trong `waf-ml/artifacts/v1.14/`.
+Cả hai là candidate, không promote.
 
 ## 7. Hash evidence trong report
 

@@ -1,0 +1,114 @@
+{
+  "self.benign.html18.v2": {
+    "v1_13": {
+      "rows": 180,
+      "correct": 74,
+      "accuracy": 0.4111111111111111,
+      "confusion": [
+        [
+          74,
+          0,
+          106
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "benign_rows": 180,
+      "benign_correct": 74,
+      "benign_errors": 106,
+      "benign_error_targets": {
+        "xss": 106
+      }
+    },
+    "v1_14": {
+      "rows": 180,
+      "correct": 37,
+      "accuracy": 0.20555555555555555,
+      "confusion": [
+        [
+          37,
+          0,
+          143
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "benign_rows": 180,
+      "benign_correct": 37,
+      "benign_errors": 143,
+      "benign_error_targets": {
+        "xss": 143
+      }
+    }
+  },
+  "self.xss.html18-adjacent.v1": {
+    "v1_13": {
+      "rows": 180,
+      "correct": 95,
+      "accuracy": 0.5277777777777778,
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          85,
+          0,
+          95
+        ]
+      ],
+      "benign_rows": 0,
+      "benign_correct": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    },
+    "v1_14": {
+      "rows": 180,
+      "correct": 179,
+      "accuracy": 0.9944444444444445,
+      "confusion": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          179
+        ]
+      ],
+      "benign_rows": 0,
+      "benign_correct": 0,
+      "benign_errors": 0,
+      "benign_error_targets": {}
+    }
+  }
+}
