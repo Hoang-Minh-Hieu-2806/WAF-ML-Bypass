@@ -103,7 +103,7 @@ def main():
         hashes[name] = hashlib.sha256(path.read_bytes()).hexdigest()
 
     metrics = {
-        "model_version": "lr-tfidf-3cls-1.14",
+        "model_version": "lr-tfidf-3cls-1.16",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "sklearn_version": sklearn.__version__,
         "threshold": THRESHOLD,

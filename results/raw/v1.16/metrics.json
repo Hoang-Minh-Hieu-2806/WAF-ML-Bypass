@@ -1,5 +1,5 @@
 {
-  "model_version": "lr-tfidf-3cls-1.14",
+  "model_version": "lr-tfidf-3cls-1.16",
   "generated_at": "2026-12-13T08:42:58.481248+00:00",
   "sklearn_version": "1.7.1",
   "threshold": 0.5,
