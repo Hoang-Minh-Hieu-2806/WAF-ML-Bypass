@@ -333,6 +333,13 @@ family-disjoint**; không diễn giải kết quả trên các dòng bổ sung t
 quyết A1–A5 cho toàn bộ training set. Nguồn chi tiết: các báo cáo v1.8, v1.9,
 v1.10, v1.11 và bảng so sánh v1.10/v1.4 trong repo.
 
+**Cập nhật serve 13/12/2026 (owner override):** sau khi báo cáo đã chốt, chủ đồ án
+yêu cầu đổi model serve sang `lr-tfidf-3cls-1.16` (cân bằng 736 dòng/lớp, 63 family,
+OOF macro-F1 0.9254; external 0.9989 so với 0.9959 của v1.4, tức +0.0030 dưới
+ngưỡng 0.01). Đây là quyết định vận hành của chủ đồ án, không phải kết luận mới
+của bằng chứng: các kết quả và giới hạn ở trên giữ nguyên, và 33,118 dòng gốc vẫn
+**NOT EVALUATED** family-disjoint. Chi tiết: `results/tables/v1.16-balanced-20261213.md`.
+
 ---
 
 ### Phụ lục: chỉ mục evidence

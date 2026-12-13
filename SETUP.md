@@ -1,13 +1,13 @@
 # Reproducible setup — clean clone
 
-Mục tiêu: clone sạch có thể build và serve lại được mà không thiếu raw input. Serve mặc định vẫn là `lr-tfidf-3cls-1.4` với CRS PL1; không candidate nào được promote.
+Mục tiêu: clone sạch có thể build và serve lại được mà không thiếu raw input. Serve mặc định là `lr-tfidf-3cls-1.16` (owner override 13/12/2026) với CRS PL1.
 
 ## Dữ liệu đã có trong repo
 
 - `dataset/raw/httpparamsdataset/payload_train.csv` và `payload_test.csv` — HttpParamsDataset (MIT), đã force-add vào Git để Docker build không phụ thuộc download ngoài.
 - `dataset/raw/candidate-sources-20261204/seclists/` — SecLists MIT, đã track kèm attribution.
 - `results/raw/locked/` — 8 file evidence đã lock cho các run G3/v1.4.
-- `waf-ml/artifacts/v1.4/` — model đang serve; `v1.9/`, `v1.10/`, `v1.11/` là candidate không promote.
+- `waf-ml/artifacts/v1.16/` — model đang serve (owner override); `v1.4/` là baseline mạnh hơn trên tập family trực tiếp; `v1.9/`–`v1.15/` là candidate không promote.
 
 Hash của hai file HttpParams từ `waf-ml/report_hashes.py` (dán nguyên, không sửa tay):
 
@@ -43,7 +43,7 @@ docker compose up -d --build --wait
 curl.exe -s http://127.0.0.1:8082/health
 ```
 
-Kỳ vọng: `{"status":"ok","model_version":"lr-tfidf-3cls-1.4"}`. Xem thêm `docs/quickstart-lab.md`, `report/DEMO.md` và `dashboard.html`.
+Kỳ vọng: `{"status":"ok","model_version":"lr-tfidf-3cls-1.16"}`. Xem thêm `docs/quickstart-lab.md`, `report/DEMO.md` và `dashboard.html`.
 
 ## Caveat còn lại
 

@@ -21,10 +21,10 @@ curl.exe -s http://127.0.0.1:8082/health
 Kỳ vọng:
 
 ```json
-{"status":"ok","model_version":"lr-tfidf-3cls-1.4"}
+{"status":"ok","model_version":"lr-tfidf-3cls-1.16"}
 ```
 
-Nói với thầy: "Đây là model đang serve, không phải candidate v1.10/v1.11; các candidate đã đánh giá nhưng không promote."
+Nói với thầy: "Đây là model đang serve (v1.16, owner override 13/12); các candidate trước đã đánh giá nhưng phần lớn không promote."
 
 ## 2. ML phân loại đúng 3 lớp (40 giây)
 
@@ -37,9 +37,9 @@ Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8082/score' -ContentType '
 Kỳ vọng (rút gọn):
 
 ```json
-{"label":"benign","score":{"benign":0.9993,"sqli":0.00009,"xss":0.0006},"model_version":"lr-tfidf-3cls-1.4","degraded":false}
-{"label":"sqli","score":{"benign":0.0211,"sqli":0.9743,"xss":0.0047},"model_version":"lr-tfidf-3cls-1.4","degraded":false}
-{"label":"xss","score":{"benign":0.0000146,"sqli":0.0000156,"xss":0.99997},"model_version":"lr-tfidf-3cls-1.4","degraded":false}
+{"label":"benign","score":{"benign":0.99919,"sqli":0.00013,"xss":0.00068},"model_version":"lr-tfidf-3cls-1.16","degraded":false}
+{"label":"sqli","score":{"benign":0.01088,"sqli":0.98681,"xss":0.00231},"model_version":"lr-tfidf-3cls-1.16","degraded":false}
+{"label":"xss","score":{"benign":0.000016,"sqli":0.000002,"xss":0.99998},"model_version":"lr-tfidf-3cls-1.16","degraded":false}
 ```
 
 Điểm nhấn: ba payload được xếp đúng nhãn, `degraded:false` chứng tỏ model thật đang dùng, không phải fallback regex.
@@ -74,11 +74,15 @@ git tag -n
 git status --short --branch
 ```
 
-Kỳ vọng: `86374fc` (hoặc commit mới nhất sau khi commit bổ sung) ở cả 3 nhánh, tag `t03-submission-20261204` trỏ cùng commit đó, working tree sạch. CI badge trên dashboard/README đang xanh.
+Kỳ vọng: commit mới nhất của `main` ở cả 3 nhánh, tag `t03-submission-20261204` trỏ cùng commit đó, working tree sạch. CI badge trên dashboard/README đang xanh.
 
 ## Nếu thầy hỏi vì sao không promote v1.10/v1.11
 
 Chỉ cần mở dashboard, chỉ vào biểu đồ macro-F1 và nói: v1.11 full-fit chỉ hơn v1.4 đúng `0.0020` macro-F1 trên external holdout, dưới ngưỡng `0.01` đã cam kết; v1.10 OOF family-disjoint đạt A1/A2 nhưng thua v1.4 khi predict trực tiếp trên cùng 2,082 dòng. Chi tiết: `results/tables/v1.11-full-fit-external-20261204.md` và `results/tables/v1.10-vs-v1.4-live-comparison-20261204.md`.
+
+## Nếu thầy hỏi vì sao lại serve v1.16
+
+Nói: "v1.16 là bản cân bằng 3 lớp (736 dòng/lớp, 63 family), OOF macro-F1 0.9254, đã chốt để demo theo yêu cầu của nhóm; external chỉ hơn v1.4 `0.0030`, dưới ngưỡng `0.01`, nên các kết luận học thuật cũ không đổi." Chi tiết: `results/tables/v1.16-balanced-20261213.md`.
 
 ## Evidence liên quan
 

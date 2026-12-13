@@ -4,7 +4,7 @@
 - We measured four SQL injection evasion families with request, WAF, and application-effect evidence.
 - The frozen 37-case lab corpus produced one true bypass; requests that passed without an application effect were not counted as bypasses.
 - CRS PL3 blocked all 10 accented Vietnamese search terms in a paired 10-term lab sample; PL1 and PL2 blocked none of the accented terms.
-- The served model remains `lr-tfidf-3cls-1.4` and CRS remains at PL1; candidates v1.5–v1.16 were not promoted.
+- The served model is `lr-tfidf-3cls-1.16` by owner override (13/12/2026) and CRS remains at PL1; candidates v1.5–v1.15 were not promoted. v1.16 does not beat v1.4 on the external holdout by more than the 0.01 significance threshold.
 - Family-disjoint evaluation is still **NOT EVALUATED** for the original 33,118 HttpParams/Mendeley training rows because those sources lack family labels.
 - The dataset expansion track closed at v1.11: its full-fit external macro-F1 gain over v1.4 was 0.0020, below the stated 0.01 practical-significance threshold. A later v1.12 candidate (09/12) gained +0.0010 external macro-F1 and was also not promoted.
 - One-page visual evidence dashboard: [dashboard.html](./dashboard.html).
@@ -1029,7 +1029,7 @@ Repository này thể hiện các kỹ năng phục vụ CV:
 
 ## 🚧 Project Status
 
-**Status (04/12/2026): đồ án T03 đã hoàn tất và báo cáo đã chốt; lab, CRS, ML enforcement proxy, corpus 37 case, thí nghiệm PL1–PL3, report và slide đều có evidence. Nhánh `main` đã hợp nhất audit. Model serve giữ nguyên `lr-tfidf-3cls-1.4`, CRS PL1; không candidate nào từ v1.5 đến v1.11 được promote. A1–A5 family-disjoint cho 33,118 dòng gốc vẫn NOT EVALUATED — xem [quyết định v1.4](./results/tables/v1.4-promotion-20261201.md) và [bổ sung dataset expansion trong báo cáo cuối](./report/final-report-t03.md).**
+**Status (13/12/2026): đồ án T03 đã hoàn tất và báo cáo đã chốt; lab, CRS, ML enforcement proxy, corpus 37 case, thí nghiệm PL1–PL3, report và slide đều có evidence. Nhánh `main` đã hợp nhất audit. Theo quyết định của chủ đồ án ngày 13/12, model serve đổi sang `lr-tfidf-3cls-1.16` (candidate cân bằng 2,208 dòng family/63 family, OOF macro 0.9254; external 0.9989 vs v1.4 0.9959, tức chỉ +0.0030 — dưới ngưỡng 0.01); CRS giữ PL1. Đây là owner override sau khi báo cáo chốt, không phải kết luận mới của bằng chứng cũ. A1–A5 family-disjoint cho 33,118 dòng gốc vẫn NOT EVALUATED — xem [quyết định v1.4](./results/tables/v1.4-promotion-20261201.md) và [bổ sung dataset expansion trong báo cáo cuối](./report/final-report-t03.md).**
 
 **Cập nhật audit 03–04/12/2026:** WAF-A-MoLE PL1–PL3 có 0 true bypass; pseudo-family OOF v1.4 đạt macro-F1 0.9975 nhưng không thay thế family metadata thật; parsing-discrepancy mở rộng có 0 true bypass. Dataset expansion v1.8–v1.11 đã đóng mà không promote; 33,118 dòng gốc vẫn NOT EVALUATED family-disjoint. Phép đo CRS tiếng Việt ghi nhận 10/10 từ khóa có dấu bị chặn ở PL3 và 0/10 ở PL1–PL2. Xem phần [khuyến nghị CRS theo PL](./report/final-report-t03.md#crs-vietnamese-false-positive) và phần [dataset expansion v1.8–v1.11](./report/final-report-t03.md#dataset-expansion-v1-8-v1-11) trong báo cáo cuối.
 
@@ -1052,7 +1052,7 @@ Khi nộp: lấy source từ git (không copy folder) — `.env` chứa mật kh
 
 - [x] Finalize ML enforcement path — proxy block/forward giữ nguyên contract `/score` (26/10/2026, của Hoàng ML trong `feature/ml-enforcement-report-audit`)
 - [x] Prepare ML dataset (25/10/2026: 312 mẫu — 133 mal / 179 ben / 16 family; OOF GroupKFold5 → `results/tables/ml-v0-summary.md`)
-- [x] Implement ML-WAF (tuần 05–06; model hiện tại `lr-tfidf-3cls-1.4` từ 01/12, giữ nguyên contract `/score`)
+- [x] Implement ML-WAF (tuần 05–06; model hiện tại `lr-tfidf-3cls-1.16` từ 13/12 theo owner override, giữ nguyên contract `/score`)
 - [x] Bypass experiments HPP / double-encoding / case-comment / parsing-discrepancy (corpus khóa 37 case; kết quả theo kỹ thuật tại `results/tables/t03-final-synthesis-20261115.md`)
 - [x] Build automated testing pipeline (`scripts/run_experiment.py` — corpus 26 case, matrix PL1–3)
 - [x] Analyze results — `results/tables/t03-final-synthesis-20261115.md` (per-technique × PL1–3, CRS/ML/hybrid)

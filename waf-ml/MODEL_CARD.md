@@ -9,10 +9,7 @@ detector.
 
 ## Served model
 
-The lab serves `lr-tfidf-3cls-1.4` with CRS at PL1. v1.4 was trained on 33,118
-rows and reached external payload-level macro-F1 0.9960 on the recorded
-HttpParams holdout. It remains the served model by owner decision. Candidates
-v1.5 through v1.11 were not promoted.
+The lab serves `lr-tfidf-3cls-1.16` with CRS at PL1, by owner override on 13/12/2026. v1.16 is a balanced candidate: 35,256 fit rows, 2,208 family rows across 63 families (736 per class), family-disjoint OOF macro-F1 0.9254, and external payload-level macro-F1 0.9989 versus 0.9959 for v1.4 (+0.0030, below the 0.01 significance threshold). v1.4 remains the stronger model on the 2,082-row family set when predicting directly (0.9128 vs 0.8403 for v1.10). Candidates v1.5 through v1.15 were not promoted.
 
 ## Training data and method
 
@@ -32,7 +29,7 @@ v1.5 through v1.11 were not promoted.
 
 | Version | Evaluation and decision |
 |---|---|
-| v1.4 | Served baseline. External payload-level macro-F1 0.9960; family-disjoint evaluation of the original training rows remains NOT EVALUATED. |
+| v1.4 | Served baseline until 13/12/2026. External payload-level macro-F1 0.9960; family-disjoint evaluation of the original training rows remains NOT EVALUATED. |
 | v1.5 | Large Mendeley expansion reduced XSS recall to 123/177 and macro-F1 to 0.8375 on the same HttpParams test; not promoted. |
 | v1.5.1 | Source-weighted candidate reached macro-F1 0.9940 and XSS recall 171/177 on that test; below v1.4, with a sklearn-version difference that prevents isolating the weighting effect; not promoted. |
 | v1.6 | Multi-Class Web Attack source candidate. It introduced 2/11 benign false positives in the lab comparison and changed the sole corpus bypass decision; OOF/group was not evaluated; not promoted. |
@@ -59,8 +56,7 @@ v1.5 through v1.11 were not promoted.
 
 ## Promotion decision
 
-The dataset-expansion track closed at v1.11. No candidate from v1.5 through
-v1.11 was promoted. The deployed lab configuration remains v1.4 with CRS PL1.
+The dataset-expansion track closed at v1.11 and no candidate from v1.5 through v1.15 was promoted. On 13/12/2026 the project owner overrode the default and switched the lab to serve v1.16 (CRS PL1) for the demo; this is an owner decision, not new evidence that v1.16 beats v1.4.
 
 ## Evidence
 
