@@ -102,7 +102,9 @@ v1.13 (09/12/2026) bổ sung 8 file SecLists khác (cùng MIT) dưới
 `seclists.*`; hash từng file nằm trong `metrics.json.source_sha256` của
 `waf-ml/artifacts/v1.13/`. v1.14 (12/12/2026) mở rộng lên 21 file SecLists
 (cap 300 dòng/family để cân bằng lớp), hash trong `waf-ml/artifacts/v1.14/`.
-Cả hai là candidate, không promote.
+v1.16 (13/12/2026) thêm 5 file SQLi sqlmap + 2 family benign tự sinh và cân
+bằng đúng 736 dòng/lớp; hash trong `waf-ml/artifacts/v1.16/`.
+Tất cả là candidate, không promote.
 
 ## 7. Hash evidence trong report
 
