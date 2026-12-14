@@ -36,6 +36,8 @@ jobs:
       - name: Test web app
         working-directory: web-app
         run: python -m pytest -q
+      - name: Test demo console (no Docker; replay + mocked upstream)
+        run: python -m pytest -q demo-console
       - name: Start loopback backend and ML service for contract tests
         env:
           ML_MODEL_DIR: artifacts/v1.16
