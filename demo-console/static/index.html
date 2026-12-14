@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T03 Demo Console</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="banner">
+    <span class="lab">LAB ONLY — 127.0.0.1</span>
+    <span id="mode-badge" class="badge">…</span>
+    <span>model: <code id="model-version">…</code></span>
+    <span>CRS PL: <code id="crs-pl">…</code></span>
+    <button id="mode-toggle" class="small" title="Chuyển Live/Replay">Live/Replay</button>
+  </div>
+  <h1>T03 Demo Console</h1>
+  <nav id="tabs">
+    <button data-tab="journey" class="active">Request Journey</button>
+    <button data-tab="xray">Parser X-ray</button>
+    <button data-tab="replay">Replay</button>
+    <button data-tab="matrix">Ma trận so sánh</button>
+    <button data-tab="explain">ML Explainer</button>
+    <button data-tab="fp">FP Explorer</button>
+    <button data-tab="adversarial">Adversarial Loop</button>
+    <button data-tab="presenter">Presenter</button>
+  </nav>
+</header>
+
+<main>
+  <!-- Journey -->
+  <section id="tab-journey" class="tab active">
+    <div class="controls">
+      <label>Preset <select id="journey-preset"></select></label>
+      <label>Mode
+        <select id="journey-mode">
+          <option value="hybrid">Hybrid (CRS → ML)</option>
+          <option value="crs">CRS-only</option>
+          <option value="ml">ML-only</option>
+        </select>
+      </label>
+      <label class="grow">Path <input id="journey-path" value="/product"></label>
+      <label class="grow">Query <input id="journey-query" value="id=1+1&id=1"></label>
+      <button id="journey-run">Gửi request</button>
+    </div>
+    <div id="journey-line" class="request-line"></div>
+    <div class="legend">
+      <span class="chip allow">allow / benign</span>
+      <span class="chip block">block</span>
+      <span class="chip pwe">pass_without_effect</span>
+      <span class="chip bypass">true_bypass</span>
+    </div>
+    <div id="journey-stages" class="stages"></div>
+    <div id="journey-verdict"></div>
+  </section>
+
+  <!-- X-ray -->
+  <section id="tab-xray" class="tab">
+    <div class="controls">
+      <button id="xray-run">Chạy X-ray cho hpp-mal-004</button>
+      <span class="muted">So sánh <code>?id=1+1</code> với <code>?id=1+1&amp;id=1</code></span>
+    </div>
+    <div id="xray-blocks" class="grid2"></div>
+    <div id="xray-conclusion" class="verdict"></div>
+  </section>
+
+  <!-- Replay -->
+  <section id="tab-replay" class="tab">
+    <div class="controls">
+      <label>Run <select id="replay-run"><option>RUN-A</option><option>RUN-B</option></select></label>
+      <label>Kỹ thuật <select id="replay-tech"><option value="">tất cả</option></select></label>
+      <button id="replay-load">Nạp</button>
+    </div>
+    <div id="replay-hash" class="verdict"></div>
+    <div id="replay-summary" class="muted"></div>
+    <div class="table-wrap"><table id="replay-table"></table></div>
+  </section>
+
+  <!-- Matrix -->
+  <section id="tab-matrix" class="tab">
+    <div class="controls">
+      <label>Preset <select id="matrix-preset"></select></label>
+      <button id="matrix-run">Chạy ma trận</button>
+    </div>
+    <div id="matrix-note" class="muted"></div>
+    <div class="table-wrap"><table id="matrix-table"></table></div>
+  </section>
+
+  <!-- Explainer -->
+  <section id="tab-explain" class="tab">
+    <div class="controls">
+      <label class="grow">Payload <input id="explain-text" value="1+1 1"></label>
+      <button id="explain-run">Giải thích</button>
+    </div>
+    <div id="explain-note" class="muted"></div>
+    <div id="explain-out" class="grid3"></div>
+  </section>
+
+  <!-- FP explorer -->
+  <section id="tab-fp" class="tab">
+    <div class="controls"><button id="fp-load">Nạp dữ liệu tiếng Việt</button></div>
+    <div class="table-wrap"><table id="fp-table"></table></div>
+    <div id="fp-note" class="muted"></div>
+  </section>
+
+  <!-- Adversarial -->
+  <section id="tab-adversarial" class="tab">
+    <div class="controls"><button id="adv-load">Nạp run WAF-A-MoLE</button></div>
+    <div id="adv-note" class="muted"></div>
+    <div id="adv-chart"></div>
+    <div class="table-wrap"><table id="adv-table"></table></div>
+  </section>
+
+  <!-- Presenter -->
+  <section id="tab-presenter" class="tab">
+    <div class="controls">
+      <button id="present-prev">← Trước</button>
+      <strong id="present-step">Bước 1/5</strong>
+      <button id="present-next">Tiếp →</button>
+      <span class="muted">Dùng phím ← →</span>
+    </div>
+    <h2 id="present-title"></h2>
+    <p id="present-desc"></p>
+    <div id="present-live"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

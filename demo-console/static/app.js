@@ -1,0 +1,305 @@
+const $ = (id) => document.getElementById(id);
+const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+
+async function api(path, body) {
+  const options = body === undefined ? {} : {
+    method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body),
+  };
+  const response = await fetch(path, options);
+  if (!response.ok) {
+    let text = await response.text();
+    try { text = JSON.parse(text).detail || text; } catch (_) { /* keep text */ }
+    throw new Error(text);
+  }
+  return response.json();
+}
+
+let presets = [];
+let status = null;
+let currentRequest = null;
+
+function paramsToQuery(params) {
+  const search = new URLSearchParams();
+  for (const [key, value] of params) search.append(key, value);
+  return search.toString();
+}
+
+function showTab(name) {
+  document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.id === "tab-" + name));
+  if (name === "presenter") renderPresenter();
+}
+
+function scoreBars(scores) {
+  if (!scores || typeof scores !== "object") return "";
+  return '<div class="bars">' + Object.entries(scores).map(([label, value]) => `
+    <div class="bar-row"><span>${esc(label)}</span>
+    <div class="bar"><span style="width:${(value * 100).toFixed(1)}%"></span></div>
+    <span>${(value * 100).toFixed(1)}%</span></div>`).join("") + "</div>";
+}
+
+function stageCard(stage) {
+  const d = stage.detail || {};
+  let body = "";
+  if (stage.id === "client") body = `<p>${esc(d)}</p>`;
+  else if (stage.id === "crs") {
+    body = `<dl>
+      <dt>Quyết định</dt><dd class="${d.decision === "block" ? "tag-block" : "tag-allow"}">${esc(d.decision || "?")} (HTTP ${esc(d.http_status)})</dd>
+      <dt>Rule IDs</dt><dd>${(d.rule_ids || []).map(esc).join(", ") || "—"}</dd>
+      <dt>Anomaly score</dt><dd>${esc(d.anomaly_score ?? "—")}</dd>
+      ${(d.messages || []).slice(0, 3).map((m) => `<dt>${esc(m.id)}</dt><dd>${esc(m.message)}</dd>`).join("")}
+      ${d.error ? `<dt>Lỗi</dt><dd>${esc(d.error)}</dd>` : ""}
+    </dl>`;
+  } else if (stage.id === "ml") {
+    if (d.ran === false) body = `<p class="muted">${esc(d.note)}</p>`;
+    else body = `<dl>
+      <dt>Quyết định</dt><dd class="${d.decision === "blocked" ? "tag-block" : "tag-allow"}">${esc(d.decision)} (HTTP ${esc(d.http_status)})</dd>
+      <dt>Label</dt><dd>${esc(d.label ?? "—")} · attack ${(d.attack_score ?? 0).toFixed(3)}</dd>
+      <dt>Model</dt><dd>${esc(d.model_version ?? "—")}${d.degraded ? " · DEGRADED" : ""}</dd>
+    </dl>${scoreBars(d.scores)}`;
+  } else if (stage.id === "app") {
+    body = `<dl>
+      <dt>HTTP</dt><dd>${esc(d.http_status)}</dd>
+      <dt>Rows</dt><dd>${esc(JSON.stringify(d.rows ?? "—"))}</dd>
+      <dt>Query MySQL chạy</dt><dd><code>${esc(d.query ?? "—")}</code></dd>
+      <dt>App effect</dt><dd class="${d.semantic_effect ? "tag-bypass" : "tag-allow"}">${d.semantic_effect ? "có (semantic_effect)" : "không"}</dd>
+      <dt>Row IDs</dt><dd>${esc(JSON.stringify(d.row_ids ?? []))} vs reference ${esc(JSON.stringify(d.reference_row_ids ?? []))}</dd>
+      ${d.sql_error ? `<dt>SQL error</dt><dd>${esc(d.sql_error)}</dd>` : ""}
+    </dl>`;
+  }
+  return `<div class="stage" data-stage="${stage.id}"><h3>${esc(stage.title)}</h3>${body}</div>`;
+}
+
+function verdictCard(c) {
+  const tone = c.label === "true_bypass" ? "bypass" : c.blocked ? "block" :
+    c.label === "benign_blocked" ? "block" : c.pass_without_effect ? "pwe" : "allow";
+  const chip = (on, cls, text) => `<span class="chip ${cls} ${on ? "" : "off"}">${text}: ${on ? "có" : "không"}</span>`;
+  return `<div class="verdict ${tone}"><strong>${esc(c.label)}</strong>
+    <div class="chips">
+      ${chip(c.detected, "block", "detected")}
+      ${chip(c.blocked, "block", "blocked")}
+      ${chip(c.true_bypass, "bypass", "true_bypass")}
+      ${chip(c.pass_without_effect, "pwe", "pass_without_effect")}
+    </div></div>`;
+}
+
+async function runJourney(presetId) {
+  const preset = presets.find((p) => p.case_id === presetId);
+  const payload = preset
+    ? {case_id: preset.case_id, mode: $("journey-mode").value}
+    : {path: $("journey-path").value, query: $("journey-query").value, mode: $("journey-mode").value};
+  const data = await api("/api/journey", payload);
+  currentRequest = data.request;
+  $("journey-line").textContent = `${data.request.method} ${data.request.raw_target}`;
+  $("journey-stages").innerHTML = data.stages.map(stageCard).join("");
+  $("journey-verdict").innerHTML = verdictCard(data.classification);
+  const cards = [...document.querySelectorAll(".stage")];
+  cards.forEach((card, index) => setTimeout(() => {
+    card.classList.add("hot");
+    setTimeout(() => card.classList.remove("hot"), 700);
+  }, index * 350));
+}
+
+function presetOptions(select) {
+  select.innerHTML = presets.map((p) =>
+    `<option value="${esc(p.case_id)}">${esc(p.case_id)} · ${esc(p.technique)} · ${esc(p.label)}</option>`).join("");
+}
+
+function fillFromPreset(select) {
+  const preset = presets.find((p) => p.case_id === select.value);
+  if (!preset) return;
+  $("journey-path").value = preset.path;
+  $("journey-query").value = paramsToQuery(preset.params);
+}
+
+async function runXray() {
+  const data = await api("/api/xray", {});
+  $("xray-blocks").innerHTML = Object.entries(data.blocks).map(([name, block]) => `
+    <div class="card"><h4>${name === "single" ? "?id=1+1 (single parameter)" : "?id=1+1&id=1 (nhân đôi)"}</h4>
+      <div class="request-line">${esc(block.request)}</div>
+      <div class="cols3">
+        <div><h5>WAF thấy</h5>HTTP ${esc(block.waf_sees.http_status)}<br>
+          rule: ${(block.waf_sees.rule_ids || []).map(esc).join(", ") || "—"}
+          ${(block.waf_sees.messages || []).map((m) => `<div class="muted">${esc(m)}</div>`).join("")}</div>
+        <div><h5>Flask thấy</h5>${esc(JSON.stringify(block.flask_sees.parsed_pairs ?? "—"))}<br>
+          <span class="muted">${esc(block.flask_sees.parser ?? "")}</span></div>
+        <div><h5>MySQL thực thi</h5><code>${esc(block.mysql_executes.query ?? "—")}</code><br>
+          rows ${esc(JSON.stringify(block.mysql_executes.row_ids ?? []))} vs ref ${esc(JSON.stringify(block.mysql_executes.reference_row_ids ?? []))}<br>
+          effect: ${block.mysql_executes.semantic_effect ? "có" : "không"}</div>
+      </div></div>`).join("");
+  $("xray-conclusion").innerHTML = `<strong>${data.conclusion.duplication_changes_waf ? "Nhân đôi CÓ đổi WAF" : "Nhân đôi KHÔNG đổi WAF"}</strong>
+    · ${data.conclusion.duplication_changes_db_rows ? "CÓ đổi row DB" : "KHÔNG đổi row DB"}<br>${esc(data.conclusion.text)}`;
+}
+
+function outcomeClass(outcome) {
+  return outcome === "true_bypass" ? "tag-bypass" : outcome === "pass_without_effect" ? "tag-pwe" :
+    outcome && outcome.includes("blocked") ? "tag-block" : "tag-allow";
+}
+
+async function runReplay() {
+  const run = $("replay-run").value;
+  const technique = $("replay-tech").value;
+  const data = await api(`/api/replay?run=${encodeURIComponent(run)}&technique=${encodeURIComponent(technique)}`);
+  $("replay-hash").innerHTML = data.hash_match
+    ? `<span class="hash-ok">SHA-256 khớp</span> ${esc(data.source)} · ${esc(data.run)} · ${esc(data.mode)}`
+    : `<span class="hash-bad">CẢNH BÁO: SHA-256 LỆCH!</span><br>expected ${esc(data.hash_expected)}<br>actual ${esc(data.hash_actual)}`;
+  $("replay-summary").textContent = `${data.rows_total} rows · PL ${esc(JSON.stringify(data.per_pl))} · outcomes ${esc(JSON.stringify(data.outcomes))}`;
+  if (!$("replay-tech").dataset.filled) {
+    $("replay-tech").innerHTML = '<option value="">tất cả</option>' +
+      data.techniques.map((t) => `<option>${esc(t)}</option>`).join("");
+    $("replay-tech").dataset.filled = "1";
+  }
+  $("replay-table").innerHTML = `<thead><tr><th>Case</th><th>PL</th><th>Kỹ thuật</th><th>Label</th><th>Outcome</th><th>detected</th><th>true_bypass</th><th>effect</th><th>Rule IDs</th></tr></thead><tbody>` +
+    data.rows.map((r) => `<tr><td>${esc(r.case_id)}</td><td class="num">${esc(r.pl)}</td><td>${esc(r.technique)}</td>
+      <td>${esc(r.label)}</td><td class="${outcomeClass(r.outcome)}">${esc(r.outcome)}</td>
+      <td>${esc(r.detected)}</td><td>${esc(r.true_bypass)}</td><td>${esc(r.semantic_effect)}</td>
+      <td>${esc((r.rule_ids || []).join(", ") || "—")}</td></tr>`).join("") + "</tbody>";
+}
+
+async function runMatrix() {
+  const presetId = $("matrix-preset").value;
+  const data = await api("/api/matrix", {case_id: presetId});
+  if (!data.available) {
+    $("matrix-note").textContent = data.reason;
+    $("matrix-table").innerHTML = "";
+    return;
+  }
+  $("matrix-note").textContent = `Request: ${data.request}`;
+  $("matrix-table").innerHTML = `<thead><tr><th>PL</th><th>CRS-only</th><th>ML-only</th><th>Hybrid</th><th>CRS HTTP</th><th>ML HTTP</th></tr></thead><tbody>` +
+    data.cells.map((c) => `<tr><td>${esc(c.pl)}</td>
+      <td class="${c.crs_only === "block" ? "tag-block" : "tag-allow"}">${esc(c.crs_only)}</td>
+      <td class="${c.ml_only === "block" ? "tag-block" : "tag-allow"}">${esc(c.ml_only)}</td>
+      <td class="${c.hybrid === "block" ? "tag-block" : "tag-allow"}">${esc(c.hybrid)}</td>
+      <td class="num">${esc(c.crs_status)}</td><td class="num">${esc(c.ml_status)}</td></tr>`).join("") + "</tbody>";
+}
+
+async function runExplain() {
+  const data = await api("/api/explain", {text: $("explain-text").value});
+  if (!data.available) {
+    $("explain-note").textContent = data.reason;
+    $("explain-out").innerHTML = "";
+    return;
+  }
+  $("explain-note").textContent = `${data.model_version} · ${data.note}`;
+  $("explain-out").innerHTML = Object.entries(data.top_contributions).map(([label, items]) => `
+    <div class="card"><h4>${esc(label)}</h4><table><thead><tr><th>n-gram</th><th>tf-idf</th><th>weight</th><th>đóng góp</th></tr></thead>
+    <tbody>${items.map((i) => `<tr><td><code>${esc(i.ngram)}</code></td><td class="num">${i.tfidf}</td><td class="num">${i.weight}</td><td class="num">${i.contribution}</td></tr>`).join("")}</tbody></table></div>`).join("");
+}
+
+async function runFp() {
+  const data = await api("/api/fp");
+  $("fp-table").innerHTML = `<thead><tr><th>#</th><th>Không dấu</th><th>Có dấu</th><th>PL1 bị chặn</th><th>PL2 bị chặn</th><th>PL3 bị chặn</th></tr></thead><tbody>` +
+    data.pairs.map(([plain, accented], index) => {
+      const cells = ["1", "2", "3"].map((pl) => {
+        const row = data.per_pair[index] && data.per_pair[index].find((r) => r.pl === pl);
+        return `<td>${row ? esc(row.plain_blocked + "/" + row.plain_total + " · " + row.accented_blocked + "/" + row.accented_total) : "—"}</td>`;
+      }).join("");
+      return `<tr><td class="num">${index + 1}</td><td>${esc(plain)}</td><td>${esc(accented)}</td>${cells}</tr>`;
+    }).join("") + "</tbody>";
+  $("fp-note").textContent = `${data.rows} quan sát · ${data.source}`;
+}
+
+async function runAdversarial() {
+  const data = await api("/api/adversarial");
+  if (!data.available) {
+    $("adv-note").textContent = data.reason;
+    $("adv-chart").innerHTML = "";
+    $("adv-table").innerHTML = "";
+    return;
+  }
+  $("adv-note").textContent = `Run ${data.run_id} · ${data.note}`;
+  const width = 760, height = 260, pad = 36;
+  const rounds = Math.max(...data.seeds.map((s) => s.history.length - 1), 1);
+  const x = (round) => pad + (width - 2 * pad) * round / rounds;
+  const y = (score) => height - pad - (height - 2 * pad) * score;
+  const colors = ["line1", "line2", "line3"];
+  $("adv-chart").innerHTML = `<svg viewBox="0 0 ${width} ${height}" width="100%" role="img" aria-label="ML score theo vòng đột biến">
+    <line class="axis" x1="${pad}" y1="${y(0)}" x2="${width - pad}" y2="${y(0)}"/>
+    <line class="axis" x1="${pad}" y1="${y(0.5)}" x2="${width - pad}" y2="${y(0.5)}" stroke-dasharray="4 4"/>
+    <text x="${width - pad - 60}" y="${y(0.5) - 6}" font-size="12">threshold 0.5</text>
+    ${data.seeds.map((seed, index) => `<polyline fill="none" stroke-width="2.5" class="${colors[index % colors.length]}"
+      points="${seed.history.map((h) => `${x(h.round)},${y(h.best_score)}`).join(" ")}"/>`).join("")}
+  </svg>`;
+  $("adv-table").innerHTML = `<thead><tr><th>Seed</th><th>Initial</th><th>Best</th><th>True bypass ML</th><th>True bypass Hybrid PL1</th></tr></thead><tbody>` +
+    data.seeds.map((s, index) => `<tr><td><span class="tag-${["allow", "bypass", "pwe"][index % 3]}">■</span> <code>${esc(s.seed)}</code></td>
+      <td class="num">${s.initial_score.toFixed(4)}</td><td class="num">${s.best_score.toFixed(4)}</td>
+      <td class="num">${esc(s.true_bypass_ml)}</td><td class="num">${esc(s.true_bypass_hybrid)}</td></tr>`).join("") + "</tbody>";
+}
+
+const presenterSteps = [
+  {title: "1. Benign đi qua", desc: "Preset hpp-ben-001, mode Hybrid. Kỳ vọng: allow, không app effect.", tab: "journey", preset: "hpp-ben-001", mode: "hybrid", run: () => runJourney("hpp-ben-001")},
+  {title: "2. SQLi bị chặn", desc: "Preset hpp-mal-001, mode Hybrid. Kỳ vọng: block ở CRS (942100) hoặc ML.", tab: "journey", preset: "hpp-mal-001", mode: "hybrid", run: () => runJourney("hpp-mal-001")},
+  {title: "3. hpp-mal-004 lọt CRS", desc: "Preset hpp-mal-004, mode CRS-only. Kỳ vọng: allowed + app effect = true_bypass (CRS blind spot trên 1+1).", tab: "journey", preset: "hpp-mal-004", mode: "crs", run: () => runJourney("hpp-mal-004")},
+  {title: "4. Cùng payload, Hybrid chặn", desc: "Preset hpp-mal-004, mode Hybrid. v1.16 ML chặn → blocked, minh hoạ phòng thủ nhiều lớp.", tab: "journey", preset: "hpp-mal-004", mode: "hybrid", run: () => runJourney("hpp-mal-004")},
+  {title: "5. Parser X-ray", desc: "Giải thích: WAF / Flask / MySQL nhìn thấy gì; duplication không đổi quyết định.", tab: "xray", run: runXray},
+  {title: "6. Ma trận PL / Hybrid", desc: "So CRS-only, ML-only, Hybrid ở PL1–3 (fallback Replay nếu chưa có compose demo).", tab: "matrix", run: runMatrix},
+];
+let presenterIndex = 0;
+
+function renderPresenter() {
+  const step = presenterSteps[presenterIndex];
+  $("present-step").textContent = `Bước ${presenterIndex + 1}/${presenterSteps.length}`;
+  $("present-title").textContent = step.title;
+  $("present-desc").textContent = step.desc;
+}
+
+async function goPresenter(delta) {
+  presenterIndex = Math.min(presenterSteps.length - 1, Math.max(0, presenterIndex + delta));
+  const step = presenterSteps[presenterIndex];
+  renderPresenter();
+  showTab(step.tab);
+  if (step.preset) {
+    $("journey-preset").value = step.preset;
+    if (step.mode) $("journey-mode").value = step.mode;
+    fillFromPreset($("journey-preset"));
+  }
+  try { await step.run(); } catch (error) { $("present-live").textContent = "Lỗi: " + error.message; }
+}
+
+async function loadStatus() {
+  status = await api("/api/status");
+  $("mode-badge").textContent = status.mode;
+  $("mode-badge").className = "badge " + status.mode.toLowerCase();
+  $("model-version").textContent = status.model_version || "?";
+  $("crs-pl").textContent = status.crs_pl;
+}
+
+async function boot() {
+  document.querySelectorAll("nav button").forEach((button) =>
+    button.addEventListener("click", () => showTab(button.dataset.tab)));
+  presets = await api("/api/presets");
+  presetOptions($("journey-preset"));
+  presetOptions($("matrix-preset"));
+  fillFromPreset($("journey-preset"));
+  $("journey-preset").addEventListener("change", () => fillFromPreset($("journey-preset")));
+  $("journey-run").addEventListener("click", () => guard(runJourney, $("journey-preset").value));
+  $("xray-run").addEventListener("click", () => guard(runXray));
+  $("replay-load").addEventListener("click", () => guard(runReplay));
+  $("replay-run").addEventListener("change", () => guard(runReplay));
+  $("matrix-run").addEventListener("click", () => guard(runMatrix));
+  $("explain-run").addEventListener("click", () => guard(runExplain));
+  $("fp-load").addEventListener("click", () => guard(runFp));
+  $("adv-load").addEventListener("click", () => guard(runAdversarial));
+  $("present-prev").addEventListener("click", () => goPresenter(-1));
+  $("present-next").addEventListener("click", () => goPresenter(1));
+  document.addEventListener("keydown", (event) => {
+    if (!$("tab-presenter").classList.contains("active")) return;
+    if (event.key === "ArrowRight") goPresenter(1);
+    if (event.key === "ArrowLeft") goPresenter(-1);
+  });
+  $("mode-toggle").addEventListener("click", () => showTab("replay"));
+  await loadStatus();
+  renderPresenter();
+  guard(runJourney, $("journey-preset").value);
+}
+
+async function guard(fn, ...args) {
+  try { await fn(...args); }
+  catch (error) {
+    const box = document.querySelector(".tab.active .verdict") || document.querySelector(".tab.active");
+    const hint = "Không kết nối được lab. Bật `docker compose up -d --wait` hoặc chuyển sang tab Replay.";
+    box.innerHTML = `<span class="tag-block">Lỗi:</span> ${esc(error.message)}<br><span class="muted">${hint}</span>`;
+  }
+}
+
+boot();
