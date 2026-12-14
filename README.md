@@ -8,6 +8,7 @@
 - Family-disjoint evaluation is still **NOT EVALUATED** for the original 33,118 HttpParams/Mendeley training rows because those sources lack family labels.
 - The dataset expansion track closed at v1.11: its full-fit external macro-F1 gain over v1.4 was 0.0020, below the stated 0.01 practical-significance threshold. A later v1.12 candidate (09/12) gained +0.0010 external macro-F1 and was also not promoted.
 - One-page visual evidence dashboard: [dashboard.html](./dashboard.html).
+- Interactive demo console for the presentation: [demo-console/README.md](./demo-console/README.md).
 - Reproducible clean-clone setup: [SETUP.md](./SETUP.md).
 
 # T03 — ML-based WAF & Evasion Techniques
