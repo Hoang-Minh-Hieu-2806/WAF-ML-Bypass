@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23cf222e'/%3E%3Ctext x='8' y='12' font-size='9' text-anchor='middle' fill='white'%3ET03%3C/text%3E%3C/svg%3E">
 <title>T03 Demo Console</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -13,7 +14,7 @@
     <span id="mode-badge" class="badge">…</span>
     <span>model: <code id="model-version">…</code></span>
     <span>CRS PL: <code id="crs-pl">…</code></span>
-    <button id="mode-toggle" class="small" title="Chuyển Live/Replay">Live/Replay</button>
+    <button id="mode-toggle" class="small" title="Mở tab Replay">Xem Replay</button>
   </div>
   <h1>T03 Demo Console</h1>
   <nav id="tabs">
@@ -127,5 +128,6 @@
 </main>
 
 <script src="app.js"></script>
+<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

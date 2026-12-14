@@ -107,6 +107,13 @@ svg .axis { stroke: #8b949e; stroke-width: 1; }
 svg .line1 { stroke: #0969da; }
 svg .line2 { stroke: #8250df; }
 svg .line3 { stroke: #d4a72c; }
+#toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+  max-width: min(720px, 92vw); padding: 12px 18px; border-radius: 10px;
+  background: #cf222e; color: #fff; font-weight: 600;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 10;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 @media (max-width: 720px) {
   .cols3 { grid-template-columns: 1fr; }
 }

@@ -247,13 +247,28 @@ async function goPresenter(delta) {
   presenterIndex = Math.min(presenterSteps.length - 1, Math.max(0, presenterIndex + delta));
   const step = presenterSteps[presenterIndex];
   renderPresenter();
-  showTab(step.tab);
   if (step.preset) {
     $("journey-preset").value = step.preset;
     if (step.mode) $("journey-mode").value = step.mode;
     fillFromPreset($("journey-preset"));
   }
-  try { await step.run(); } catch (error) { $("present-live").textContent = "Lỗi: " + error.message; }
+  $("present-live").innerHTML = '<p class="muted">Đang chạy…</p>';
+  try {
+    if (step.tab === "journey") {
+      await runJourney(step.preset);
+      $("present-live").innerHTML = `<div class="request-line">${esc($("journey-line").textContent)}</div>` +
+        $("journey-stages").innerHTML + $("journey-verdict").innerHTML;
+    } else if (step.tab === "xray") {
+      await runXray();
+      $("present-live").innerHTML = $("xray-blocks").innerHTML + $("xray-conclusion").innerHTML;
+    } else if (step.tab === "matrix") {
+      await runMatrix();
+      $("present-live").innerHTML = `<p class="muted">${esc($("matrix-note").textContent)}</p>` +
+        $("matrix-table").outerHTML;
+    }
+  } catch (error) {
+    $("present-live").innerHTML = `<p class="tag-block">Lỗi: ${esc(error.message)}</p>`;
+  }
 }
 
 async function loadStatus() {
@@ -293,12 +308,18 @@ async function boot() {
   guard(runJourney, $("journey-preset").value);
 }
 
+function showToast(message) {
+  const toast = $("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toast.hideTimer);
+  toast.hideTimer = setTimeout(() => toast.classList.remove("show"), 8000);
+}
+
 async function guard(fn, ...args) {
   try { await fn(...args); }
   catch (error) {
-    const box = document.querySelector(".tab.active .verdict") || document.querySelector(".tab.active");
-    const hint = "Không kết nối được lab. Bật `docker compose up -d --wait` hoặc chuyển sang tab Replay.";
-    box.innerHTML = `<span class="tag-block">Lỗi:</span> ${esc(error.message)}<br><span class="muted">${hint}</span>`;
+    showToast("Lỗi: " + error.message + " — bật lab bằng `docker compose up -d --wait` hoặc chuyển sang tab Replay.");
   }
 }
 
