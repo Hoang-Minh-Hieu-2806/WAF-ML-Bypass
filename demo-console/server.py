@@ -36,9 +36,11 @@ CRS_AUDIT = ROOT / "logs/waf/integrated/audit.log"
 LOCKED_RUNS = {
     "RUN-A": {"path": "results/raw/locked/20261114T112812Z-1f47c60b-results.json",
               "sha256": "ca434bb30cc6e95b62a776ca9046a93d5c3fe31a7493dcc2684d7d612d6f416e",
+              "sha256_lf": "a9f72478f491388e12dfd594ac6ae73b630a7ea442b92ffd90a31ce6ad6a31b2",
               "mode": "CRS direct + standalone ML"},
     "RUN-B": {"path": "results/raw/locked/20261114T113212Z-ee819911-results.json",
               "sha256": "a142fb3b90d6ef47c822ed295155bfd48e778a089acded0876fe5c92d429a561",
+              "sha256_lf": "15b4ecc83c002be7fa61b0c17412ddaff88f5581c77762877e3884b00105ec6d",
               "mode": "CRS -> ML hybrid"},
 }
 ADVERSARIAL_RUN = ROOT / "results/raw/wafamole-ml/20261208T040252Z-f40398a1/results.json"
@@ -352,6 +354,10 @@ def replay(run: str = "RUN-A", technique: str | None = None):
         raise HTTPException(404, f"missing locked results {meta['path']}")
     data = path.read_bytes()
     actual = hashlib.sha256(data).hexdigest()
+    actual_lf = hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+    matches_table = actual == meta["sha256"]
+    matches_lf = actual_lf == meta.get("sha256_lf")
+    hash_match = matches_table or matches_lf
     records = json.loads(data.decode("utf-8"))
     if technique:
         records = [record for record in records if record.get("technique") == technique]
@@ -364,8 +370,12 @@ def replay(run: str = "RUN-A", technique: str | None = None):
              "http_status": record.get("http_status"),
              "rule_ids": record.get("rule_ids", [])} for record in records]
     return {"run": run, "mode": meta["mode"], "source": meta["path"],
-            "hash_expected": meta["sha256"], "hash_actual": actual,
-            "hash_match": actual == meta["sha256"], "rows_total": len(rows),
+            "hash_expected": meta["sha256"], "hash_expected_lf": meta.get("sha256_lf"),
+            "hash_actual": actual, "hash_actual_lf": actual_lf,
+            "hash_match": hash_match,
+            "hash_source": ("table (CRLF checkout)" if matches_table
+                            else "blob (LF)" if matches_lf else None),
+            "rows_total": len(rows),
             "per_pl": dict(Counter(str(row["pl"]) for row in rows)),
             "outcomes": dict(Counter(row["outcome"] for row in rows)),
             "techniques": sorted({row["technique"] for row in rows if row["technique"]}),

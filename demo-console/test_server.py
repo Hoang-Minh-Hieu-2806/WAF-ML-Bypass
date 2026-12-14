@@ -64,9 +64,22 @@ def test_replay_outcome_mapping_matches_summary():
 
 def test_replay_hash_mismatch_is_loud(monkeypatch):
     monkeypatch.setitem(server.LOCKED_RUNS["RUN-A"], "sha256", "0" * 64)
+    monkeypatch.setitem(server.LOCKED_RUNS["RUN-A"], "sha256_lf", "0" * 64)
     data = client.get("/api/replay?run=RUN-A").json()
     assert data["hash_match"] is False
     assert data["hash_actual"] != data["hash_expected"]
+
+
+def test_replay_hash_matches_lf_checkout(monkeypatch):
+    import tempfile
+    source = server.ROOT / server.LOCKED_RUNS["RUN-A"]["path"]
+    with tempfile.TemporaryDirectory() as directory:
+        lf_copy = Path(directory) / "run-a-lf.json"
+        lf_copy.write_bytes(source.read_bytes().replace(b"\r\n", b"\n"))
+        monkeypatch.setitem(server.LOCKED_RUNS["RUN-A"], "path", str(lf_copy))
+        data = client.get("/api/replay?run=RUN-A").json()
+        assert data["hash_match"] is True
+        assert data["hash_source"] == "blob (LF)"
 
 
 def test_classify_requires_verified_app_effect():

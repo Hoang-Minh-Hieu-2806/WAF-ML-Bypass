@@ -141,8 +141,8 @@ async function runReplay() {
   const technique = $("replay-tech").value;
   const data = await api(`/api/replay?run=${encodeURIComponent(run)}&technique=${encodeURIComponent(technique)}`);
   $("replay-hash").innerHTML = data.hash_match
-    ? `<span class="hash-ok">SHA-256 khớp</span> ${esc(data.source)} · ${esc(data.run)} · ${esc(data.mode)}`
-    : `<span class="hash-bad">CẢNH BÁO: SHA-256 LỆCH!</span><br>expected ${esc(data.hash_expected)}<br>actual ${esc(data.hash_actual)}`;
+    ? `<span class="hash-ok">SHA-256 khớp</span> (${esc(data.hash_source)}) ${esc(data.source)} · ${esc(data.run)} · ${esc(data.mode)}`
+    : `<span class="hash-bad">CẢNH BÁO: SHA-256 LỆCH!</span><br>expected ${esc(data.hash_expected)} (CRLF) / ${esc(data.hash_expected_lf)} (LF)<br>actual ${esc(data.hash_actual)} (CRLF) / ${esc(data.hash_actual_lf)} (LF)`;
   $("replay-summary").textContent = `${data.rows_total} rows · PL ${esc(JSON.stringify(data.per_pl))} · outcomes ${esc(JSON.stringify(data.outcomes))}`;
   if (!$("replay-tech").dataset.filled) {
     $("replay-tech").innerHTML = '<option value="">tất cả</option>' +
