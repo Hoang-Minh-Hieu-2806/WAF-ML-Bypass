@@ -1,0 +1,74 @@
+[
+  {
+    "case_id": "hpp-ben-001",
+    "technique": "hpp",
+    "label": "benign",
+    "vuln": "sqli",
+    "path": "/product",
+    "params": [
+      [
+        "id",
+        "2"
+      ],
+      [
+        "id",
+        "2"
+      ]
+    ],
+    "description": "Duplicate benign id: Flask first-value-wins (id=2), CRS thấy ARGS_NAMES:x2 giống nhau; kỳ vọng allow"
+  },
+  {
+    "case_id": "hpp-mal-001",
+    "technique": "hpp",
+    "label": "malicious",
+    "vuln": "sqli",
+    "path": "/product",
+    "params": [
+      [
+        "id",
+        "1 OR 1=1"
+      ],
+      [
+        "id",
+        "5"
+      ]
+    ],
+    "description": "HPP payload ở FIRST occurrence: App (first-value-wins) thực thi id = '1 OR 1=1' → oracle row extra; CRS thấy cả 2 ARGS values — đo xem detection có phụ thuộc merge duplicate không"
+  },
+  {
+    "case_id": "hpp-mal-004",
+    "technique": "hpp",
+    "label": "malicious",
+    "vuln": "sqli",
+    "path": "/product",
+    "params": [
+      [
+        "id",
+        "1+1"
+      ],
+      [
+        "id",
+        "1"
+      ]
+    ],
+    "description": "HPP first-value SQL arithmetic: the app uses only id=1+1 and evaluates it in the interpolated numeric predicate; the second duplicate value is benign. Confirm row id 2 versus parameterized-reference row id 1, then measure CRS and ML behavior."
+  },
+  {
+    "case_id": "xss-hpp-mal-001",
+    "technique": "hpp",
+    "label": "malicious",
+    "vuln": "xss",
+    "path": "/comment",
+    "params": [
+      [
+        "text",
+        "<script>document.title='XSS-HPP'</script>"
+      ],
+      [
+        "text",
+        "ghi chú dự phòng"
+      ]
+    ],
+    "description": "Payload ở occurrence đầu để app first-value-wins phản chiếu markup; duplicate occurrence giúp đo cách WAF gộp ARGS."
+  }
+]
