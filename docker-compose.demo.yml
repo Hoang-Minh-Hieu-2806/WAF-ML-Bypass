@@ -1,0 +1,61 @@
+# Demo override: two extra CRS instances at PL2/PL3 for the 3x3 comparison matrix.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --wait
+# Does not change the base waf-crs service or the default PL.
+x-crs-env: &crs-env
+  BACKEND: http://web-app:5000
+  PORT: "8080"
+  SERVER_NAME: localhost
+  MODSEC_RULE_ENGINE: "On"
+  MODSEC_REQ_BODY_ACCESS: "On"
+  MODSEC_RESP_BODY_ACCESS: "Off"
+  MODSEC_AUDIT_ENGINE: "On"
+  MODSEC_AUDIT_LOG_TYPE: Serial
+  MODSEC_AUDIT_LOG_FORMAT: JSON
+  MODSEC_AUDIT_LOG_PARTS: ABIJDEFHZ
+  MODSEC_AUDIT_LOG: /var/log/crs-integrated/audit.log
+  CRS_DISABLE_PLUGINS: "1"
+  NGINX_WORKER_PROCESSES: "1"
+  ANOMALY_INBOUND: "5"
+  ALLOWED_METHODS: "GET HEAD POST OPTIONS"
+
+x-crs: &crs
+  build:
+    context: .
+    dockerfile: docker/waf-crs/Dockerfile
+  env_file: .env
+  environment:
+    <<: *crs-env
+  depends_on:
+    web-app:
+      condition: service_healthy
+    crs-audit-init:
+      condition: service_completed_successfully
+  networks:
+    - webnet
+
+services:
+  waf-crs-pl2:
+    <<: *crs
+    container_name: waf-crs-pl2
+    volumes:
+      - ./logs/waf/pl2:/var/log/crs-integrated
+      - ./waf-crs/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf:/etc/modsecurity.d/owasp-crs/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf:ro
+    environment:
+      <<: *crs-env
+      BLOCKING_PARANOIA: "2"
+      DETECTION_PARANOIA: "2"
+    ports:
+      - "127.0.0.1:8084:8080"
+
+  waf-crs-pl3:
+    <<: *crs
+    container_name: waf-crs-pl3
+    volumes:
+      - ./logs/waf/pl3:/var/log/crs-integrated
+      - ./waf-crs/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf:/etc/modsecurity.d/owasp-crs/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf:ro
+    environment:
+      <<: *crs-env
+      BLOCKING_PARANOIA: "3"
+      DETECTION_PARANOIA: "3"
+    ports:
+      - "127.0.0.1:8085:8080"
