@@ -40,10 +40,9 @@ Kỳ vọng:
 
 Nói với thầy: "Đây là model đang serve (v1.16, owner override 13/12); các candidate trước đã đánh giá nhưng phần lớn không promote."
 
-## 1b. GUI demo
+## 1b. GUI demo (30 giây)
 
-Giao diện demo chính thức duy nhất là **Demo Console** (`demo-console/README.md`, chạy tại
-`http://127.0.0.1:8090`).
+Mở **http://127.0.0.1:8082/demo**. Bấm `Benign`, `SQLi`, `XSS` rồi bấm **ML score** để thấy label + 3 xác suất; bấm **Send via ML proxy** để thấy HTTP status và header `X-ML-Decision` / `X-ML-Attack-Score`. Đây là cùng endpoint `/score` và proxy enforcement, chỉ khác là bấm nút thay vì gõ lệnh.
 
 ## 2. ML phân loại đúng 3 lớp (40 giây)
 

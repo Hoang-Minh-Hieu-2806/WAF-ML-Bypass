@@ -280,8 +280,7 @@ def journey(body: dict):
     if mode not in ("crs", "ml", "hybrid"):
         raise HTTPException(400, "mode must be crs, ml or hybrid")
     raw = target(request)
-    # elapsed_ms của client = 0: không có network call nào trước cửa WAF
-    stages = [{"id": "client", "title": "Client", "detail": f"GET {raw}", "elapsed_ms": 0.0}]
+    stages = [{"id": "client", "title": "Client", "detail": f"GET {raw}"}]
     crs_stage = ml_stage = None
 
     if mode in ("crs", "hybrid"):
@@ -294,11 +293,10 @@ def journey(body: dict):
                      "decision": "block" if result.get("status") == 403 else "allow",
                      "error": result.get("error")}
         stages.append({"id": "crs", "title": "CRS (ModSecurity)",
-                       "detail": crs_stage, "elapsed_ms": result.get("elapsed_ms")})
+                       "detail": crs_stage})
         if result.get("status") == 403:
             stages.append({"id": "ml", "title": "ML-WAF",
-                           "detail": {"ran": False, "note": "không tới ML: CRS đã chặn"},
-                           "elapsed_ms": None})
+                           "detail": {"ran": False, "note": "không tới ML: CRS đã chặn"}})
 
     if mode == "ml" or (mode == "hybrid" and not (crs_stage and crs_stage["decision"] == "block")):
         result = upstream("ml", raw)
@@ -311,8 +309,7 @@ def journey(body: dict):
                     "degraded": evidence.get("degraded"),
                     "model_version": evidence.get("model_version"),
                     "error": result.get("error")}
-        stages.append({"id": "ml", "title": "ML-WAF", "detail": ml_stage,
-                       "elapsed_ms": result.get("elapsed_ms")})
+        stages.append({"id": "ml", "title": "ML-WAF", "detail": ml_stage})
 
     app_result = upstream("app", raw)
     app_evidence = last_evidence(APP_LOG, raw) or {}
@@ -330,8 +327,7 @@ def journey(body: dict):
                  "semantic_effect": app_evidence.get("semantic_effect"),
                  "sql_error": app_evidence.get("sql_error"),
                  "error": app_result.get("error")}
-    stages.append({"id": "app", "title": "App (direct, no WAF)", "detail": app_stage,
-                   "elapsed_ms": app_result.get("elapsed_ms")})
+    stages.append({"id": "app", "title": "App (direct, no WAF)", "detail": app_stage})
 
     classification = classify(request, crs_stage, ml_stage, app_stage)
     return {"request": {"method": request["method"], "path": request["path"],
