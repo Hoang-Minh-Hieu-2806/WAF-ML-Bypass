@@ -236,7 +236,7 @@ const presenterSteps = [
   {title: "3. hpp-mal-004 lọt CRS", desc: "Preset hpp-mal-004, mode CRS-only. Kỳ vọng: allowed + app effect = true_bypass (CRS blind spot trên 1+1).", tab: "journey", preset: "hpp-mal-004", mode: "crs", run: () => runJourney("hpp-mal-004")},
   {title: "4. Cùng payload, Hybrid chặn", desc: "Preset hpp-mal-004, mode Hybrid. v1.16 ML chặn → blocked, minh hoạ phòng thủ nhiều lớp.", tab: "journey", preset: "hpp-mal-004", mode: "hybrid", run: () => runJourney("hpp-mal-004")},
   {title: "5. Parser X-ray", desc: "Giải thích: WAF / Flask / MySQL nhìn thấy gì; duplication không đổi quyết định.", tab: "xray", run: runXray},
-  {title: "6. Ma trận PL / Hybrid", desc: "So CRS-only, ML-only, Hybrid ở PL1–3 (fallback Replay nếu chưa có compose demo).", tab: "matrix", run: runMatrix},
+  {title: "6. Ma trận PL / Hybrid", desc: "Preset hpp-mal-004: so CRS-only, ML-only, Hybrid ở PL1–3 (fallback Replay nếu chưa có compose demo).", tab: "matrix", matrix: "hpp-mal-004", run: runMatrix},
 ];
 let presenterIndex = 0;
 
@@ -247,32 +247,43 @@ function renderPresenter() {
   $("present-desc").textContent = step.desc;
 }
 
+let presenterRun = 0;
+
 async function goPresenter(delta) {
   presenterIndex = Math.min(presenterSteps.length - 1, Math.max(0, presenterIndex + delta));
   const step = presenterSteps[presenterIndex];
+  const run = ++presenterRun;  // bấm nhanh sẽ có nhiều lượt chồng nhau: chỉ lượt mới nhất được ghi DOM
   renderPresenter();
   if (step.preset) {
     $("journey-preset").value = step.preset;
     if (step.mode) $("journey-mode").value = step.mode;
     fillFromPreset($("journey-preset"));
   }
+  if (step.matrix) {
+    $("matrix-preset").value = step.matrix;
+    fillFromPreset($("matrix-preset"), "matrix-path", "matrix-query");
+  }
   $("present-live").innerHTML = '<p class="muted">Đang chạy…</p>';
+  let html = "";
   try {
     if (step.tab === "journey") {
       await runJourney(step.preset);
-      $("present-live").innerHTML = `<div class="request-line">${esc($("journey-line").textContent)}</div>` +
+      html = `<div class="request-line">${esc($("journey-line").textContent)}</div>` +
         $("journey-stages").innerHTML + $("journey-verdict").innerHTML;
     } else if (step.tab === "xray") {
       await runXray();
-      $("present-live").innerHTML = $("xray-blocks").innerHTML + $("xray-conclusion").innerHTML;
+      html = $("xray-blocks").innerHTML + $("xray-conclusion").innerHTML;
     } else if (step.tab === "matrix") {
       await runMatrix();
-      $("present-live").innerHTML = `<p class="muted">${esc($("matrix-note").textContent)}</p>` +
-        $("matrix-table").outerHTML;
+      html = `<p class="muted">${esc($("matrix-note").textContent)}</p>` + $("matrix-table").outerHTML;
     }
   } catch (error) {
+    if (run !== presenterRun) return;
     $("present-live").innerHTML = `<p class="tag-block">Lỗi: ${esc(error.message)}</p>`;
+    return;
   }
+  if (run !== presenterRun) return;  // đã có lượt mới hơn
+  $("present-live").innerHTML = html;
 }
 
 async function loadStatus() {

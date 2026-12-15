@@ -11,6 +11,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -47,10 +48,12 @@ ADVERSARIAL_RUN = ROOT / "results/raw/wafamole-ml/20261208T040252Z-f40398a1/resu
 VIETNAMESE_PAIRS = ROOT / "waf-crs/vietnamese-search.json"
 VIETNAMESE_CSV = ROOT / "results/tables/crs-vietnamese-search-20261204.csv"
 
-SECRET_KEY = re.compile(r"password|passwd|pwd|token|secret|authorization", re.IGNORECASE)
 SECRET_VALUE = re.compile(r"(?i)(password|passwd|pwd|token|secret|authorization)(\s*[=:]\s*)([^\s&\"']+)")
 
-for name, url in UPSTREAMS.items():
+# matrix dùng thêm PL2/PL3, nên mọi URL sẽ được fetch đều phải qua allowlist loopback
+_ALL_URLS = {**UPSTREAMS, "crs_pl2": CRS_PL2_URL, "crs_pl3": CRS_PL3_URL,
+             **{f"app_alt_{i}": url for i, url in enumerate(APP_URLS)}}
+for name, url in _ALL_URLS.items():
     if urllib.parse.urlsplit(url).hostname not in LOOPBACK:
         raise RuntimeError(f"{name} upstream must be loopback, got {url}")
 
@@ -78,6 +81,9 @@ def resolve_request(body):
         if case is None:
             raise HTTPException(404, f"unknown case_id {body['case_id']}")
         request = case["request"]
+        # Journey/Matrix chỉ dựng GET+query; case POST/form phải báo rõ thay vì gửi sai request
+        if request.get("method", "GET").upper() != "GET" or request.get("form"):
+            raise HTTPException(400, f"{case['id']} là case POST/form; tab Journey chỉ chạy GET. Dùng tab Replay cho case này.")
         return {"method": request.get("method", "GET"), "path": request["path"],
                 "params": [list(pair) for pair in request.get("params", [])],
                 "form": [list(pair) for pair in request.get("form", [])],
@@ -102,10 +108,11 @@ def target(request):
     return request["path"] + (("?" + query) if query else "")
 
 
-def fetch(url, timeout=6):
+def fetch(url, timeout=6, headers=None):
     started = time.time()
     try:
-        with urllib.request.urlopen(url, timeout=timeout) as response:
+        request = urllib.request.Request(url, headers=headers or {})
+        with urllib.request.urlopen(request, timeout=timeout) as response:
             body = response.read().decode("utf-8", errors="replace")
             status, headers = response.status, dict(response.headers)
     except urllib.error.HTTPError as error:
@@ -123,17 +130,21 @@ def app_base():
     if _APP_BASE:
         return _APP_BASE
     for url in APP_URLS:
-        if fetch(url + "/", timeout=2).get("ok"):
+        # timeout ngắn: một port khác đang treo không được làm chậm cả tab demo
+        if fetch(url + "/", timeout=0.5).get("ok"):
             _APP_BASE = url
             return url
     return APP_URLS[0]
+
+
+CRS_HEADERS = {"Host": "localhost"}  # tránh 920350 (Host là IP số) do chính console gọi 127.0.0.1
 
 
 def upstream(name, path):
     if name not in UPSTREAMS:
         raise HTTPException(400, f"upstream {name} is not in the allowlist {sorted(UPSTREAMS)}")
     url = app_base() if name == "app" else UPSTREAMS[name]
-    return fetch(url + path)
+    return fetch(url + path, headers=CRS_HEADERS if name == "crs" else None)
 
 
 def tail_json_lines(path, limit=400):
@@ -160,20 +171,26 @@ def last_evidence(path, raw_target):
 def last_audit_entry(path, uri):
     if not Path(path).is_file():
         return None
-    for entry in reversed(tail_json_lines(path, limit=300)):
-        transaction = entry.get("transaction", {})
-        request_uri = transaction.get("request", {}).get("uri", "")
-        if uri in request_uri:
-            messages = []
-            for message in transaction.get("messages", []):
-                messages.append({"id": message.get("details", {}).get("ruleId"),
-                                 "message": message.get("message"),
-                                 "data": redact(message.get("details", {}).get("data", ""))})
-            return {"rule_ids": [m["id"] for m in messages if m["id"]],
-                    "messages": messages,
-                    "anomaly_score": transaction.get("anomaly_score") or transaction.get("producer", {}).get("anomaly_score"),
-                    "interrupted": bool(transaction.get("is_interrupted"))}
-    return None
+
+    def logged_uri(entry):
+        return entry.get("transaction", {}).get("request", {}).get("uri", "")
+
+    entries = tail_json_lines(path, limit=300)
+    # khớp chính xác trước: một URI ngắn không được "dính" transaction dài hơn
+    entry = next((e for e in reversed(entries) if logged_uri(e) == uri), None) \
+        or next((e for e in reversed(entries) if uri in logged_uri(e)), None)
+    if entry is None:
+        return None
+    transaction = entry.get("transaction", {})
+    messages = []
+    for message in transaction.get("messages", []):
+        messages.append({"id": message.get("details", {}).get("ruleId"),
+                         "message": message.get("message"),
+                         "data": redact(message.get("details", {}).get("data", ""))})
+    return {"rule_ids": [m["id"] for m in messages if m["id"]],
+            "messages": messages,
+            "anomaly_score": transaction.get("anomaly_score") or transaction.get("producer", {}).get("anomaly_score"),
+            "interrupted": bool(transaction.get("is_interrupted"))}
 
 
 def load_corpus():
@@ -225,25 +242,27 @@ def classify(request, crs, ml, app_result):
 # ---------------------------------------------------------------- API
 @app.get("/api/status")
 def status():
-    upstream_status = {"ml": fetch(ML_URL + "/health", timeout=3).get("ok", False),
-                       "crs": fetch(CRS_URL + "/", timeout=3).get("ok", False),
-                       "app": fetch(app_base() + "/", timeout=3).get("ok", False)}
-    ml_health = fetch(ML_URL + "/health", timeout=3)
+    app_url = app_base()
+    probes = {"ml": ML_URL + "/health", "crs": CRS_URL + "/", "app": app_url + "/",
+              "crs_pl2": CRS_PL2_URL + "/", "crs_pl3": CRS_PL3_URL + "/"}
+    with ThreadPoolExecutor(max_workers=len(probes)) as pool:
+        results = dict(zip(probes, pool.map(lambda url: fetch(url, timeout=3), probes.values())))
+    upstream_ok = {name: results[name].get("ok", False) for name in ("ml", "crs", "app")}
     model_version = None
-    if ml_health.get("ok"):
+    if upstream_ok["ml"]:
         try:
-            model_version = json.loads(ml_health["body"]).get("model_version")
+            model_version = json.loads(results["ml"]["body"]).get("model_version")
         except ValueError:
             model_version = None
     if model_version is None:
         metrics = ROOT / "waf-ml/artifacts/v1.16/metrics.json"
         if metrics.is_file():
             model_version = json.loads(metrics.read_text(encoding="utf-8")).get("model_version")
-    return {"mode": "LIVE" if any(upstream_status.values()) else "REPLAY",
+    return {"mode": "LIVE" if any(upstream_ok.values()) else "REPLAY",
             "model_version": model_version, "crs_pl": os.getenv("CRS_PL", "1"),
-            "upstreams": {"ml": ML_URL, "crs": CRS_URL, "app": app_base()},
-            "upstream_ok": upstream_status,
-            "matrix_ready": all(fetch(url + "/", timeout=2).get("ok") for url in (CRS_URL, CRS_PL2_URL, CRS_PL3_URL)),
+            "upstreams": {"ml": ML_URL, "crs": CRS_URL, "app": app_url},
+            "upstream_ok": upstream_ok,
+            "matrix_ready": all(results[name].get("ok", False) for name in ("crs", "crs_pl2", "crs_pl3")),
             "adversarial_available": ADVERSARIAL_RUN.is_file(),
             "note": "LAB ONLY - 127.0.0.1"}
 
@@ -412,7 +431,7 @@ def matrix(body: dict):
     ml = upstream("ml", raw)
     cells = []
     for pl_name, url in levels.items():
-        crs = fetch(url + raw)
+        crs = fetch(url + raw, headers=CRS_HEADERS)
         hybrid = crs if crs.get("status") == 403 else ml
         cells.append({"pl": pl_name,
                       "crs_only": "block" if crs.get("status") == 403 else "allow",
@@ -461,8 +480,17 @@ def explain(body: dict):
     note = ("1+1 ít char n-gram đặc trưng SQLi nên score thấp (out-of-distribution)."
             if text.strip() == "1+1" else
             "Đóng góp coef × tf-idf của riêng payload này; chỉ là gợi ý, không thay thế quyết định ML đầy đủ.")
+    try:
+        local_sklearn = __import__("sklearn").__version__
+    except Exception:
+        local_sklearn = None
+    trained_sklearn = bundle["metrics"].get("sklearn_version")
+    if trained_sklearn and local_sklearn and local_sklearn != trained_sklearn:
+        note += (f" LƯU Ý: artifact train bằng scikit-learn {trained_sklearn}, máy này chạy "
+                 f"{local_sklearn}; hệ số đọc từ file có thể lệch so với model trong container.")
     return {"available": True, "model_version": bundle["metrics"].get("model_version"),
-            "text": text, "top_contributions": result, "note": note}
+            "text": text, "top_contributions": result, "note": note,
+            "sklearn_trained": trained_sklearn, "sklearn_local": local_sklearn}
 
 
 @app.get("/api/fp")

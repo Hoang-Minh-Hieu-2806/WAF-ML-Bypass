@@ -1,3 +1,4 @@
+import json
 import sys
 import urllib.parse
 from pathlib import Path
@@ -13,8 +14,48 @@ client = TestClient(server.app)
 
 
 def test_upstream_urls_are_loopback():
-    for name, url in server.UPSTREAMS.items():
+    # matrix cũng fetch PL2/PL3, nên allowlist phải phủ mọi URL thực sự được gọi
+    for name, url in server._ALL_URLS.items():
         assert urllib.parse.urlsplit(url).hostname in server.LOOPBACK, name
+    assert {"crs_pl2", "crs_pl3"} <= set(server._ALL_URLS)
+
+
+def test_crs_requests_override_host_header(monkeypatch):
+    seen = {}
+
+    def fake_fetch(url, timeout=6, headers=None):
+        seen.update(url=url, headers=headers)
+        return {"ok": True, "status": 200, "body": "", "headers": {}}
+
+    monkeypatch.setattr(server, "fetch", fake_fetch)
+    server.upstream("crs", "/product?id=1")
+    assert seen["headers"] == {"Host": "localhost"}
+
+
+def test_status_probes_each_upstream_once(monkeypatch):
+    calls = []
+
+    def fake_fetch(url, timeout=6, headers=None):
+        calls.append(url)
+        return {"ok": True, "status": 200, "body": '{"model_version":"test-1.0"}', "headers": {}}
+
+    monkeypatch.setattr(server, "fetch", fake_fetch)
+    monkeypatch.setattr(server, "app_base", lambda: "http://127.0.0.1:8083")
+    data = server.status()
+    assert data["model_version"] == "test-1.0"
+    assert len(calls) == 5  # ml, crs, app, pl2, pl3 — không probe trùng
+    assert data["matrix_ready"] is True
+
+
+def test_audit_lookup_prefers_exact_uri_match(tmp_path):
+    audit = tmp_path / "audit.log"
+    shorter = {"transaction": {"request": {"uri": "/product?id=1"},
+                               "messages": [{"details": {"ruleId": 100}}]}}
+    longer = {"transaction": {"request": {"uri": "/product?id=1&id=2"},
+                              "messages": [{"details": {"ruleId": 200}}]}}
+    audit.write_text("\n".join(json.dumps(entry) for entry in (longer, shorter)), encoding="utf-8")
+    assert server.last_audit_entry(audit, "/product?id=1")["rule_ids"] == [100]
+    assert server.last_audit_entry(audit, "/product?id=1&id=2")["rule_ids"] == [200]
 
 
 def test_allowlist_rejects_unknown_upstream():
@@ -122,6 +163,54 @@ def test_xray_accepts_custom_param_and_value(monkeypatch):
     assert "q=5" in data["blocks"]["duplicate"]["request"]
     no_duplicate = client.post("/api/xray", json={"param": "q", "value": "x", "duplicate_value": ""}).json()
     assert no_duplicate["blocks"]["duplicate"]["request"] == no_duplicate["blocks"]["single"]["request"]
+
+
+def test_presenter_matrix_step_targets_malicious_preset():
+    js = client.get("/app.js").text
+    assert 'matrix: "hpp-mal-004"' in js
+
+
+def test_post_form_case_is_rejected_loudly():
+    # pd-mal-001 là login POST: gửi GET sẽ test sai request, nên phải báo lỗi rõ
+    with pytest.raises(server.HTTPException) as exc:
+        server.resolve_request({"case_id": "pd-mal-001"})
+    assert exc.value.status_code == 400
+    assert "POST" in exc.value.detail
+
+
+def test_all_presets_are_get_so_demo_stays_valid():
+    data = client.get("/api/presets").json()
+    for preset in data:
+        case = server.find_case(preset["case_id"])
+        request = case["request"]
+        assert request.get("method", "GET").upper() == "GET", preset["case_id"]
+        assert not request.get("form"), preset["case_id"]
+        server.resolve_request({"case_id": preset["case_id"]})  # không được raise
+
+
+def test_presenter_guards_against_overlapping_runs():
+    js = client.get("/app.js").text
+    assert "presenterRun" in js
+    assert "run !== presenterRun" in js
+
+
+def test_explain_flags_sklearn_version_mismatch(monkeypatch):
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import Pipeline
+    import sklearn
+
+    pipeline = Pipeline([("tfidf", TfidfVectorizer(analyzer="char_wb", ngram_range=(1, 2))),
+                         ("clf", LogisticRegression(max_iter=200))])
+    pipeline.fit(["1 or 1=1", "hello world", "<script>alert(1)</script>"],
+                 ["sqli", "benign", "xss"])
+    monkeypatch.setattr(server, "model_bundle", lambda: {
+        "pipeline": pipeline,
+        "metrics": {"model_version": "fake", "sklearn_version": "0.0.1"}})
+    data = client.post("/api/explain", json={"text": "1 or 1=1"}).json()
+    assert data["available"] is True
+    assert data["sklearn_local"] == sklearn.__version__
+    assert "LƯU Ý" in data["note"]
 
 
 def test_static_page_has_custom_payload_inputs():
