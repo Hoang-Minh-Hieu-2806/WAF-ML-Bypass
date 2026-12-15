@@ -65,6 +65,13 @@ def redact(text):
     return SECRET_VALUE.sub(lambda m: f"{m.group(1)}{m.group(2)}[REDACTED]", text)
 
 
+def _check_path(path):
+    if not isinstance(path, str) or not path.startswith("/") or len(path) > 256 \
+            or any(char in path for char in " ?#\\\r\n\t"):
+        raise HTTPException(400, "path không hợp lệ: phải bắt đầu bằng /, tối đa 256 ký tự, không chứa dấu cách/?/#")
+    return path
+
+
 def resolve_request(body):
     if body.get("case_id"):
         case = find_case(body["case_id"])
@@ -75,12 +82,14 @@ def resolve_request(body):
                 "params": [list(pair) for pair in request.get("params", [])],
                 "form": [list(pair) for pair in request.get("form", [])],
                 "case_id": case["id"], "label": case.get("label")}
-    path = body.get("path") or ""
-    if not path.startswith("/"):
-        raise HTTPException(400, "path must start with /")
+    path = _check_path(body.get("path") or "")
     query = body.get("query") or ""
-    return {"method": "GET", "path": path,
-            "params": [list(pair) for pair in urllib.parse.parse_qsl(query, keep_blank_values=True)],
+    if not isinstance(query, str) or len(query) > 4096 or any(c in query for c in "\r\n"):
+        raise HTTPException(400, "query không hợp lệ: tối đa 4096 ký tự")
+    params = [list(pair) for pair in urllib.parse.parse_qsl(query, keep_blank_values=True)]
+    if len(params) > 50:
+        raise HTTPException(400, "query tối đa 50 tham số")
+    return {"method": "GET", "path": path, "params": params,
             "form": [], "case_id": None, "label": None}
 
 
@@ -309,12 +318,21 @@ def journey(body: dict):
 
 
 @app.post("/api/xray")
-def xray():
-    single = [["id", "1+1"]]
-    duplicate = [["id", "1+1"], ["id", "1"]]
+def xray(body: dict | None = None):
+    body = body or {}
+    param = str(body.get("param") or "id").strip()
+    value = "1+1" if body.get("value") is None else str(body["value"])
+    duplicate_value = "1" if body.get("duplicate_value") is None else str(body["duplicate_value"])
+    path = _check_path(body.get("path") or "/product")
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,32}", param):
+        raise HTTPException(400, "param chỉ gồm chữ/số/_/- , tối đa 32 ký tự")
+    if len(value) > 512 or len(duplicate_value) > 512 or any(c in value + duplicate_value for c in "\r\n"):
+        raise HTTPException(400, "giá trị tối đa 512 ký tự, không chứa ký tự xuống dòng")
+    single = [[param, value]]
+    duplicate = [[param, value], [param, duplicate_value]] if duplicate_value != "" else [list(pair) for pair in single]
     blocks = {}
     for name, params in (("single", single), ("duplicate", duplicate)):
-        request = {"method": "GET", "path": "/product", "params": params, "form": [], "case_id": None}
+        request = {"method": "GET", "path": path, "params": params, "form": [], "case_id": None}
         raw = target(request)
         crs = upstream("crs", raw)
         audit = last_audit_entry(CRS_AUDIT, raw) or {}
@@ -337,11 +355,11 @@ def xray():
     return {"blocks": blocks, "conclusion": {
         "duplication_changes_waf": not same_waf,
         "duplication_changes_db_rows": not same_db,
-        "text": ("Nhân đôi tham số không đổi quyết định WAF và không đổi row MySQL; "
-                 "cơ chế thật là CRS blind spot trên arithmetic tautology 1+1 "
+        "text": ("Nhân đôi tham số không đổi quyết định WAF và không đổi row MySQL trong lần chạy này. "
+                 "Nếu WAF cho qua mà app vẫn có effect, đó là blind spot trên chính payload "
                  "(semantic gap), không phải parser discrepancy."
                  if same_waf and same_db else
-                 "Quan sát khác với ghi chú §8: cần kiểm tra lại log.")}}
+                 "Single và duplicate cho kết quả khác nhau ở lần chạy này: đọc trực tiếp 2 block, đừng suy diễn.")}}
 
 
 @app.get("/api/replay")
@@ -440,9 +458,11 @@ def explain(body: dict):
                                "weight": round(float(classifier.coef_[index][i]), 4),
                                "contribution": round(float(contributions[i]), 4)}
                               for i in top if row[i] > 0]
+    note = ("1+1 ít char n-gram đặc trưng SQLi nên score thấp (out-of-distribution)."
+            if text.strip() == "1+1" else
+            "Đóng góp coef × tf-idf của riêng payload này; chỉ là gợi ý, không thay thế quyết định ML đầy đủ.")
     return {"available": True, "model_version": bundle["metrics"].get("model_version"),
-            "text": text, "top_contributions": result,
-            "note": "1+1 ít char n-gram đặc trưng SQLi nên score thấp (out-of-distribution)."}
+            "text": text, "top_contributions": result, "note": note}
 
 
 @app.get("/api/fp")

@@ -85,7 +85,7 @@ function verdictCard(c) {
 
 async function runJourney(presetId) {
   const preset = presets.find((p) => p.case_id === presetId);
-  const payload = preset
+  const payload = preset && presetId !== "custom"
     ? {case_id: preset.case_id, mode: $("journey-mode").value}
     : {path: $("journey-path").value, query: $("journey-query").value, mode: $("journey-mode").value};
   const data = await api("/api/journey", payload);
@@ -102,20 +102,22 @@ async function runJourney(presetId) {
 
 function presetOptions(select) {
   select.innerHTML = presets.map((p) =>
-    `<option value="${esc(p.case_id)}">${esc(p.case_id)} · ${esc(p.technique)} · ${esc(p.label)}</option>`).join("");
+    `<option value="${esc(p.case_id)}">${esc(p.case_id)} · ${esc(p.technique)} · ${esc(p.label)}</option>`).join("") +
+    '<option value="custom">Tuỳ chỉnh — dùng Path/Query bên dưới</option>';
 }
 
-function fillFromPreset(select) {
+function fillFromPreset(select, pathId = "journey-path", queryId = "journey-query") {
   const preset = presets.find((p) => p.case_id === select.value);
   if (!preset) return;
-  $("journey-path").value = preset.path;
-  $("journey-query").value = paramsToQuery(preset.params);
+  $(pathId).value = preset.path;
+  $(queryId).value = paramsToQuery(preset.params);
 }
 
 async function runXray() {
-  const data = await api("/api/xray", {});
+  const data = await api("/api/xray", {param: $("xray-param").value, value: $("xray-value").value,
+    duplicate_value: $("xray-duplicate").value});
   $("xray-blocks").innerHTML = Object.entries(data.blocks).map(([name, block]) => `
-    <div class="card"><h4>${name === "single" ? "?id=1+1 (single parameter)" : "?id=1+1&id=1 (nhân đôi)"}</h4>
+    <div class="card"><h4>${name === "single" ? "Single parameter" : "Nhân đôi tham số"}</h4>
       <div class="request-line">${esc(block.request)}</div>
       <div class="cols3">
         <div><h5>WAF thấy</h5>HTTP ${esc(block.waf_sees.http_status)}<br>
@@ -158,7 +160,10 @@ async function runReplay() {
 
 async function runMatrix() {
   const presetId = $("matrix-preset").value;
-  const data = await api("/api/matrix", {case_id: presetId});
+  const preset = presets.find((p) => p.case_id === presetId);
+  const body = preset && presetId !== "custom" ? {case_id: presetId}
+    : {path: $("matrix-path").value, query: $("matrix-query").value};
+  const data = await api("/api/matrix", body);
   if (!data.available) {
     $("matrix-note").textContent = data.reason;
     $("matrix-table").innerHTML = "";
@@ -286,8 +291,15 @@ async function boot() {
   presetOptions($("journey-preset"));
   presetOptions($("matrix-preset"));
   fillFromPreset($("journey-preset"));
+  fillFromPreset($("matrix-preset"), "matrix-path", "matrix-query");
   $("journey-preset").addEventListener("change", () => fillFromPreset($("journey-preset")));
+  $("matrix-preset").addEventListener("change", () =>
+    fillFromPreset($("matrix-preset"), "matrix-path", "matrix-query"));
   $("journey-run").addEventListener("click", () => guard(runJourney, $("journey-preset").value));
+  for (const id of ["journey-path", "journey-query"])
+    $(id).addEventListener("input", () => { $("journey-preset").value = "custom"; });
+  for (const id of ["matrix-path", "matrix-query"])
+    $(id).addEventListener("input", () => { $("matrix-preset").value = "custom"; });
   $("xray-run").addEventListener("click", () => guard(runXray));
   $("replay-load").addEventListener("click", () => guard(runReplay));
   $("replay-run").addEventListener("change", () => guard(runReplay));

@@ -45,6 +45,9 @@
       <label class="grow">Query <input id="journey-query" value="id=1+1&id=1"></label>
       <button id="journey-run">Gửi request</button>
     </div>
+    <p class="muted">Chọn preset để điền sẵn Path/Query, hoặc sửa Path/Query (sẽ tự chuyển sang Tuỳ chỉnh) rồi Gửi.
+      Muốn nhân đôi tham số thì viết lặp lại, ví dụ <code>id=1%2B1&amp;id=1</code> (<code>%2B</code> là dấu cộng nguyên văn, dấu cách gõ trực tiếp cũng được).
+      Nhãn <code>true_bypass</code> chỉ tính ở các endpoint lab <code>/product</code>, <code>/search</code>, <code>/login</code>, <code>/comment</code>.</p>
     <div id="journey-line" class="request-line"></div>
     <div class="legend">
       <span class="chip allow">allow / benign</span>
@@ -59,9 +62,12 @@
   <!-- X-ray -->
   <section id="tab-xray" class="tab">
     <div class="controls">
-      <button id="xray-run">Chạy X-ray cho hpp-mal-004</button>
-      <span class="muted">So sánh <code>?id=1+1</code> với <code>?id=1+1&amp;id=1</code></span>
+      <label>Param <input id="xray-param" value="id"></label>
+      <label class="grow">Giá trị <input id="xray-value" value="1+1"></label>
+      <label class="grow">Giá trị nhân đôi <input id="xray-duplicate" value="1" placeholder="để trống = không nhân đôi"></label>
+      <button id="xray-run">Chạy X-ray</button>
     </div>
+    <p class="muted">So sánh <code>?id=1+1</code> với <code>?id=1+1&amp;id=1</code> — sửa các ô trên để thử payload khác.</p>
     <div id="xray-blocks" class="grid2"></div>
     <div id="xray-conclusion" class="verdict"></div>
   </section>
@@ -82,8 +88,11 @@
   <section id="tab-matrix" class="tab">
     <div class="controls">
       <label>Preset <select id="matrix-preset"></select></label>
+      <label class="grow">Path <input id="matrix-path" value="/product"></label>
+      <label class="grow">Query <input id="matrix-query" value="id=1+1&amp;id=1"></label>
       <button id="matrix-run">Chạy ma trận</button>
     </div>
+    <p class="muted">Cũng áp dụng như Journey: sửa Path/Query là tự chuyển sang Tuỳ chỉnh.</p>
     <div id="matrix-note" class="muted"></div>
     <div class="table-wrap"><table id="matrix-table"></table></div>
   </section>

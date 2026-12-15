@@ -82,6 +82,54 @@ def test_replay_hash_matches_lf_checkout(monkeypatch):
         assert data["hash_source"] == "blob (LF)"
 
 
+def _fake_upstream(name, path):
+    return {"ok": True, "status": 200, "body": '{"rows": []}', "headers": {}, "error": None}
+
+
+def test_resolve_custom_request_keeps_duplicate_params():
+    # form-encoding: "+" là dấu cách, "%2B" mới là dấu cộng nguyên văn (cách preset điền sẵn vào ô Query)
+    request = server.resolve_request({"path": "/product", "query": "id=2%2B2&id=2&q=a b"})
+    assert request["case_id"] is None
+    assert request["params"] == [["id", "2+2"], ["id", "2"], ["q", "a b"]]
+
+
+@pytest.mark.parametrize("body", [
+    {"path": "product", "query": "id=1"},
+    {"path": "/product?x=1", "query": "id=1"},
+    {"path": "/pro duct", "query": "id=1"},
+    {"path": "/product", "query": "x=" + "a" * 5000},
+    {"path": "/product", "query": "&".join(f"k{i}=v" for i in range(51))},
+])
+def test_resolve_rejects_bad_custom_request(body):
+    with pytest.raises(server.HTTPException) as exc:
+        server.resolve_request(body)
+    assert exc.value.status_code == 400
+
+
+def test_journey_accepts_custom_payload(monkeypatch):
+    monkeypatch.setattr(server, "upstream", _fake_upstream)
+    response = client.post("/api/journey", json={"path": "/product", "query": "id=987654+x&id=987654", "mode": "hybrid"})
+    assert response.status_code == 200
+    data = response.json()
+    assert data["request"]["case_id"] is None
+    assert "id=987654" in data["request"]["raw_target"]
+
+
+def test_xray_accepts_custom_param_and_value(monkeypatch):
+    monkeypatch.setattr(server, "upstream", _fake_upstream)
+    data = client.post("/api/xray", json={"param": "q", "value": "2+2", "duplicate_value": "5"}).json()
+    assert data["blocks"]["single"]["request"] == "/product?q=2%2B2"
+    assert "q=5" in data["blocks"]["duplicate"]["request"]
+    no_duplicate = client.post("/api/xray", json={"param": "q", "value": "x", "duplicate_value": ""}).json()
+    assert no_duplicate["blocks"]["duplicate"]["request"] == no_duplicate["blocks"]["single"]["request"]
+
+
+def test_static_page_has_custom_payload_inputs():
+    text = client.get("/").text
+    for marker in ('id="journey-query"', 'id="matrix-query"', 'id="xray-value"'):
+        assert marker in text
+
+
 def test_classify_requires_verified_app_effect():
     request = {"path": "/product", "label": "malicious"}
     allowed = {"http_status": 200, "rule_ids": []}
