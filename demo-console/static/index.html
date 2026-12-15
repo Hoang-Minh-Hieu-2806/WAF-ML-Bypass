@@ -110,7 +110,14 @@
       <span class="chip pwe">pass_without_effect</span>
       <span class="chip bypass">true_bypass</span>
     </div>
-    <div id="journey-stages" class="stages"></div>
+    <div id="journey-visual">
+      <div id="journey-pipeline" class="pipeline-host"></div>
+      <div class="latency">
+        <h4>Latency từng stage <span id="journey-latency-total" class="muted"></span></h4>
+        <div id="journey-latency"></div>
+      </div>
+      <div id="journey-detail" class="stage-detail"></div>
+    </div>
     <div id="journey-verdict"></div>
   </section>
 

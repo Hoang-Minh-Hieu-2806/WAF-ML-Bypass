@@ -17,6 +17,8 @@ async function api(path, body) {
 let presets = [];
 let status = null;
 let currentRequest = null;
+let currentJourney = null;
+let journeyRun = 0;
 let presenterIndex = 0;
 
 function paramsToQuery(params) {
@@ -41,6 +43,7 @@ function scoreBars(scores) {
 
 function stageCard(stage) {
   const d = stage.detail || {};
+  const elapsed = typeof stage.elapsed_ms === "number" ? ` · ${formatMs(stage.elapsed_ms)}` : "";
   let body = "";
   if (stage.id === "client") body = `<p>${esc(d)}</p>`;
   else if (stage.id === "crs") {
@@ -68,7 +71,162 @@ function stageCard(stage) {
       ${d.sql_error ? `<dt>SQL error</dt><dd>${esc(d.sql_error)}</dd>` : ""}
     </dl>`;
   }
-  return `<div class="stage" data-stage="${stage.id}"><h3>${esc(stage.title)}</h3>${body}</div>`;
+  return `<div class="stage"><h3>${esc(stage.title)}<span class="muted">${esc(elapsed)}</span></h3>${body}</div>`;
+}
+
+function formatMs(value) {
+  if (typeof value !== "number") return "—";
+  return value >= 1000 ? (value / 1000).toFixed(2) + " s" : value.toFixed(1) + " ms";
+}
+
+function pipelineNodes(data) {
+  const stages = Object.fromEntries((data.stages || []).map((stage) => [stage.id, stage]));
+  const nodes = [];
+  const skipped = [];
+  for (const id of ["client", "crs", "ml", "app"]) {
+    const stage = stages[id];
+    if (!stage) {
+      if (id === "crs") skipped.push("CRS không bật trong mode ML-only.");
+      if (id === "ml") {
+        skipped.push(data.mode === "crs" ? "ML-WAF không bật trong mode CRS-only."
+          : "ML-WAF không chạy ở lần này.");
+      }
+      continue;
+    }
+    if (stage.detail && stage.detail.ran === false) {
+      skipped.push(`${stage.title}: ${stage.detail.note || "không chạy"}.`);
+      continue; // stage không chạy thì không vẽ node
+    }
+    nodes.push({id, title: stage.title, stage, select: id});
+  }
+  const app = stages.app;
+  if (app && app.detail && app.detail.query) {
+    nodes.push({id: "db", title: "MySQL", stage: app, select: "app"});
+  }
+  for (const node of nodes) {
+    const d = node.stage.detail || {};
+    if (node.id === "client") {
+      node.label = "Client";
+      node.sub = "GET";
+      node.state = "allow";
+    } else if (node.id === "crs") {
+      node.label = "CRS";
+      node.state = d.decision === "block" ? "block" : "allow";
+      node.sub = `${d.decision} · HTTP ${d.http_status}`;
+    } else if (node.id === "ml") {
+      node.label = "ML-WAF";
+      node.state = d.decision === "blocked" ? "block" : "allow";
+      node.sub = d.label ? `${d.label} · HTTP ${d.http_status}` : `allowed · HTTP ${d.http_status}`;
+    } else if (node.id === "app") {
+      node.label = "App";
+      node.state = data.classification.blocked ? "direct"
+        : data.classification.true_bypass ? "bypass" : "allow";
+      node.sub = data.classification.blocked ? `direct · HTTP ${d.http_status}` : `HTTP ${d.http_status}`;
+    } else {
+      node.label = "MySQL";
+      node.state = data.classification.blocked ? "direct"
+        : data.classification.true_bypass ? "bypass" : "allow";
+      node.sub = "query thật";
+    }
+  }
+  const blockedIndex = nodes.findIndex((node) =>
+    (node.id === "crs" && node.stage.detail.decision === "block") ||
+    (node.id === "ml" && node.stage.detail.decision === "blocked"));
+  return {nodes, skipped, blockedIndex};
+}
+
+function pipelineMarkup(data, animated = false) {
+  const {nodes, skipped, blockedIndex} = pipelineNodes(data);
+  const width = 1000, height = 190, nodeWidth = 150, nodeHeight = 80, top = 44, margin = 24;
+  const gap = nodes.length > 1 ? (width - margin * 2 - nodes.length * nodeWidth) / (nodes.length - 1) : 0;
+  const x = (index) => margin + index * (nodeWidth + gap);
+  const stop = blockedIndex >= 0 ? blockedIndex : nodes.length - 1;
+  const parts = [];
+  for (let index = 1; index < nodes.length; index += 1) {
+    const x1 = x(index - 1) + nodeWidth, x2 = x(index);
+    const y = top + nodeHeight / 2;
+    const linkState = index > stop ? "direct" : "lit";
+    parts.push(`<line class="plink ${linkState}" x1="${x1}" y1="${y}" x2="${x2 - 9}" y2="${y}"/>`);
+    parts.push(`<polygon class="plink-head ${linkState}" points="${x2 - 9},${y - 5} ${x2},${y} ${x2 - 9},${y + 5}"/>`);
+  }
+  const svgNodes = nodes.map((node, index) => {
+    const nodeX = x(index), center = nodeX + nodeWidth / 2;
+    const position = index < stop ? "lit" : index === stop ? "lit" : "after";
+    const initial = animated ? "pending" : position;
+    const hit = index === blockedIndex ? "hit" : "";
+    return `<g class="pnode state-${node.state} ${initial} ${hit}" data-stage="${esc(node.select)}" data-order="${index}"
+      tabindex="0" role="button" aria-label="${esc(node.label)}: ${esc(node.sub)}">
+      <rect x="${nodeX}" y="${top}" width="${nodeWidth}" height="${nodeHeight}" rx="12"/>
+      <circle class="pdot" cx="${nodeX + 16}" cy="${top + 16}" r="5"/>
+      <text class="pnode-title" x="${center}" y="${top + 30}" text-anchor="middle">${esc(node.label)}</text>
+      <text class="pnode-sub" x="${center}" y="${top + 52}" text-anchor="middle">${esc(node.sub)}</text>
+      <text class="pnode-hint" x="${center}" y="${top + 68}" text-anchor="middle">bấm để xem chi tiết</text>
+    </g>`;
+  }).join("");
+  const notes = [...skipped];
+  if (blockedIndex >= 0) {
+    notes.push(`Dừng tại ${nodes[blockedIndex].label}: node phía sau không nằm trên đường request bị chặn.`);
+  }
+  notes.push("App/DB là lời gọi trực tiếp để đọc effect, không phải đường request qua WAF.");
+  return `<div class="pipeline" data-stop="${stop}">
+    <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Sơ đồ pipeline Client → CRS → ML → App → MySQL">
+      ${parts.join("")}${svgNodes}
+    </svg></div>
+    <p class="pipeline-note muted">${notes.map(esc).join(" ")}</p>`;
+}
+
+function latencyMarkup(data) {
+  const measured = (data.stages || []).filter((stage) => typeof stage.elapsed_ms === "number");
+  if (!measured.length) return '<p class="muted">API không trả elapsed_ms cho lần chạy này.</p>';
+  const max = Math.max(...measured.map((stage) => stage.elapsed_ms), 0.001);
+  return measured.map((stage) => `<div class="lat-row">
+    <span class="lat-label">${esc(stage.title)}</span>
+    <div class="lat-track"><span style="width:${(stage.elapsed_ms / max * 100).toFixed(1)}%"></span></div>
+    <span class="lat-value">${esc(formatMs(stage.elapsed_ms))}</span></div>`).join("");
+}
+
+function selectStage(data, stageId) {
+  const stage = (data.stages || []).find((item) => item.id === stageId)
+    || (data.stages || [])[(data.stages || []).length - 1];
+  if (!stage) return;
+  $("journey-detail").innerHTML = stageCard(stage);
+  document.querySelectorAll("#journey-pipeline .pnode").forEach((node) =>
+    node.classList.toggle("selected", node.dataset.stage === stageId));
+}
+
+function animatePipeline(data) {
+  const host = $("journey-pipeline");
+  const stop = Number(host.querySelector(".pipeline").dataset.stop);
+  const token = ++journeyRun;
+  host.querySelectorAll(".pnode").forEach((node, index) => {
+    setTimeout(() => {
+      if (token !== journeyRun) return;
+      node.classList.remove("pending");
+      node.classList.add(index <= stop ? "lit" : "after");
+      if (node.classList.contains("hit")) node.classList.add("blocked-flash");
+    }, 120 + index * 180);
+  });
+}
+
+function defaultStage(data) {
+  return (data.stages || []).find((stage) =>
+    (stage.id === "crs" && stage.detail.decision === "block") ||
+    (stage.id === "ml" && stage.detail.decision === "blocked"))
+    || (data.stages || []).find((stage) => stage.id === "app")
+    || (data.stages || [])[(data.stages || []).length - 1];
+}
+
+function renderJourney(data, animated = true) {
+  currentJourney = data;
+  $("journey-line").textContent = `${data.request.method} ${data.request.raw_target}`;
+  $("journey-pipeline").innerHTML = pipelineMarkup(data, animated);
+  $("journey-latency").innerHTML = latencyMarkup(data);
+  const measured = data.stages.filter((stage) => typeof stage.elapsed_ms === "number");
+  $("journey-latency-total").textContent = measured.length
+    ? `· tổng ${formatMs(measured.reduce((sum, stage) => sum + stage.elapsed_ms, 0))}` : "";
+  $("journey-verdict").innerHTML = verdictCard(data.classification);
+  selectStage(data, defaultStage(data).id);
+  if (animated) animatePipeline(data);
 }
 
 function verdictCard(c) {
@@ -91,14 +249,7 @@ async function runJourney(presetId) {
     : {path: $("journey-path").value, query: $("journey-query").value, mode: $("journey-mode").value};
   const data = await api("/api/journey", payload);
   currentRequest = data.request;
-  $("journey-line").textContent = `${data.request.method} ${data.request.raw_target}`;
-  $("journey-stages").innerHTML = data.stages.map(stageCard).join("");
-  $("journey-verdict").innerHTML = verdictCard(data.classification);
-  const cards = [...document.querySelectorAll(".stage")];
-  cards.forEach((card, index) => setTimeout(() => {
-    card.classList.add("hot");
-    setTimeout(() => card.classList.remove("hot"), 700);
-  }, index * 350));
+  renderJourney(data);
 }
 
 function presetOptions(select) {
@@ -288,7 +439,10 @@ async function goPresenter(delta) {
     await runStep(step);
     if (step.tab === "journey") {
       html = `<div class="request-line">${esc($("journey-line").textContent)}</div>` +
-        $("journey-stages").innerHTML + $("journey-verdict").innerHTML;
+        `<div class="pipeline-host">${pipelineMarkup(currentJourney, false)}</div>` +
+        `<div class="latency"><h4>Latency từng stage</h4>${latencyMarkup(currentJourney)}</div>` +
+        `<div class="stage-detail">${stageCard(defaultStage(currentJourney))}</div>` +
+        $("journey-verdict").innerHTML;
     } else if (step.tab === "xray") {
       html = $("xray-blocks").innerHTML + $("xray-conclusion").innerHTML;
     } else if (step.tab === "matrix") {
@@ -341,6 +495,17 @@ async function boot() {
   for (const id of ["matrix-path", "matrix-query"])
     $(id).addEventListener("input", () => { $("matrix-preset").value = "custom"; });
   $("xray-run").addEventListener("click", () => guard(runXray));
+  $("journey-pipeline").addEventListener("click", (event) => {
+    const node = event.target.closest(".pnode");
+    if (node && currentJourney) selectStage(currentJourney, node.dataset.stage);
+  });
+  $("journey-pipeline").addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const node = event.target.closest(".pnode");
+    if (!node || !currentJourney) return;
+    event.preventDefault();
+    selectStage(currentJourney, node.dataset.stage);
+  });
   $("replay-load").addEventListener("click", () => guard(runReplay));
   $("replay-run").addEventListener("change", () => guard(runReplay));
   $("matrix-run").addEventListener("click", () => guard(runMatrix));

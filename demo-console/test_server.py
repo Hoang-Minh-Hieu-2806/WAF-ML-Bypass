@@ -147,6 +147,23 @@ def test_resolve_rejects_bad_custom_request(body):
     assert exc.value.status_code == 400
 
 
+def test_journey_stages_expose_real_elapsed_ms(monkeypatch):
+    def fake_upstream(name, path):
+        status = 403 if name == "crs" else 200
+        return {"ok": True, "status": status, "body": '{"rows": []}', "headers": {},
+                "error": None, "elapsed_ms": {"crs": 12.5, "app": 7.5}.get(name)}
+
+    monkeypatch.setattr(server, "upstream", fake_upstream)
+    data = client.post("/api/journey", json={"case_id": "hpp-mal-004", "mode": "hybrid"}).json()
+    stages = {stage["id"]: stage for stage in data["stages"]}
+    assert stages["client"]["elapsed_ms"] == 0.0  # không có network call trước WAF
+    assert stages["crs"]["elapsed_ms"] == 12.5
+    assert stages["app"]["elapsed_ms"] == 7.5
+    # CRS chặn nên ML stage tồn tại nhưng không chạy, không có thời gian để báo
+    assert stages["ml"]["detail"]["ran"] is False
+    assert stages["ml"]["elapsed_ms"] is None
+
+
 def test_journey_accepts_custom_payload(monkeypatch):
     monkeypatch.setattr(server, "upstream", _fake_upstream)
     response = client.post("/api/journey", json={"path": "/product", "query": "id=987654+x&id=987654", "mode": "hybrid"})
