@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, unquote_plus, urlsplit
 
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, JSONResponse, Response
+from fastapi.responses import JSONResponse, Response
 
 MODEL_DIR = Path(os.getenv("ML_MODEL_DIR", "artifacts/v1.1"))
 MODEL_VERSION = "stub-3cls"
@@ -174,53 +174,6 @@ def _forward(method, raw_path, body, incoming_headers):
         return response.status, response_body, response_headers
     finally:
         connection.close()
-
-
-DEMO_HTML = """<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><title>T03 WAF demo</title>
-<style>
-body{font:15px/1.5 system-ui,sans-serif;max-width:760px;margin:32px auto;padding:0 20px}
-textarea{width:100%;height:70px;font:14px monospace}
-button{margin:4px 6px 4px 0;padding:6px 12px;cursor:pointer}
-pre{background:#f6f8fa;padding:12px;border-radius:6px;white-space:pre-wrap}
-.bar{height:18px;background:#0969da;border-radius:4px;margin:2px 0}
-</style></head><body>
-<h1>T03 WAF demo</h1>
-<p>Payload:</p>
-<textarea id="p">1 OR 1=1</textarea>
-<div>
-<button onclick="preset('laptop bag')">Benign</button>
-<button onclick="preset('1 OR 1=1')">SQLi</button>
-<button onclick="preset('&lt;script&gt;alert(1)&lt;/script&gt;')">XSS</button>
-<button onclick="score()">ML score</button>
-<button onclick="send()">Send via ML proxy</button>
-</div>
-<pre id="out">Chọn payload rồi bấm nút.</pre>
-<script>
-const p = document.getElementById('p'), out = document.getElementById('out');
-function preset(v){ p.value = v; }
-async function score(){
-  const r = await fetch('/score', {method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({text: p.value})});
-  const d = await r.json();
-  let s = 'HTTP ' + r.status + '\\n' + JSON.stringify(d, null, 2);
-  if (d.score && typeof d.score === 'object') {
-    for (const [k, v] of Object.entries(d.score)) s += '\\n' + k.padEnd(6) + ' ' + (v*100).toFixed(1) + '%';
-  }
-  out.textContent = s;
-}
-async function send(){
-  const r = await fetch('/search?q=' + encodeURIComponent(p.value));
-  const t = await r.text();
-  out.textContent = 'HTTP ' + r.status + '\\nX-ML-Decision: ' + r.headers.get('x-ml-decision') +
-    '\\nX-ML-Attack-Score: ' + r.headers.get('x-ml-attack-score') + '\\n\\n' + t.slice(0, 800);
-}
-</script></body></html>"""
-
-
-@app.get("/demo", response_class=HTMLResponse)
-def demo():
-    return DEMO_HTML
 
 
 @app.get("/health")

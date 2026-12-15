@@ -136,12 +136,6 @@ class PredictionAndPolicyTests(unittest.TestCase):
 
 
 class FailClosedAndProxyTests(unittest.TestCase):
-    def test_demo_page_is_served(self):
-        with TestClient(ml_app.app) as client:
-            response = client.get("/demo")
-            self.assertEqual(response.status_code, 200)
-            self.assertIn("ML score", response.text)
-
     def test_model_load_fails_closed_without_opt_in(self):
         cwd = str(Path(ml_app.__file__).resolve().parent)
         with tempfile.TemporaryDirectory() as directory:
