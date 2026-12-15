@@ -42,6 +42,7 @@ jobs:
         run: |
           python -m ruff check demo-console --output-format=github
           node --check demo-console/static/app.js
+          cp .env.example .env
           docker compose -f docker-compose.yml -f docker-compose.demo.yml config --quiet
       - name: Start loopback backend and ML service for contract tests
         env:
