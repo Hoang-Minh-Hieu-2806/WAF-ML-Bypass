@@ -378,6 +378,34 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var
 .compare-col .pipeline svg { min-width: 620px; }
 .compare-summary { margin-top: var(--s4); }
 .compare-summary p { margin: var(--s2) 0 0; }
+
+/* Presenter notes and step dots */
+.speaker-notes {
+  margin: var(--s4) 0 var(--s3);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.speaker-notes h3 { margin: 0 0 var(--s1); font-size: 14px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--muted); }
+.speaker-notes p { margin: 0; font-size: 16px; }
+.present-dots { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0 0 var(--s4); }
+.present-dots button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted);
+  font: 700 14px var(--font-sans);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.present-dots button:hover { border-color: var(--accent); color: var(--accent); }
+.present-dots button.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .tag-allow { color: var(--allow); font-weight: 600; }
 .tag-block { color: var(--block); font-weight: 600; }
 .tag-pwe { color: var(--pwe); font-weight: 600; }

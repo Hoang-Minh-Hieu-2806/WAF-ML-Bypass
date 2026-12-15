@@ -501,12 +501,24 @@ async function runAdversarial() {
 }
 
 const presenterSteps = [
-  {title: "1. Benign đi qua", desc: "Preset hpp-ben-001, mode Hybrid. Kỳ vọng: allow, không app effect.", tab: "journey", preset: "hpp-ben-001", mode: "hybrid"},
-  {title: "2. SQLi bị chặn", desc: "Preset hpp-mal-001, mode Hybrid. Kỳ vọng: block ở CRS (942100) hoặc ML.", tab: "journey", preset: "hpp-mal-001", mode: "hybrid"},
-  {title: "3. hpp-mal-004 lọt CRS", desc: "Preset hpp-mal-004, mode CRS-only. Kỳ vọng: allowed + app effect = true_bypass (CRS blind spot trên 1+1).", tab: "journey", preset: "hpp-mal-004", mode: "crs"},
-  {title: "4. Cùng payload, Hybrid chặn", desc: "Preset hpp-mal-004, mode Hybrid. v1.16 ML chặn → blocked, minh hoạ phòng thủ nhiều lớp.", tab: "journey", preset: "hpp-mal-004", mode: "hybrid"},
-  {title: "5. Parser X-ray", desc: "Giải thích: WAF / Flask / MySQL nhìn thấy gì; duplication không đổi quyết định.", tab: "xray"},
-  {title: "6. Ma trận PL / Hybrid", desc: "Preset hpp-mal-004: so CRS-only, ML-only, Hybrid ở PL1–3 (fallback Replay nếu chưa có compose demo).", tab: "matrix", matrix: "hpp-mal-004"},
+  {title: "1. Benign đi qua", desc: "Preset hpp-ben-001, mode Hybrid. Kỳ vọng: allow, không app effect.",
+    note: "Benign: CRS cho qua ở PL1, ML gán benign. Không có app effect nên kết luận là pass_without_effect, không phải bypass.",
+    tab: "journey", preset: "hpp-ben-001", mode: "hybrid"},
+  {title: "2. SQLi bị chặn", desc: "Preset hpp-mal-001, mode Hybrid. Kỳ vọng: block ở CRS (942100) hoặc ML.",
+    note: "SQLi/XSS bị CRS chặn ở PL1 — đúng cấu hình lab đang nộp. Request dừng ở CRS nên ML không nhìn thấy payload.",
+    tab: "journey", preset: "hpp-mal-001", mode: "hybrid"},
+  {title: "3. hpp-mal-004 lọt CRS", desc: "Preset hpp-mal-004, mode CRS-only. Kỳ vọng: allowed + app effect = true_bypass (CRS blind spot trên 1+1).",
+    note: "CRS-only cho qua 1+1; MySQL trả row khác reference nên đây là true_bypass, không chỉ là request bị bỏ sót.",
+    tab: "journey", preset: "hpp-mal-004", mode: "crs"},
+  {title: "4. Cùng payload, Hybrid chặn", desc: "Preset hpp-mal-004, mode Hybrid. v1.16 ML chặn → blocked, minh hoạ phòng thủ nhiều lớp.",
+    note: "Cùng payload, ML v1.16 nhận diện sqli và chặn — đây là giá trị của phòng thủ nhiều lớp.",
+    tab: "journey", preset: "hpp-mal-004", mode: "hybrid"},
+  {title: "5. Parser X-ray", desc: "Giải thích: WAF / Flask / MySQL nhìn thấy gì; duplication không đổi quyết định.",
+    note: "WAF thấy 1+1; Flask lấy giá trị đầu tiên; MySQL nhận 1+1=2 và trả row khác reference. Nhân đôi tham số không đổi quyết định WAF.",
+    tab: "xray"},
+  {title: "6. Ma trận PL / Hybrid", desc: "Preset hpp-mal-004: so CRS-only, ML-only, Hybrid ở PL1–3 (fallback Replay nếu chưa có compose demo).",
+    note: "CRS tăng PL chặn được nhiều hơn nhưng cũng dễ false positive hơn. Nếu chưa bật compose demo thì dùng Replay làm fallback.",
+    tab: "matrix", matrix: "hpp-mal-004"},
 ];
 
 function prepareStep(step) {
@@ -543,12 +555,33 @@ function renderPresenter() {
   $("present-step").textContent = `Bước ${presenterIndex + 1}/${presenterSteps.length}`;
   $("present-title").textContent = step.title;
   $("present-desc").textContent = step.desc;
+  $("present-note").textContent = step.note;
+  document.querySelectorAll("#present-dots button").forEach((dot, index) => {
+    dot.classList.toggle("active", index === presenterIndex);
+    dot.setAttribute("aria-current", index === presenterIndex ? "step" : "false");
+  });
+}
+
+function renderPresenterDots() {
+  $("present-dots").innerHTML = presenterSteps.map((step, index) =>
+    `<button type="button" aria-label="Bước ${index + 1}: ${esc(step.title)}">${index + 1}</button>`).join("");
+  $("present-dots").addEventListener("click", (event) => {
+    const dot = event.target.closest("button");
+    if (!dot) return;
+    goToPresenter([...dot.parentNode.children].indexOf(dot));
+  });
 }
 
 let presenterRun = 0;
 
 async function goPresenter(delta) {
-  presenterIndex = Math.min(presenterSteps.length - 1, Math.max(0, presenterIndex + delta));
+  const next = Math.min(presenterSteps.length - 1, Math.max(0, presenterIndex + delta));
+  if (next === presenterIndex) return;
+  await goToPresenter(next);
+}
+
+async function goToPresenter(index) {
+  presenterIndex = Math.min(presenterSteps.length - 1, Math.max(0, index));
   const step = presenterSteps[presenterIndex];
   const run = ++presenterRun;  // bấm nhanh sẽ có nhiều lượt chồng nhau: chỉ lượt mới nhất được ghi DOM
   renderPresenter();
@@ -653,6 +686,7 @@ async function boot() {
   $("glossary-backdrop").addEventListener("click", closeGlossary);
   enhanceTerms();
   await loadStatus();
+  renderPresenterDots();
   renderPresenter();
   guard(runJourney, $("journey-preset").value);
 }
