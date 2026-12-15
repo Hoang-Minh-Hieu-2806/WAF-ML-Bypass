@@ -25,9 +25,16 @@ function paramsToQuery(params) {
 }
 
 function showTab(name) {
-  document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+  document.querySelectorAll("nav button").forEach((b) => {
+    const active = b.dataset.tab === name;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-selected", String(active));
+  });
   document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.id === "tab-" + name));
-  if (name === "presenter") renderPresenter();
+  if (name === "presenter") {
+    renderPresenter();
+    if (!$("present-live").innerHTML.trim()) goPresenter(0);
+  }
 }
 
 function scoreBars(scores) {
@@ -38,7 +45,15 @@ function scoreBars(scores) {
     <span>${(value * 100).toFixed(1)}%</span></div>`).join("") + "</div>";
 }
 
-function stageCard(stage) {
+function evidenceLine(d) {
+  const meta = d.evidence || {};
+  if (!meta.status) return "";
+  const correlation = meta.correlation && meta.correlation !== "none" ? ` · ${meta.correlation}` : "";
+  const tone = meta.status === "FRESH" ? "tag-allow" : "tag-pwe";
+  return `<dt>Evidence</dt><dd class="${tone}">${esc(meta.status + correlation)}</dd>`;
+}
+
+function stageCard(stage, classification) {
   const d = stage.detail || {};
   let body = "";
   if (stage.id === "client") body = `<p>${esc(d)}</p>`;
@@ -46,8 +61,9 @@ function stageCard(stage) {
     body = `<dl>
       <dt>Quyết định</dt><dd class="${d.decision === "block" ? "tag-block" : "tag-allow"}">${esc(d.decision || "?")} (HTTP ${esc(d.http_status)})</dd>
       <dt>Rule IDs</dt><dd>${(d.rule_ids || []).map(esc).join(", ") || "—"}</dd>
-      <dt>Anomaly score</dt><dd>${esc(d.anomaly_score ?? "—")}</dd>
+      <dt>Anomaly score</dt><dd>${d.anomaly_score == null ? "không có trong audit format" : esc(d.anomaly_score)}</dd>
       ${(d.messages || []).slice(0, 3).map((m) => `<dt>${esc(m.id)}</dt><dd>${esc(m.message)}</dd>`).join("")}
+      ${evidenceLine(d)}
       ${d.error ? `<dt>Lỗi</dt><dd>${esc(d.error)}</dd>` : ""}
     </dl>`;
   } else if (stage.id === "ml") {
@@ -56,14 +72,26 @@ function stageCard(stage) {
       <dt>Quyết định</dt><dd class="${d.decision === "blocked" ? "tag-block" : "tag-allow"}">${esc(d.decision)} (HTTP ${esc(d.http_status)})</dd>
       <dt>Label</dt><dd>${esc(d.label ?? "—")} · attack ${(d.attack_score ?? 0).toFixed(3)}</dd>
       <dt>Model</dt><dd>${esc(d.model_version ?? "—")}${d.degraded ? " · DEGRADED" : ""}</dd>
+      <dt>Log khớp quyết định</dt><dd class="${d.consistent === false ? "tag-pwe" : "tag-allow"}">${d.consistent === null ? "không áp dụng" : d.consistent ? "có" : "KHÔNG"}</dd>
+      ${evidenceLine(d)}
     </dl>${scoreBars(d.scores)}`;
   } else if (stage.id === "app") {
+    const blocked = classification && classification.blocked;
+    const hypothetical = blocked && d.semantic_effect;
+    const effectClass = hypothetical ? "tag-pwe" : d.semantic_effect ? "tag-bypass" : "tag-allow";
+    const effectText = d.semantic_effect == null ? "chưa xác minh"
+      : d.semantic_effect ? (hypothetical
+        ? "có — CHỈ LÀ GIẢ THUYẾT: app được gọi trực tiếp, WAF đã chặn request"
+        : "có (semantic_effect)") : "không";
+    const rows = d.row_ids == null ? "—" : JSON.stringify(d.row_ids);
+    const reference = d.reference_row_ids == null ? "—" : JSON.stringify(d.reference_row_ids);
     body = `<dl>
       <dt>HTTP</dt><dd>${esc(d.http_status)}</dd>
       <dt>Rows</dt><dd>${esc(JSON.stringify(d.rows ?? "—"))}</dd>
       <dt>Query MySQL chạy</dt><dd><code>${esc(d.query ?? "—")}</code></dd>
-      <dt>App effect</dt><dd class="${d.semantic_effect ? "tag-bypass" : "tag-allow"}">${d.semantic_effect ? "có (semantic_effect)" : "không"}</dd>
-      <dt>Row IDs</dt><dd>${esc(JSON.stringify(d.row_ids ?? []))} vs reference ${esc(JSON.stringify(d.reference_row_ids ?? []))}</dd>
+      <dt>App effect</dt><dd class="${effectClass}">${esc(effectText)}</dd>
+      <dt>Row IDs</dt><dd>${esc(rows)} vs reference ${esc(reference)}</dd>
+      ${evidenceLine(d)}
       ${d.sql_error ? `<dt>SQL error</dt><dd>${esc(d.sql_error)}</dd>` : ""}
     </dl>`;
   }
@@ -71,16 +99,20 @@ function stageCard(stage) {
 }
 
 function verdictCard(c) {
-  const tone = c.label === "true_bypass" ? "bypass" : c.blocked ? "block" :
-    c.label === "benign_blocked" ? "block" : c.pass_without_effect ? "pwe" : "allow";
+  const tone = c.verdict === "inconclusive" ? "pwe" : c.label === "true_bypass" ? "bypass" :
+    c.blocked ? "block" : c.label === "benign_blocked" ? "block" :
+    c.pass_without_effect ? "pwe" : "allow";
   const chip = (on, cls, text) => `<span class="chip ${cls} ${on ? "" : "off"}">${text}: ${on ? "có" : "không"}</span>`;
+  const reasons = (c.reasons || []).map((reason) => `<li>${esc(reason)}</li>`).join("");
   return `<div class="verdict ${tone}"><strong>${esc(c.label)}</strong>
     <div class="chips">
-      ${chip(c.detected, "block", "detected")}
+      ${chip(c.detected, "block", "detected (SQLi/XSS)")}
       ${chip(c.blocked, "block", "blocked")}
       ${chip(c.true_bypass, "bypass", "true_bypass")}
       ${chip(c.pass_without_effect, "pwe", "pass_without_effect")}
-    </div></div>`;
+      ${c.effect_hypothetical ? '<span class="chip pwe">effect_hypothetical: có</span>' : ""}
+    </div>
+    ${reasons ? `<ul class="reasons">${reasons}</ul>` : ""}</div>`;
 }
 
 async function runJourney(presetId) {
@@ -91,7 +123,7 @@ async function runJourney(presetId) {
   const data = await api("/api/journey", payload);
   currentRequest = data.request;
   $("journey-line").textContent = `${data.request.method} ${data.request.raw_target}`;
-  $("journey-stages").innerHTML = data.stages.map(stageCard).join("");
+  $("journey-stages").innerHTML = data.stages.map((stage) => stageCard(stage, data.classification)).join("");
   $("journey-verdict").innerHTML = verdictCard(data.classification);
   const cards = [...document.querySelectorAll(".stage")];
   cards.forEach((card, index) => setTimeout(() => {
@@ -119,17 +151,20 @@ async function runXray() {
     <div class="card"><h4>${name === "single" ? "Single parameter" : "Nhân đôi tham số"}</h4>
       <div class="request-line">${esc(block.request)}</div>
       <div class="cols3">
-        <div><h5>WAF thấy</h5>HTTP ${esc(block.waf_sees.http_status)}<br>
+        <div><h5>WAF thấy</h5>HTTP ${esc(block.waf_sees.http_status)} · ${esc(block.waf_sees.state)}<br>
           rule: ${(block.waf_sees.rule_ids || []).map(esc).join(", ") || "—"}
-          ${(block.waf_sees.messages || []).map((m) => `<div class="muted">${esc(m)}</div>`).join("")}</div>
+          ${(block.waf_sees.messages || []).map((m) => `<div class="muted">${esc(m)}</div>`).join("")}
+          <div class="muted">evidence: ${esc((block.waf_sees.evidence || {}).status || "?")}</div></div>
         <div><h5>Flask thấy</h5>${esc(JSON.stringify(block.flask_sees.parsed_pairs ?? "—"))}<br>
-          <span class="muted">${esc(block.flask_sees.parser ?? "")}</span></div>
+          <span class="muted">${esc(block.flask_sees.parser ?? "")}</span>
+          <div class="muted">evidence: ${esc((block.flask_sees.evidence || {}).status || "?")}</div></div>
         <div><h5>MySQL thực thi</h5><code>${esc(block.mysql_executes.query ?? "—")}</code><br>
-          rows ${esc(JSON.stringify(block.mysql_executes.row_ids ?? []))} vs ref ${esc(JSON.stringify(block.mysql_executes.reference_row_ids ?? []))}<br>
-          effect: ${block.mysql_executes.semantic_effect ? "có" : "không"}</div>
+          rows ${esc(JSON.stringify(block.mysql_executes.row_ids ?? "—"))} vs ref ${esc(JSON.stringify(block.mysql_executes.reference_row_ids ?? "—"))}<br>
+          effect: ${block.mysql_executes.semantic_effect == null ? "chưa xác minh" : block.mysql_executes.semantic_effect ? "có" : "không"}</div>
       </div></div>`).join("");
-  $("xray-conclusion").innerHTML = `<strong>${data.conclusion.duplication_changes_waf ? "Nhân đôi CÓ đổi WAF" : "Nhân đôi KHÔNG đổi WAF"}</strong>
-    · ${data.conclusion.duplication_changes_db_rows ? "CÓ đổi row DB" : "KHÔNG đổi row DB"}<br>${esc(data.conclusion.text)}`;
+  const tri = (value, yes, no) => value == null ? "KHÔNG so sánh được" : value ? yes : no;
+  $("xray-conclusion").innerHTML = `<strong>${esc(tri(data.conclusion.duplication_changes_waf, "Nhân đôi CÓ đổi WAF", "Nhân đôi KHÔNG đổi WAF"))}</strong>
+    · ${esc(tri(data.conclusion.duplication_changes_db_rows, "CÓ đổi row DB", "KHÔNG đổi row DB"))}<br>${esc(data.conclusion.text)}`;
 }
 
 function outcomeClass(outcome) {
@@ -144,11 +179,12 @@ async function runReplay() {
   $("replay-hash").innerHTML = data.hash_match
     ? `<span class="hash-ok">SHA-256 khớp</span> (${esc(data.hash_source)}) ${esc(data.source)} · ${esc(data.run)} · ${esc(data.mode)}`
     : `<span class="hash-bad">CẢNH BÁO: SHA-256 LỆCH!</span><br>expected ${esc(data.hash_expected)} (CRLF) / ${esc(data.hash_expected_lf)} (LF)<br>actual ${esc(data.hash_actual)} (CRLF) / ${esc(data.hash_actual_lf)} (LF)`;
-  $("replay-summary").textContent = `${data.rows_total} rows · PL ${esc(JSON.stringify(data.per_pl))} · outcomes ${esc(JSON.stringify(data.outcomes))}`;
-  if (!$("replay-tech").dataset.filled) {
+  $("replay-summary").textContent = `${data.rows_total} rows · PL ${JSON.stringify(data.per_pl)} · outcomes ${JSON.stringify(data.outcomes)}`;
+  if ($("replay-tech").dataset.run !== run) {
     $("replay-tech").innerHTML = '<option value="">tất cả</option>' +
-      data.techniques.map((t) => `<option>${esc(t)}</option>`).join("");
-    $("replay-tech").dataset.filled = "1";
+      (data.techniques || []).map((t) => `<option>${esc(t)}</option>`).join("");
+    $("replay-tech").dataset.run = run;
+    $("replay-tech").value = (data.techniques || []).includes(technique) ? technique : "";
   }
   $("replay-table").innerHTML = `<thead><tr><th>Case</th><th>PL</th><th>Kỹ thuật</th><th>Label</th><th>Outcome</th><th>detected</th><th>true_bypass</th><th>effect</th><th>Rule IDs</th></tr></thead><tbody>` +
     data.rows.map((r) => `<tr><td>${esc(r.case_id)}</td><td class="num">${esc(r.pl)}</td><td>${esc(r.technique)}</td>
@@ -164,8 +200,10 @@ async function runMatrix() {
     : {path: $("matrix-path").value, query: $("matrix-query").value};
   const data = await api("/api/matrix", body);
   if (!data.available) {
-    $("matrix-note").textContent = data.reason;
+    $("matrix-note").innerHTML = `${esc(data.reason)} <button id="matrix-to-replay" type="button">Mở Replay</button>`;
     $("matrix-table").innerHTML = "";
+    const fallback = $("matrix-to-replay");
+    if (fallback) fallback.onclick = () => { showTab("replay"); guard(runReplay); };
     return;
   }
   $("matrix-note").textContent = `Request: ${data.request}`;
@@ -217,15 +255,21 @@ async function runAdversarial() {
   const x = (round) => pad + (width - 2 * pad) * round / rounds;
   const y = (score) => height - pad - (height - 2 * pad) * score;
   const colors = ["line1", "line2", "line3"];
-  $("adv-chart").innerHTML = `<svg viewBox="0 0 ${width} ${height}" width="100%" role="img" aria-label="ML score theo vòng đột biến">
+  const dashes = ["", "7 4", "2 3"];
+  const shapes = ["●", "■", "▲"];
+  $("adv-chart").innerHTML = `<div class="legend">${data.seeds.map((seed, index) =>
+      `<span class="chart-key"><span class="${colors[index % 3]}">${shapes[index % 3]}</span> seed ${index + 1}</span>`).join("")}</div>
+    <svg viewBox="0 0 ${width} ${height}" width="100%" role="img" aria-label="ML score theo vòng đột biến, mỗi seed có nét đứt riêng">
     <line class="axis" x1="${pad}" y1="${y(0)}" x2="${width - pad}" y2="${y(0)}"/>
     <line class="axis" x1="${pad}" y1="${y(0.5)}" x2="${width - pad}" y2="${y(0.5)}" stroke-dasharray="4 4"/>
     <text x="${width - pad - 60}" y="${y(0.5) - 6}" font-size="12">threshold 0.5</text>
     ${data.seeds.map((seed, index) => `<polyline fill="none" stroke-width="2.5" class="${colors[index % colors.length]}"
-      points="${seed.history.map((h) => `${x(h.round)},${y(h.best_score)}`).join(" ")}"/>`).join("")}
+      stroke-dasharray="${dashes[index % dashes.length]}"
+      points="${seed.history.map((h) => `${x(h.round)},${y(h.best_score)}`).join(" ")}">
+      <title>seed ${index + 1}: ${esc(seed.seed)}</title></polyline>`).join("")}
   </svg>`;
   $("adv-table").innerHTML = `<thead><tr><th>Seed</th><th>Initial</th><th>Best</th><th>True bypass ML</th><th>True bypass Hybrid PL1</th></tr></thead><tbody>` +
-    data.seeds.map((s, index) => `<tr><td><span class="tag-${["allow", "bypass", "pwe"][index % 3]}">■</span> <code>${esc(s.seed)}</code></td>
+    data.seeds.map((s, index) => `<tr><td><span class="tag-${["allow", "bypass", "pwe"][index % 3]}">${shapes[index % 3]}</span> <code>${esc(s.seed)}</code></td>
       <td class="num">${s.initial_score.toFixed(4)}</td><td class="num">${s.best_score.toFixed(4)}</td>
       <td class="num">${esc(s.true_bypass_ml)}</td><td class="num">${esc(s.true_bypass_hybrid)}</td></tr>`).join("") + "</tbody>";
 }
@@ -264,6 +308,7 @@ async function goPresenter(delta) {
     fillFromPreset($("matrix-preset"), "matrix-path", "matrix-query");
   }
   $("present-live").innerHTML = '<p class="muted">Đang chạy…</p>';
+  $("present-live").setAttribute("aria-busy", "true");
   let html = "";
   try {
     if (step.tab === "journey") {
@@ -279,10 +324,12 @@ async function goPresenter(delta) {
     }
   } catch (error) {
     if (run !== presenterRun) return;
+    $("present-live").setAttribute("aria-busy", "false");
     $("present-live").innerHTML = `<p class="tag-block">Lỗi: ${esc(error.message)}</p>`;
     return;
   }
   if (run !== presenterRun) return;  // đã có lượt mới hơn
+  $("present-live").setAttribute("aria-busy", "false");
   $("present-live").innerHTML = html;
 }
 
@@ -322,6 +369,7 @@ async function boot() {
   $("xray-run").addEventListener("click", () => guard(runXray));
   $("replay-load").addEventListener("click", () => guard(runReplay));
   $("replay-run").addEventListener("change", () => guard(runReplay));
+  $("replay-tech").addEventListener("change", () => guard(runReplay));
   $("matrix-run").addEventListener("click", () => guard(runMatrix));
   $("explain-run").addEventListener("click", () => guard(runExplain));
   $("fp-load").addEventListener("click", () => guard(runFp));
@@ -333,7 +381,7 @@ async function boot() {
     if (event.key === "ArrowRight") goPresenter(1);
     if (event.key === "ArrowLeft") goPresenter(-1);
   });
-  $("mode-toggle").addEventListener("click", () => showTab("replay"));
+  $("mode-toggle").addEventListener("click", () => { showTab("replay"); guard(runReplay); });
   await loadStatus();
   renderPresenter();
   guard(runJourney, $("journey-preset").value);

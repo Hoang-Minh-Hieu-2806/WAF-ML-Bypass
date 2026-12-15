@@ -1,10 +1,10 @@
 :root {
-  --allow: #1a7f37;
-  --block: #cf222e;
-  --pwe: #9a6700;
-  --bypass: #8250df;
+  --allow: #116329;
+  --block: #a40e26;
+  --pwe: #7d4e00;
+  --bypass: #6639ba;
   --line: #d8dee4;
-  --muted: #59636e;
+  --muted: #4d5860;
   --bg: #ffffff;
 }
 * { box-sizing: border-box; }
@@ -85,8 +85,13 @@ button.small { padding: 3px 10px; font-size: 13px; }
 .chip.block, .verdict.block { color: var(--block); }
 .chip.pwe, .verdict.pwe { color: var(--pwe); }
 .chip.bypass, .verdict.bypass { color: var(--bypass); }
-.chip.off { opacity: 0.35; }
+.chip.off { opacity: 1; color: var(--muted); border-color: var(--muted); border-style: dashed; }
 .legend { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 14px; }
+.reasons { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
+.chart-key { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.chart-key .line1 { color: var(--allow); }
+.chart-key .line2 { color: var(--bypass); }
+.chart-key .line3 { color: var(--pwe); }
 .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
 .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
 .card { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
@@ -108,12 +113,15 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .hash-bad { color: var(--block); font-weight: 700; font-size: 18px; }
 svg .axis { stroke: #8b949e; stroke-width: 1; }
 svg .line1 { stroke: #0969da; }
-svg .line2 { stroke: #8250df; }
-svg .line3 { stroke: #d4a72c; }
+svg .line2 { stroke: #6639ba; }
+svg .line3 { stroke: #7d4e00; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+  outline: 3px solid #0969da; outline-offset: 2px;
+}
 #toast {
   position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
   max-width: min(720px, 92vw); padding: 12px 18px; border-radius: 10px;
-  background: #cf222e; color: #fff; font-weight: 600;
+  background: #a40e26; color: #fff; font-weight: 600;
   opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 10;
 }
 #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }

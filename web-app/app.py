@@ -47,6 +47,7 @@ def capture_request():
 @app.after_request
 def record_evidence(response):
     case_id = request.headers.get("X-Lab-Case-ID")
+    request_id = request.headers.get("X-Lab-Request-Id")
     if case_id:
         response.headers["X-Lab-Case-ID"] = case_id
     # Healthchecks do not belong to the experiment corpus.
@@ -56,6 +57,7 @@ def record_evidence(response):
         record = {
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "case_id": case_id,
+            "request_id": request_id,
             "method": request.method,
             "raw_target": request.path + ("?" + request.query_string.decode("ascii", errors="replace")
                                           if request.query_string else ""),
@@ -74,7 +76,7 @@ def record_evidence(response):
         return response
     record = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "case_id": case_id, "method": request.method,
+        "case_id": case_id, "request_id": request_id, "method": request.method,
         "raw_target": request.path + ("?" + request.query_string.decode("ascii", errors="replace")
                                       if request.query_string else ""),
         "raw_body": g.raw_body,

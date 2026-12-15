@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23cf222e'/%3E%3Ctext x='8' y='12' font-size='9' text-anchor='middle' fill='white'%3ET03%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Local-only demo console for the T03 WAF-ML-Bypass lab: request journey, parser X-ray, locked replay and CRS/ML comparison.">
 <title>T03 Demo Console</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -17,21 +18,21 @@
     <button id="mode-toggle" class="small" title="Mở tab Replay">Xem Replay</button>
   </div>
   <h1>T03 Demo Console</h1>
-  <nav id="tabs">
-    <button data-tab="journey" class="active">Request Journey</button>
-    <button data-tab="xray">Parser X-ray</button>
-    <button data-tab="replay">Replay</button>
-    <button data-tab="matrix">Ma trận so sánh</button>
-    <button data-tab="explain">ML Explainer</button>
-    <button data-tab="fp">FP Explorer</button>
-    <button data-tab="adversarial">Adversarial Loop</button>
-    <button data-tab="presenter">Presenter</button>
+  <nav id="tabs" role="tablist" aria-label="Demo console sections">
+    <button id="tab-btn-journey" role="tab" aria-selected="true" aria-controls="tab-journey" data-tab="journey" class="active">Request Journey</button>
+    <button id="tab-btn-xray" role="tab" aria-selected="false" aria-controls="tab-xray" data-tab="xray">Parser X-ray</button>
+    <button id="tab-btn-replay" role="tab" aria-selected="false" aria-controls="tab-replay" data-tab="replay">Replay</button>
+    <button id="tab-btn-matrix" role="tab" aria-selected="false" aria-controls="tab-matrix" data-tab="matrix">Ma trận so sánh</button>
+    <button id="tab-btn-explain" role="tab" aria-selected="false" aria-controls="tab-explain" data-tab="explain">ML Explainer</button>
+    <button id="tab-btn-fp" role="tab" aria-selected="false" aria-controls="tab-fp" data-tab="fp">FP Explorer</button>
+    <button id="tab-btn-adversarial" role="tab" aria-selected="false" aria-controls="tab-adversarial" data-tab="adversarial">Adversarial Loop</button>
+    <button id="tab-btn-presenter" role="tab" aria-selected="false" aria-controls="tab-presenter" data-tab="presenter">Presenter</button>
   </nav>
 </header>
 
 <main>
   <!-- Journey -->
-  <section id="tab-journey" class="tab active">
+  <section id="tab-journey" class="tab active" role="tabpanel" aria-labelledby="tab-btn-journey">
     <div class="controls">
       <label>Preset <select id="journey-preset"></select></label>
       <label>Mode
@@ -55,12 +56,13 @@
       <span class="chip pwe">pass_without_effect</span>
       <span class="chip bypass">true_bypass</span>
     </div>
+    <p class="muted">Glossary: <code>detected</code> = có rule SQLi/XSS (941xxx/942xxx) hoặc ML label SQLi/XSS. HPP/protocol (921180), anomaly (949110) và blocked không tự động được tính là detected; đọc thêm cột rule/category.</p>
     <div id="journey-stages" class="stages"></div>
-    <div id="journey-verdict"></div>
+    <div id="journey-verdict" aria-live="polite"></div>
   </section>
 
   <!-- X-ray -->
-  <section id="tab-xray" class="tab">
+  <section id="tab-xray" class="tab" role="tabpanel" aria-labelledby="tab-btn-xray">
     <div class="controls">
       <label>Param <input id="xray-param" value="id"></label>
       <label class="grow">Giá trị <input id="xray-value" value="1+1"></label>
@@ -69,23 +71,23 @@
     </div>
     <p class="muted">So sánh <code>?id=1+1</code> với <code>?id=1+1&amp;id=1</code> — sửa các ô trên để thử payload khác.</p>
     <div id="xray-blocks" class="grid2"></div>
-    <div id="xray-conclusion" class="verdict"></div>
+    <div id="xray-conclusion" class="verdict" aria-live="polite"></div>
   </section>
 
   <!-- Replay -->
-  <section id="tab-replay" class="tab">
+  <section id="tab-replay" class="tab" role="tabpanel" aria-labelledby="tab-btn-replay">
     <div class="controls">
       <label>Run <select id="replay-run"><option>RUN-A</option><option>RUN-B</option></select></label>
       <label>Kỹ thuật <select id="replay-tech"><option value="">tất cả</option></select></label>
       <button id="replay-load">Nạp</button>
     </div>
     <div id="replay-hash" class="verdict"></div>
-    <div id="replay-summary" class="muted"></div>
+    <div id="replay-summary" class="muted" aria-live="polite"></div>
     <div class="table-wrap"><table id="replay-table"></table></div>
   </section>
 
   <!-- Matrix -->
-  <section id="tab-matrix" class="tab">
+  <section id="tab-matrix" class="tab" role="tabpanel" aria-labelledby="tab-btn-matrix">
     <div class="controls">
       <label>Preset <select id="matrix-preset"></select></label>
       <label class="grow">Path <input id="matrix-path" value="/product"></label>
@@ -93,12 +95,12 @@
       <button id="matrix-run">Chạy ma trận</button>
     </div>
     <p class="muted">Cũng áp dụng như Journey: sửa Path/Query là tự chuyển sang Tuỳ chỉnh.</p>
-    <div id="matrix-note" class="muted"></div>
+    <div id="matrix-note" class="muted" aria-live="polite"></div>
     <div class="table-wrap"><table id="matrix-table"></table></div>
   </section>
 
   <!-- Explainer -->
-  <section id="tab-explain" class="tab">
+  <section id="tab-explain" class="tab" role="tabpanel" aria-labelledby="tab-btn-explain">
     <div class="controls">
       <label class="grow">Payload <input id="explain-text" value="1+1 1"></label>
       <button id="explain-run">Giải thích</button>
@@ -108,14 +110,14 @@
   </section>
 
   <!-- FP explorer -->
-  <section id="tab-fp" class="tab">
+  <section id="tab-fp" class="tab" role="tabpanel" aria-labelledby="tab-btn-fp">
     <div class="controls"><button id="fp-load">Nạp dữ liệu tiếng Việt</button></div>
     <div class="table-wrap"><table id="fp-table"></table></div>
     <div id="fp-note" class="muted"></div>
   </section>
 
   <!-- Adversarial -->
-  <section id="tab-adversarial" class="tab">
+  <section id="tab-adversarial" class="tab" role="tabpanel" aria-labelledby="tab-btn-adversarial">
     <div class="controls"><button id="adv-load">Nạp run WAF-A-MoLE</button></div>
     <div id="adv-note" class="muted"></div>
     <div id="adv-chart"></div>
@@ -123,20 +125,20 @@
   </section>
 
   <!-- Presenter -->
-  <section id="tab-presenter" class="tab">
+  <section id="tab-presenter" class="tab" role="tabpanel" aria-labelledby="tab-btn-presenter">
     <div class="controls">
       <button id="present-prev">← Trước</button>
-      <strong id="present-step">Bước 1/5</strong>
+      <strong id="present-step">Bước 1/6</strong>
       <button id="present-next">Tiếp →</button>
       <span class="muted">Dùng phím ← →</span>
     </div>
     <h2 id="present-title"></h2>
     <p id="present-desc"></p>
-    <div id="present-live"></div>
+    <div id="present-live" aria-live="polite"></div>
   </section>
 </main>
 
-<script src="app.js?v=2"></script>
+<script src="app.js"></script>
 <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

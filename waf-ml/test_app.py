@@ -136,11 +136,11 @@ class PredictionAndPolicyTests(unittest.TestCase):
 
 
 class FailClosedAndProxyTests(unittest.TestCase):
-    def test_demo_page_is_served(self):
-        with TestClient(ml_app.app) as client:
-            response = client.get("/demo")
-            self.assertEqual(response.status_code, 200)
-            self.assertIn("ML score", response.text)
+    def test_legacy_demo_page_is_removed(self):
+        # F-03: the console replaces the old standalone ML page; no second demo surface.
+        paths = {getattr(route, "path", None) for route in ml_app.app.routes}
+        self.assertNotIn("/demo", paths)
+        self.assertFalse(hasattr(ml_app, "DEMO_HTML"))
 
     def test_model_load_fails_closed_without_opt_in(self):
         cwd = str(Path(ml_app.__file__).resolve().parent)

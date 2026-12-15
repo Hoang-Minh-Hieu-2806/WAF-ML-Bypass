@@ -1,0 +1,183 @@
+"""Browser smoke tests for behaviours that source-string tests cannot catch (F-09/F-11/F-13/F-14/F-15).
+
+Skipped when Playwright or its Chromium build is unavailable, so the no-Docker unit suite still runs anywhere.
+"""
+import json
+import socket
+import subprocess
+import sys
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+import pytest
+
+pytest.importorskip("playwright.sync_api")
+from playwright.sync_api import sync_playwright
+
+HERE = Path(__file__).resolve().parent
+
+
+def _free_port():
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        return sock.getsockname()[1]
+
+
+@pytest.fixture(scope="module")
+def base_url():
+    port = _free_port()
+    proc = subprocess.Popen(
+        [sys.executable, "-m", "uvicorn", "server:app", "--host", "127.0.0.1",
+         "--port", str(port), "--log-level", "error"],
+        cwd=HERE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    url = f"http://127.0.0.1:{port}"
+    try:
+        for _ in range(100):
+            try:
+                urllib.request.urlopen(url + "/api/presets", timeout=0.5)
+                break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            pytest.skip("demo console did not start")
+        yield url
+    finally:
+        proc.terminate()
+        proc.wait(timeout=10)
+
+
+@pytest.fixture(scope="module")
+def browser():
+    with sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch(headless=True)
+        except Exception as exc:  # noqa: BLE001 - browser binary is optional locally/CI
+            pytest.skip(f"chromium unavailable: {exc}")
+        yield browser
+        browser.close()
+
+
+@pytest.fixture
+def page(browser):
+    page = browser.new_page()
+    yield page
+    page.close()
+
+
+def journey_payload(blocked=False):
+    verdict = "blocked" if blocked else "pass_without_effect"
+    return {
+        "request": {"method": "GET", "raw_target": "/search?q=laptop"},
+        "stages": [
+            {"id": "client", "title": "Client", "detail": "GET /search?q=laptop"},
+            {"id": "crs", "title": "CRS", "detail": {
+                "decision": "block" if blocked else "allow",
+                "http_status": 403 if blocked else 200,
+                "rule_ids": [942100] if blocked else [], "messages": [],
+                "anomaly_score": 5 if blocked else None,
+                "evidence": {"status": "FRESH", "correlation": "request_id"}}},
+            {"id": "app", "title": "App (direct, no WAF)", "detail": {
+                "http_status": 200, "query": "SELECT id FROM users WHERE id = 1",
+                "row_ids": [1, 2] if blocked else [1], "reference_row_ids": [1],
+                "semantic_effect": blocked,
+                "evidence": {"status": "FRESH", "correlation": "request_id"}}},
+        ],
+        "classification": {
+            "detected": blocked, "blocked": blocked, "true_bypass": False,
+            "pass_without_effect": not blocked, "label": verdict, "verdict": verdict,
+            "semantic_effect": blocked, "effect_hypothetical": blocked,
+            "reasons": [], "conditions": {}},
+    }
+
+
+def replay_payload(url):
+    technique = urllib.parse.parse_qs(urllib.parse.urlparse(url).query).get("technique", [""])[0]
+    rows = [] if technique else [{
+        "case_id": "hpp-mal-004", "pl": "1", "technique": "hpp", "label": "malicious",
+        "outcome": "true_bypass", "detected": False, "true_bypass": True,
+        "semantic_effect": True, "rule_ids": [921180]}]
+    return {"rows_total": len(rows), "per_pl": {"1": len(rows)},
+            "outcomes": {"true_bypass": len(rows)}, "techniques": ["hpp", "sqli"],
+            "hash_match": True, "hash_source": "pinned", "source": "locked",
+            "run": "RUN-A", "mode": "test", "rows": rows}
+
+
+def test_presenter_first_step_runs_and_tabs_expose_aria(page, base_url):
+    page.route("**/api/journey", lambda route: route.fulfill(
+        status=200, content_type="application/json", body=json.dumps(journey_payload())))
+    page.goto(base_url)
+    page.wait_for_function("document.getElementById('mode-badge').textContent !== '…'")
+    page.click("#tab-btn-presenter")
+    page.wait_for_selector("#present-live .verdict")
+
+    assert page.inner_text("#present-step") == "Bước 1/6"
+    assert "1. Benign" in page.inner_text("#present-title")
+    assert "pass_without_effect" in page.inner_text("#present-live")
+    assert page.get_attribute("#tab-btn-presenter", "aria-selected") == "true"
+    assert page.get_attribute("#tab-btn-journey", "aria-selected") == "false"
+    assert page.get_attribute("#tab-presenter", "role") == "tabpanel"
+    assert page.get_attribute("#journey-verdict", "aria-live") == "polite"
+    assert page.eval_on_selector('meta[name="description"]', "el => el.content").startswith(
+        "Local-only demo console")
+
+
+def test_blocked_request_marks_direct_app_effect_hypothetical(page, base_url):
+    page.route("**/api/journey", lambda route: route.fulfill(
+        status=200, content_type="application/json", body=json.dumps(journey_payload(blocked=True))))
+    page.goto(base_url)
+    page.wait_for_selector("#journey-verdict .verdict.block")
+    assert "CHỈ LÀ GIẢ THUYẾT" in page.inner_text("#journey-stages [data-stage='app']")
+
+
+def test_matrix_fallback_and_technique_filter_auto_load(page, base_url):
+    def replay(route):
+        route.fulfill(status=200, content_type="application/json",
+                      body=json.dumps(replay_payload(route.request.url)))
+
+    page.route("**/api/matrix", lambda route: route.fulfill(
+        status=200, content_type="application/json",
+        body=json.dumps({"available": False, "reason": "demo override chưa chạy"})))
+    page.route("**/api/replay?**", replay)
+    page.route("**/api/journey", lambda route: route.fulfill(
+        status=200, content_type="application/json", body=json.dumps(journey_payload())))
+    page.goto(base_url)
+    page.wait_for_function("document.getElementById('mode-badge').textContent !== '…'")
+
+    page.click("#tab-btn-matrix")
+    page.click("#matrix-run")
+    page.wait_for_selector("#matrix-to-replay")
+    with page.expect_request("**/api/replay?**") as first:
+        page.click("#matrix-to-replay")
+    assert "run=RUN-A" in first.value.url
+    assert page.get_attribute("#tab-btn-replay", "aria-selected") == "true"
+    page.wait_for_function("document.querySelectorAll('#replay-tech option').length > 1")
+
+    with page.expect_request(lambda request: "technique=hpp" in request.url):
+        page.select_option("#replay-tech", "hpp")
+
+    page.click("#tab-btn-journey")
+    with page.expect_request("**/api/replay?**"):
+        page.click("#mode-toggle")
+    assert page.get_attribute("#tab-btn-replay", "aria-selected") == "true"
+
+
+def test_adversarial_chart_has_legend_and_non_colour_encoding(page, base_url):
+    seeds = [{"seed": f"seed-{index}", "initial_score": 0.9, "best_score": 0.4,
+              "history": [{"round": 0, "best_score": 0.9}, {"round": 1, "best_score": 0.4}],
+              "true_bypass_ml": 0, "true_bypass_hybrid": 0} for index in range(3)]
+    page.route("**/api/adversarial", lambda route: route.fulfill(
+        status=200, content_type="application/json",
+        body=json.dumps({"available": True, "run_id": "test", "note": "test", "seeds": seeds})))
+    page.goto(base_url)
+    page.wait_for_function("document.getElementById('mode-badge').textContent !== '…'")
+    page.click("#tab-btn-adversarial")
+    page.click("#adv-load")
+    page.wait_for_selector("#adv-chart svg")
+
+    assert page.locator("#adv-chart .chart-key").count() == 3
+    assert "●" in page.inner_text("#adv-chart .legend")
+    dashes = page.eval_on_selector_all("#adv-chart polyline",
+                                       "els => els.map(el => el.getAttribute('stroke-dasharray'))")
+    assert dashes == ["", "7 4", "2 3"]

@@ -38,6 +38,11 @@ jobs:
         run: python -m pytest -q
       - name: Test demo console (no Docker; replay + mocked upstream)
         run: python -m pytest -q demo-console
+      - name: Lint and validate demo console
+        run: |
+          python -m ruff check demo-console --output-format=github
+          node --check demo-console/static/app.js
+          docker compose -f docker-compose.yml -f docker-compose.demo.yml config --quiet
       - name: Start loopback backend and ML service for contract tests
         env:
           ML_MODEL_DIR: artifacts/v1.16
@@ -60,4 +65,4 @@ jobs:
           ML_EVIDENCE_LOG: /tmp/ci-ml-evidence.jsonl
         run: python -m pytest -q
       - name: Report Ruff findings without failing on style
-        run: ruff check waf-crs scripts web-app waf-ml --output-format=github --exit-zero
+        run: ruff check waf-crs scripts web-app waf-ml demo-console --output-format=github --exit-zero

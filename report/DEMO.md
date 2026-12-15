@@ -1,6 +1,6 @@
 # Live demo script — 2–3 phút trước thầy
 
-Mục tiêu: cho thầy thấy hệ thống chạy thật, không phải chỉ slide. Mọi lệnh đã chạy thật trên lab local ngày 06/12/2026.
+Mục tiêu: cho thầy thấy hệ thống chạy thật, không phải chỉ slide. Mọi lệnh đã chạy thật trên lab local ngày 15/12/2026.
 
 ## Demo bằng Demo Console (khuyến nghị)
 
@@ -19,10 +19,10 @@ Script CLI dưới đây giữ làm phương án dự phòng.
 ## 0. Chuẩn bị (10 giây)
 
 ```powershell
-docker compose up -d --wait
+docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --wait
 ```
 
-Kỳ vọng: 4 service `waf-app`, `waf-crs`, `waf-ml`, `waf-db` ở trạng thái `healthy`. Nếu đã chạy, lệnh này giữ nguyên.
+Kỳ vọng: 6 service `waf-app`, `waf-crs`, `waf-crs-pl2`, `waf-crs-pl3`, `waf-ml`, `waf-db` ở trạng thái `healthy` (override demo thêm PL2/PL3 cho tab Ma trận). Nếu đã chạy, lệnh này giữ nguyên.
 
 Mở `dashboard.html` trong browser để thầy thấy ngay tổng hợp số liệu trước khi chạy lệnh.
 
@@ -40,9 +40,10 @@ Kỳ vọng:
 
 Nói với thầy: "Đây là model đang serve (v1.16, owner override 13/12); các candidate trước đã đánh giá nhưng phần lớn không promote."
 
-## 1b. GUI demo (30 giây)
+## 1b. Demo console (30 giây)
 
-Mở **http://127.0.0.1:8082/demo**. Bấm `Benign`, `SQLi`, `XSS` rồi bấm **ML score** để thấy label + 3 xác suất; bấm **Send via ML proxy** để thấy HTTP status và header `X-ML-Decision` / `X-ML-Attack-Score`. Đây là cùng endpoint `/score` và proxy enforcement, chỉ khác là bấm nút thay vì gõ lệnh.
+Mở **http://127.0.0.1:8090** và dùng tab **Presenter**. GUI `/demo` cũ đã bị xoá; console là
+một giao diện demo chính thức. Chi tiết: [demo-console/README.md](../demo-console/README.md).
 
 ## 2. ML phân loại đúng 3 lớp (40 giây)
 
@@ -92,7 +93,7 @@ git tag -n
 git status --short --branch
 ```
 
-Kỳ vọng: commit mới nhất của `main` ở cả 3 nhánh, tag `t03-submission-20261204` trỏ cùng commit đó, working tree sạch. CI badge trên dashboard/README đang xanh.
+Kỳ vọng: commit mới nhất của `main` ở cả 3 nhánh, tag `t03-submission-20261204` trỏ cùng commit đó, working tree sạch sau khi commit (trong lúc chỉnh sửa có thể còn thay đổi). CI badge trên dashboard/README đang xanh.
 
 ## Nếu thầy hỏi vì sao không promote v1.10/v1.11
 

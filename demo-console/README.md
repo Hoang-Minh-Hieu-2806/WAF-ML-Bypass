@@ -29,7 +29,9 @@ Tuỳ chọn môi trường (mặc định đúng lab hiện tại):
 | `DEMO_MODEL_DIR` | `waf-ml/artifacts/v1.16` | Artifact cho ML Explainer (read-only) |
 
 Mọi upstream nằm trong allowlist cố định và bắt buộc loopback; API không bao giờ nhận URL
-từ người dùng nên không có SSRF.
+từ người dùng nên không có SSRF. Console chỉ bind `127.0.0.1`, không có auth/CORS — đừng đổi
+sang `0.0.0.0`. Static asset trả `Cache-Control: no-store` nên không cần bump `?v=` hay hard
+refresh sau khi sửa JS/CSS.
 
 ## Kịch bản demo 3 phút
 
@@ -42,7 +44,8 @@ từ người dùng nên không có SSRF.
 | 5 | Tab **Parser X-ray**, Chạy | `?id=1+1` và `?id=1+1&id=1` cùng HTTP 200, cùng row 2; nhân đôi không đổi WAF/DB |
 | 6 | Tab **Ma trận so sánh**, `hpp-mal-004`, Chạy | PL1/PL2 CRS allow, PL3 block; ML block ở mọi PL |
 
-Hoặc dùng tab **Presenter** và phím ← → để tự chạy tuần tự 6 bước trên.
+Hoặc dùng tab **Presenter** và phím ← → để tự chạy tuần tự 6 bước trên. Mở tab Presenter là
+bước 1 chạy ngay (không cần bấm Tiếp).
 
 ## Tính năng
 
@@ -61,11 +64,18 @@ Hoặc dùng tab **Presenter** và phím ← → để tự chạy tuần tự 6
 - **Adversarial Loop Replay (P1-3):** biểu đồ điểm ML theo vòng từ run
   `20261208T040252Z-f40398a1`; cần raw evidence local (bị gitignore).
 - **FP Explorer (P2):** 10 cặp từ khóa tiếng Việt có/không dấu × PL1–3.
-- **Presenter mode (P2):** thanh bước 1→6, phím ← →.
+- **Presenter mode (P2):** thanh bước 1→6, phím ← →; bước 1 chạy live ngay khi mở tab.
+- **Định nghĩa `detected`:** chỉ rule SQLi/XSS (941xxx/942xxx) hoặc ML label SQLi/XSS.
+  HPP/protocol `921180`, anomaly `949110` và quyết định `blocked` **không** tự động là
+  `detected`; UI hiện thêm `attack_category`/`rule_categories` để đọc đúng ngữ cảnh (F-17).
 
-## Kết quả chạy thử tay (14/12/2026, LIVE v1.16 + CRS PL1)
+## Kết quả chạy thử tay (15/12/2026, LIVE v1.16 + CRS PL1)
 
-- `pytest demo-console`: **9 passed**.
+- `pytest demo-console`: **55 passed** (gồm 4 browser smoke test Playwright, tự skip nếu máy
+  không có Chromium).
+- `ruff check demo-console`, `node --check demo-console/static/app.js` và
+  `docker compose -f docker-compose.yml -f docker-compose.demo.yml config --quiet` đều pass;
+  CI chạy cả ba bước.
 - Journey `hpp-ben-001` hybrid → `pass_without_effect` (detected=false, blocked=false).
 - Journey `hpp-mal-001` hybrid → `blocked` bởi CRS `942100`/`949110`.
 - Journey `hpp-mal-004` CRS-only → `true_bypass`; Hybrid → `blocked` bởi ML v1.16
@@ -95,10 +105,15 @@ Hoặc dùng tab **Presenter** và phím ← → để tự chạy tuần tự 6
 
 ```powershell
 python -m pytest -q demo-console
+python -m ruff check demo-console
+node --check demo-console/static/app.js
 ```
 
 Test không cần Docker: allowlist, redaction, preset lấy từ corpus, đọc locked results đủ
-111 hàng/run, kiểm hash (kể cả case lệch), mapping outcome 4 khái niệm, và static page.
+111 hàng/run, kiểm hash (kể cả case lệch), mapping outcome 4 khái niệm, static page, outage/
+stale evidence, body limit và bounded tail read. 4 test Playwright phủ presenter, ARIA,
+matrix fallback/Replay filter và chart legend; chúng tự skip nếu Chromium chưa cài
+(`python -m playwright install chromium`).
 
 ## Cấu trúc
 
