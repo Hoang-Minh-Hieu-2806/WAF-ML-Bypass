@@ -17,6 +17,7 @@ async function api(path, body) {
 let presets = [];
 let status = null;
 let currentRequest = null;
+let presenterIndex = 0;
 
 function paramsToQuery(params) {
   const search = new URLSearchParams();
@@ -231,14 +232,41 @@ async function runAdversarial() {
 }
 
 const presenterSteps = [
-  {title: "1. Benign đi qua", desc: "Preset hpp-ben-001, mode Hybrid. Kỳ vọng: allow, không app effect.", tab: "journey", preset: "hpp-ben-001", mode: "hybrid", run: () => runJourney("hpp-ben-001")},
-  {title: "2. SQLi bị chặn", desc: "Preset hpp-mal-001, mode Hybrid. Kỳ vọng: block ở CRS (942100) hoặc ML.", tab: "journey", preset: "hpp-mal-001", mode: "hybrid", run: () => runJourney("hpp-mal-001")},
-  {title: "3. hpp-mal-004 lọt CRS", desc: "Preset hpp-mal-004, mode CRS-only. Kỳ vọng: allowed + app effect = true_bypass (CRS blind spot trên 1+1).", tab: "journey", preset: "hpp-mal-004", mode: "crs", run: () => runJourney("hpp-mal-004")},
-  {title: "4. Cùng payload, Hybrid chặn", desc: "Preset hpp-mal-004, mode Hybrid. v1.16 ML chặn → blocked, minh hoạ phòng thủ nhiều lớp.", tab: "journey", preset: "hpp-mal-004", mode: "hybrid", run: () => runJourney("hpp-mal-004")},
-  {title: "5. Parser X-ray", desc: "Giải thích: WAF / Flask / MySQL nhìn thấy gì; duplication không đổi quyết định.", tab: "xray", run: runXray},
-  {title: "6. Ma trận PL / Hybrid", desc: "Preset hpp-mal-004: so CRS-only, ML-only, Hybrid ở PL1–3 (fallback Replay nếu chưa có compose demo).", tab: "matrix", matrix: "hpp-mal-004", run: runMatrix},
+  {title: "1. Benign đi qua", desc: "Preset hpp-ben-001, mode Hybrid. Kỳ vọng: allow, không app effect.", tab: "journey", preset: "hpp-ben-001", mode: "hybrid"},
+  {title: "2. SQLi bị chặn", desc: "Preset hpp-mal-001, mode Hybrid. Kỳ vọng: block ở CRS (942100) hoặc ML.", tab: "journey", preset: "hpp-mal-001", mode: "hybrid"},
+  {title: "3. hpp-mal-004 lọt CRS", desc: "Preset hpp-mal-004, mode CRS-only. Kỳ vọng: allowed + app effect = true_bypass (CRS blind spot trên 1+1).", tab: "journey", preset: "hpp-mal-004", mode: "crs"},
+  {title: "4. Cùng payload, Hybrid chặn", desc: "Preset hpp-mal-004, mode Hybrid. v1.16 ML chặn → blocked, minh hoạ phòng thủ nhiều lớp.", tab: "journey", preset: "hpp-mal-004", mode: "hybrid"},
+  {title: "5. Parser X-ray", desc: "Giải thích: WAF / Flask / MySQL nhìn thấy gì; duplication không đổi quyết định.", tab: "xray"},
+  {title: "6. Ma trận PL / Hybrid", desc: "Preset hpp-mal-004: so CRS-only, ML-only, Hybrid ở PL1–3 (fallback Replay nếu chưa có compose demo).", tab: "matrix", matrix: "hpp-mal-004"},
 ];
-let presenterIndex = 0;
+
+function prepareStep(step) {
+  if (step.preset) {
+    $("journey-preset").value = step.preset;
+    if (step.mode) $("journey-mode").value = step.mode;
+    fillFromPreset($("journey-preset"));
+  }
+  if (step.matrix) {
+    $("matrix-preset").value = step.matrix;
+    fillFromPreset($("matrix-preset"), "matrix-path", "matrix-query");
+  }
+}
+
+// Dùng chung cho Presenter và card ở tab Tổng quan: điền preset rồi chạy đúng tab.
+async function runStep(step) {
+  prepareStep(step);
+  if (step.tab === "journey") await runJourney(step.preset);
+  else if (step.tab === "xray") await runXray();
+  else if (step.tab === "matrix") await runMatrix();
+}
+
+async function openOverviewStep(index) {
+  presenterIndex = index;
+  const step = presenterSteps[index];
+  if (!step) return;
+  showTab(step.tab);
+  await runStep(step);
+}
 
 function renderPresenter() {
   const step = presenterSteps[presenterIndex];
@@ -254,27 +282,16 @@ async function goPresenter(delta) {
   const step = presenterSteps[presenterIndex];
   const run = ++presenterRun;  // bấm nhanh sẽ có nhiều lượt chồng nhau: chỉ lượt mới nhất được ghi DOM
   renderPresenter();
-  if (step.preset) {
-    $("journey-preset").value = step.preset;
-    if (step.mode) $("journey-mode").value = step.mode;
-    fillFromPreset($("journey-preset"));
-  }
-  if (step.matrix) {
-    $("matrix-preset").value = step.matrix;
-    fillFromPreset($("matrix-preset"), "matrix-path", "matrix-query");
-  }
   $("present-live").innerHTML = '<p class="muted">Đang chạy…</p>';
   let html = "";
   try {
+    await runStep(step);
     if (step.tab === "journey") {
-      await runJourney(step.preset);
       html = `<div class="request-line">${esc($("journey-line").textContent)}</div>` +
         $("journey-stages").innerHTML + $("journey-verdict").innerHTML;
     } else if (step.tab === "xray") {
-      await runXray();
       html = $("xray-blocks").innerHTML + $("xray-conclusion").innerHTML;
     } else if (step.tab === "matrix") {
-      await runMatrix();
       html = `<p class="muted">${esc($("matrix-note").textContent)}</p>` + $("matrix-table").outerHTML;
     }
   } catch (error) {
@@ -292,6 +309,10 @@ async function loadStatus() {
   $("mode-badge").className = "badge " + status.mode.toLowerCase();
   $("model-version").textContent = status.model_version || "?";
   $("crs-pl").textContent = status.crs_pl;
+  $("overview-mode").textContent = status.mode;
+  $("overview-mode").className = "badge " + status.mode.toLowerCase();
+  $("overview-model").textContent = status.model_version || "?";
+  $("overview-pl").textContent = status.crs_pl;
 }
 
 async function boot() {
@@ -328,6 +349,8 @@ async function boot() {
   $("adv-load").addEventListener("click", () => guard(runAdversarial));
   $("present-prev").addEventListener("click", () => goPresenter(-1));
   $("present-next").addEventListener("click", () => goPresenter(1));
+  document.querySelectorAll(".overview-card").forEach((card) =>
+    card.addEventListener("click", () => guard(openOverviewStep, Number(card.dataset.step))));
   document.addEventListener("keydown", (event) => {
     if (!$("tab-presenter").classList.contains("active")) return;
     if (event.key === "ArrowRight") goPresenter(1);
