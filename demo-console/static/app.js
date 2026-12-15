@@ -457,7 +457,7 @@ async function runExplain() {
   $("explain-note").textContent = `${data.model_version} · ${data.note}`;
   $("explain-out").innerHTML = Object.entries(data.top_contributions).map(([label, items]) => `
     <div class="card"><h4>${esc(label)}</h4><table><thead><tr><th>n-gram</th><th>tf-idf</th><th>weight</th><th>đóng góp</th></tr></thead>
-    <tbody>${items.map((i) => `<tr><td><code>${esc(i.ngram)}</code></td><td class="num">${i.tfidf}</td><td class="num">${i.weight}</td><td class="num">${i.contribution}</td></tr>`).join("")}</tbody></table></div>`).join("");
+    <tbody>${items.map((i) => `<tr><td><code>${esc(i.ngram)}</code></td><td class="num">${esc(i.tfidf)}</td><td class="num">${esc(i.weight)}</td><td class="num">${esc(i.contribution)}</td></tr>`).join("")}</tbody></table></div>`).join("");
 }
 
 async function runFp() {
