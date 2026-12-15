@@ -101,9 +101,8 @@ async function runJourney(presetId) {
 }
 
 function presetOptions(select) {
-  select.innerHTML = presets.map((p) =>
-    `<option value="${esc(p.case_id)}">${esc(p.case_id)} · ${esc(p.technique)} · ${esc(p.label)}</option>`).join("") +
-    '<option value="custom">Tuỳ chỉnh — dùng Path/Query bên dưới</option>';
+  select.innerHTML = '<option value="custom">Tuỳ chỉnh — tự nhập payload</option>' + presets.map((p) =>
+    `<option value="${esc(p.case_id)}">${esc(p.case_id)} · ${esc(p.technique)} · ${esc(p.label)}</option>`).join("");
 }
 
 function fillFromPreset(select, pathId = "journey-path", queryId = "journey-query") {
@@ -290,11 +289,20 @@ async function boot() {
   presets = await api("/api/presets");
   presetOptions($("journey-preset"));
   presetOptions($("matrix-preset"));
+  if (presets.length) { // Tuỳ chỉnh đứng đầu danh sách, nhưng mặc định vẫn chọn preset đầu để mở demo đúng kịch bản
+    $("journey-preset").value = presets[0].case_id;
+    $("matrix-preset").value = presets[0].case_id;
+  }
   fillFromPreset($("journey-preset"));
   fillFromPreset($("matrix-preset"), "matrix-path", "matrix-query");
-  $("journey-preset").addEventListener("change", () => fillFromPreset($("journey-preset")));
-  $("matrix-preset").addEventListener("change", () =>
-    fillFromPreset($("matrix-preset"), "matrix-path", "matrix-query"));
+  $("journey-preset").addEventListener("change", (event) => {
+    fillFromPreset($("journey-preset"));
+    if (event.target.value === "custom") $("journey-query").focus();
+  });
+  $("matrix-preset").addEventListener("change", (event) => {
+    fillFromPreset($("matrix-preset"), "matrix-path", "matrix-query");
+    if (event.target.value === "custom") $("matrix-query").focus();
+  });
   $("journey-run").addEventListener("click", () => guard(runJourney, $("journey-preset").value));
   for (const id of ["journey-path", "journey-query"])
     $(id).addEventListener("input", () => { $("journey-preset").value = "custom"; });

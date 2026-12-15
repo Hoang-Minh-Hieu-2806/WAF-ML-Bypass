@@ -126,8 +126,11 @@ def test_xray_accepts_custom_param_and_value(monkeypatch):
 
 def test_static_page_has_custom_payload_inputs():
     text = client.get("/").text
-    for marker in ('id="journey-query"', 'id="matrix-query"', 'id="xray-value"'):
+    for marker in ('id="journey-query"', 'id="matrix-query"', 'id="xray-value"', 'app.js?v='):
         assert marker in text
+    js = client.get("/app.js").text
+    assert "Tuỳ chỉnh — tự nhập payload" in js
+    assert js.index('value="custom"') < js.index("presets.map")  # Tuỳ chỉnh đứng đầu dropdown preset
 
 
 def test_classify_requires_verified_app_effect():
