@@ -357,8 +357,7 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var
 }
 .lat-value { text-align: right; font-family: var(--font-mono); font-size: 13px; }
 
-.stage-detail { margin-top: var(--s3); }
-.stage-detail .stage {
+.stage-detail { margin-top: var(--s3); }.stage-detail .stage {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -371,6 +370,14 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var
 .stage dt { color: var(--muted); }
 .stage dd { margin: 0; overflow-wrap: anywhere; }
 .stage h3, .stage p, .stage dt, .stage dd, .stage code, .stage td { overflow-wrap: anywhere; word-break: break-word; }
+
+.compare-out { margin-top: var(--s5); }
+.compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--s4); }
+.compare-col { min-width: 0; }
+.compare-col > h3 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin: var(--s2) 0; }
+.compare-col .pipeline svg { min-width: 620px; }
+.compare-summary { margin-top: var(--s4); }
+.compare-summary p { margin: var(--s2) 0 0; }
 .tag-allow { color: var(--allow); font-weight: 600; }
 .tag-block { color: var(--block); font-weight: 600; }
 .tag-pwe { color: var(--pwe); font-weight: 600; }

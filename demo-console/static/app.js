@@ -261,6 +261,70 @@ function defaultStage(data) {
     || (data.stages || [])[(data.stages || []).length - 1];
 }
 
+function stageDecision(data, id) {
+  const stage = (data.stages || []).find((item) => item.id === id);
+  if (!stage) return "không bật";
+  if (stage.detail.ran === false) return "không chạy";
+  return stage.detail.decision ?? "—";
+}
+
+function compareConclusion(first, second) {
+  const fields = [
+    ["nhãn", first.classification.label, second.classification.label],
+    ["detected", first.classification.detected, second.classification.detected],
+    ["blocked", first.classification.blocked, second.classification.blocked],
+    ["true_bypass", first.classification.true_bypass, second.classification.true_bypass],
+    ["app effect", first.classification.semantic_effect, second.classification.semantic_effect],
+    ["CRS", stageDecision(first, "crs"), stageDecision(second, "crs")],
+    ["ML", stageDecision(first, "ml"), stageDecision(second, "ml")],
+  ];
+  const show = (value) => typeof value === "boolean" ? (value ? "có" : "không") : String(value);
+  const diffs = fields.filter(([, left, right]) => left !== right)
+    .map(([name, left, right]) => `${name}: ${show(left)} → ${show(right)}`);
+  return diffs.length
+    ? `Khác nhau ở ${diffs.length} trường, đọc trực tiếp từ 2 response: ${diffs.join("; ")}.`
+    : "Hai lần chạy giống nhau ở nhãn, detected, blocked, true_bypass, app effect, CRS và ML.";
+}
+
+function updateCompareVisibility() {
+  const presetId = $("journey-preset").value;
+  const show = presetId !== "custom" && presets.some((preset) => preset.case_id === presetId);
+  $("journey-compare").hidden = !show;
+  if (!show) $("journey-compare-out").innerHTML = "";
+}
+
+let compareRun = 0;
+
+async function runCompare() {
+  const presetId = $("journey-preset").value;
+  if (!presetId || presetId === "custom") {
+    throw new Error("Chọn một preset có case_id để so sánh CRS-only với Hybrid.");
+  }
+  const run = ++compareRun;
+  $("journey-compare-out").innerHTML = '<p class="muted">Đang chạy cùng payload 2 lần…</p>';
+  const [crs, hybrid] = await Promise.all([
+    api("/api/journey", {case_id: presetId, mode: "crs"}),
+    api("/api/journey", {case_id: presetId, mode: "hybrid"}),
+  ]);
+  if (run !== compareRun) return;
+  const column = (title, data) => `<div class="compare-col">
+    <h3>${esc(title)} <span class="chip ${toneClass(data.classification)}">${esc(data.classification.label)}</span></h3>
+    ${pipelineMarkup(data, false)}
+    <div class="stage-detail">${stageCard(defaultStage(data))}</div></div>`;
+  $("journey-compare-out").innerHTML = `<div class="compare-grid">${column("CRS-only", crs)}${column("Hybrid", hybrid)}</div>
+    <div class="verdict ${toneClass(hybrid.classification)} compare-summary"><strong>Kết luận</strong>
+      <p>${esc(compareConclusion(crs, hybrid))}</p></div>`;
+  syncCompareScroll();
+  enhanceTerms();
+}
+
+function syncCompareScroll() {
+  const panes = [...document.querySelectorAll("#journey-compare-out .pipeline")];
+  panes.forEach((pane) => pane.addEventListener("scroll", () => {
+    panes.forEach((other) => { if (other !== pane) other.scrollLeft = pane.scrollLeft; });
+  }, {passive: true}));
+}
+
 function renderJourney(data, animated = true) {
   currentJourney = data;
   $("journey-line").textContent = `${data.request.method} ${data.request.raw_target}`;
@@ -275,9 +339,14 @@ function renderJourney(data, animated = true) {
   if (animated) animatePipeline(data);
 }
 
+function toneClass(classification) {
+  return classification.label === "true_bypass" ? "bypass" : classification.blocked ? "block"
+    : classification.label === "benign_blocked" ? "block"
+    : classification.pass_without_effect ? "pwe" : "allow";
+}
+
 function verdictCard(c) {
-  const tone = c.label === "true_bypass" ? "bypass" : c.blocked ? "block" :
-    c.label === "benign_blocked" ? "block" : c.pass_without_effect ? "pwe" : "allow";
+  const tone = toneClass(c);
   const chip = (on, cls, text, term) => `<span class="chip ${cls} ${on ? "" : "off"}" data-term="${term}">${text}: ${on ? "có" : "không"}</span>`;
   return `<div class="verdict ${tone}"><strong>${esc(c.label)}</strong>
     <div class="chips">
@@ -445,6 +514,7 @@ function prepareStep(step) {
     $("journey-preset").value = step.preset;
     if (step.mode) $("journey-mode").value = step.mode;
     fillFromPreset($("journey-preset"));
+    updateCompareVisibility();
   }
   if (step.matrix) {
     $("matrix-preset").value = step.matrix;
@@ -530,8 +600,10 @@ async function boot() {
   }
   fillFromPreset($("journey-preset"));
   fillFromPreset($("matrix-preset"), "matrix-path", "matrix-query");
+  updateCompareVisibility();
   $("journey-preset").addEventListener("change", (event) => {
     fillFromPreset($("journey-preset"));
+    updateCompareVisibility();
     if (event.target.value === "custom") $("journey-query").focus();
   });
   $("matrix-preset").addEventListener("change", (event) => {
@@ -539,8 +611,12 @@ async function boot() {
     if (event.target.value === "custom") $("matrix-query").focus();
   });
   $("journey-run").addEventListener("click", () => guard(runJourney, $("journey-preset").value));
+  $("journey-compare").addEventListener("click", () => guard(runCompare));
   for (const id of ["journey-path", "journey-query"])
-    $(id).addEventListener("input", () => { $("journey-preset").value = "custom"; });
+    $(id).addEventListener("input", () => {
+      $("journey-preset").value = "custom";
+      updateCompareVisibility();
+    });
   for (const id of ["matrix-path", "matrix-query"])
     $(id).addEventListener("input", () => { $("matrix-preset").value = "custom"; });
   $("xray-run").addEventListener("click", () => guard(runXray));
