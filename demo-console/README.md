@@ -7,8 +7,13 @@ file trong `results/tables/`, `results/raw/`, `results/gates/`, `dataset/bypass/
 
 ## Chạy
 
-Yêu cầu: Docker lab đang chạy (`docker compose up -d --wait`) và Python có `fastapi`,
-`uvicorn`, `httpx`, `joblib`, `scikit-learn`. Từ thư mục gốc repo:
+Yêu cầu: Docker lab đang chạy; dùng override demo để có đủ 6 service cho tab Ma trận:
+
+```powershell
+docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --wait
+```
+
+Python cần `fastapi`, `uvicorn`, `httpx`, `joblib`, `scikit-learn`. Từ thư mục gốc repo:
 
 ```powershell
 $env:PYTHONUTF8 = '1'
@@ -71,8 +76,8 @@ bước 1 chạy ngay (không cần bấm Tiếp).
 
 ## Kết quả chạy thử tay (15/12/2026, LIVE v1.16 + CRS PL1)
 
-- `pytest demo-console`: **55 passed** (gồm 4 browser smoke test Playwright, tự skip nếu máy
-  không có Chromium).
+- `pytest demo-console`: **56 passed** (52 server test + 4 browser smoke test Playwright, tự skip
+  browser test nếu máy không có Chromium).
 - `ruff check demo-console`, `node --check demo-console/static/app.js` và
   `docker compose -f docker-compose.yml -f docker-compose.demo.yml config --quiet` đều pass;
   CI chạy cả ba bước.
