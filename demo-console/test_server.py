@@ -230,6 +230,16 @@ def test_explain_flags_sklearn_version_mismatch(monkeypatch):
     assert "LƯU Ý" in data["note"]
 
 
+def test_glossary_covers_report_terms():
+    js = client.get("/app.js").text
+    for term in ("detected", "blocked", "true_bypass", "pass_without_effect",
+                 "anomaly_score", "paranoia_level", "degraded", "semantic_effect"):
+        assert f"{term}:" in js, term
+    html = client.get("/").text
+    assert 'id="glossary-panel"' in html
+    assert 'data-term="true_bypass"' in html
+
+
 def test_static_page_has_custom_payload_inputs():
     text = client.get("/").text
     for marker in ('id="journey-query"', 'id="matrix-query"', 'id="xray-value"', 'app.js?v='):

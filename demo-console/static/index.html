@@ -15,6 +15,7 @@
     <span>model: <code id="model-version">…</code></span>
     <span>CRS PL: <code id="crs-pl">…</code></span>
     <button id="mode-toggle" class="small" title="Mở tab Replay">Xem Replay</button>
+    <button id="glossary-open" class="small" aria-expanded="false" aria-controls="glossary-panel">Chú giải thuật ngữ</button>
   </div>
   <h1>T03 Demo Console</h1>
   <nav id="tabs">
@@ -107,8 +108,8 @@
     <div class="legend">
       <span class="chip allow">allow / benign</span>
       <span class="chip block">block</span>
-      <span class="chip pwe">pass_without_effect</span>
-      <span class="chip bypass">true_bypass</span>
+      <span class="chip pwe" data-term="pass_without_effect">pass_without_effect</span>
+      <span class="chip bypass" data-term="true_bypass">true_bypass</span>
     </div>
     <div id="journey-visual">
       <div id="journey-pipeline" class="pipeline-host"></div>
@@ -154,7 +155,8 @@
       <label class="grow">Query <input id="matrix-query" value="id=1+1&amp;id=1"></label>
       <button id="matrix-run">Chạy ma trận</button>
     </div>
-    <p class="muted">Cũng áp dụng như Journey: sửa Path/Query là tự chuyển sang Tuỳ chỉnh.</p>
+    <p class="muted">Cũng áp dụng như Journey: sửa Path/Query là tự chuyển sang Tuỳ chỉnh.
+      Cột <span data-term="paranoia_level">PL</span> là paranoia level của CRS.</p>
     <div id="matrix-note" class="muted"></div>
     <div class="table-wrap"><table id="matrix-table"></table></div>
   </section>
@@ -199,6 +201,14 @@
 </main>
 
 <script src="app.js?v=3"></script>
+<div id="glossary-backdrop" class="glossary-backdrop" hidden></div>
+<aside id="glossary-panel" class="glossary-panel" hidden role="dialog" aria-label="Chú giải thuật ngữ">
+  <div class="glossary-head">
+    <h2>Chú giải thuật ngữ</h2>
+    <button id="glossary-close" class="small">Đóng</button>
+  </div>
+  <div id="glossary-list"></div>
+</aside>
 <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

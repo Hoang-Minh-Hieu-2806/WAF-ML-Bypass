@@ -1,6 +1,51 @@
 const $ = (id) => document.getElementById(id);
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 
+// Định nghĩa lấy từ report/final-report-t03.md §3 và report/DEMO.md, viết ngắn cho demo.
+const GLOSSARY = {
+  detected: "WAF hoặc ML gán nhãn request là tấn công, kể cả khi sau đó không chặn.",
+  blocked: "Quyết định chặn có hiệu lực trên đường đi của request (CRS hoặc ML trả HTTP 403).",
+  true_bypass: "Payload qua WAF không bị chặn và ứng dụng tạo effect tấn công xác minh được (semantic_effect=true), có evidence liên kết request → WAF → app.",
+  pass_without_effect: "Request đi qua WAF nhưng không tạo effect tấn công; không được tính là bypass.",
+  anomaly_score: "Điểm cộng dồn của CRS cho request; vượt ngưỡng cấu hình thì CRS chặn (rule 949110).",
+  paranoia_level: "Mức độ nghiêm ngặt của CRS: PL1 ít rule nhất, PL3 nhiều rule hơn và dễ chặn nhầm hơn.",
+  degraded: "ML-WAF đang chạy fallback (stub/regex) thay vì model thật vì không nạp được artifact.",
+  semantic_effect: "Ứng dụng thực sự bị tác động: MySQL trả row khác reference, hoặc browser thực thi payload XSS.",
+};
+
+function enhanceTerms(root = document) {
+  root.querySelectorAll("[data-term]").forEach((element) => {
+    if (element.dataset.enhanced || !GLOSSARY[element.dataset.term]) return;
+    element.dataset.enhanced = "1";
+    element.classList.add("term");
+    if (!element.hasAttribute("tabindex")) element.tabIndex = 0;
+    const mark = document.createElement("span");
+    mark.className = "term-q";
+    mark.setAttribute("aria-hidden", "true");
+    mark.textContent = "?";
+    const tip = document.createElement("span");
+    tip.className = "term-tip";
+    tip.setAttribute("role", "tooltip");
+    tip.textContent = GLOSSARY[element.dataset.term];
+    element.append(mark, tip);
+  });
+}
+
+function openGlossary() {
+  $("glossary-list").innerHTML = Object.entries(GLOSSARY).map(([term, definition]) =>
+    `<div class="glossary-entry"><h3><code>${esc(term)}</code></h3><p>${esc(definition)}</p></div>`).join("");
+  $("glossary-panel").hidden = false;
+  $("glossary-backdrop").hidden = false;
+  $("glossary-open").setAttribute("aria-expanded", "true");
+  $("glossary-close").focus();
+}
+
+function closeGlossary() {
+  $("glossary-panel").hidden = true;
+  $("glossary-backdrop").hidden = true;
+  $("glossary-open").setAttribute("aria-expanded", "false");
+}
+
 async function api(path, body) {
   const options = body === undefined ? {} : {
     method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body),
@@ -50,7 +95,7 @@ function stageCard(stage) {
     body = `<dl>
       <dt>Quyết định</dt><dd class="${d.decision === "block" ? "tag-block" : "tag-allow"}">${esc(d.decision || "?")} (HTTP ${esc(d.http_status)})</dd>
       <dt>Rule IDs</dt><dd>${(d.rule_ids || []).map(esc).join(", ") || "—"}</dd>
-      <dt>Anomaly score</dt><dd>${esc(d.anomaly_score ?? "—")}</dd>
+      <dt data-term="anomaly_score">Anomaly score</dt><dd>${esc(d.anomaly_score ?? "—")}</dd>
       ${(d.messages || []).slice(0, 3).map((m) => `<dt>${esc(m.id)}</dt><dd>${esc(m.message)}</dd>`).join("")}
       ${d.error ? `<dt>Lỗi</dt><dd>${esc(d.error)}</dd>` : ""}
     </dl>`;
@@ -59,14 +104,14 @@ function stageCard(stage) {
     else body = `<dl>
       <dt>Quyết định</dt><dd class="${d.decision === "blocked" ? "tag-block" : "tag-allow"}">${esc(d.decision)} (HTTP ${esc(d.http_status)})</dd>
       <dt>Label</dt><dd>${esc(d.label ?? "—")} · attack ${(d.attack_score ?? 0).toFixed(3)}</dd>
-      <dt>Model</dt><dd>${esc(d.model_version ?? "—")}${d.degraded ? " · DEGRADED" : ""}</dd>
+      <dt>Model</dt><dd>${esc(d.model_version ?? "—")}${d.degraded ? ' · <span data-term="degraded">DEGRADED</span>' : ""}</dd>
     </dl>${scoreBars(d.scores)}`;
   } else if (stage.id === "app") {
     body = `<dl>
       <dt>HTTP</dt><dd>${esc(d.http_status)}</dd>
       <dt>Rows</dt><dd>${esc(JSON.stringify(d.rows ?? "—"))}</dd>
       <dt>Query MySQL chạy</dt><dd><code>${esc(d.query ?? "—")}</code></dd>
-      <dt>App effect</dt><dd class="${d.semantic_effect ? "tag-bypass" : "tag-allow"}">${d.semantic_effect ? "có (semantic_effect)" : "không"}</dd>
+      <dt data-term="semantic_effect">App effect</dt><dd class="${d.semantic_effect ? "tag-bypass" : "tag-allow"}">${d.semantic_effect ? "có (semantic_effect)" : "không"}</dd>
       <dt>Row IDs</dt><dd>${esc(JSON.stringify(d.row_ids ?? []))} vs reference ${esc(JSON.stringify(d.reference_row_ids ?? []))}</dd>
       ${d.sql_error ? `<dt>SQL error</dt><dd>${esc(d.sql_error)}</dd>` : ""}
     </dl>`;
@@ -226,19 +271,20 @@ function renderJourney(data, animated = true) {
     ? `· tổng ${formatMs(measured.reduce((sum, stage) => sum + stage.elapsed_ms, 0))}` : "";
   $("journey-verdict").innerHTML = verdictCard(data.classification);
   selectStage(data, defaultStage(data).id);
+  enhanceTerms();
   if (animated) animatePipeline(data);
 }
 
 function verdictCard(c) {
   const tone = c.label === "true_bypass" ? "bypass" : c.blocked ? "block" :
     c.label === "benign_blocked" ? "block" : c.pass_without_effect ? "pwe" : "allow";
-  const chip = (on, cls, text) => `<span class="chip ${cls} ${on ? "" : "off"}">${text}: ${on ? "có" : "không"}</span>`;
+  const chip = (on, cls, text, term) => `<span class="chip ${cls} ${on ? "" : "off"}" data-term="${term}">${text}: ${on ? "có" : "không"}</span>`;
   return `<div class="verdict ${tone}"><strong>${esc(c.label)}</strong>
     <div class="chips">
-      ${chip(c.detected, "block", "detected")}
-      ${chip(c.blocked, "block", "blocked")}
-      ${chip(c.true_bypass, "bypass", "true_bypass")}
-      ${chip(c.pass_without_effect, "pwe", "pass_without_effect")}
+      ${chip(c.detected, "block", "detected", "detected")}
+      ${chip(c.blocked, "block", "blocked", "blocked")}
+      ${chip(c.true_bypass, "bypass", "true_bypass", "true_bypass")}
+      ${chip(c.pass_without_effect, "pwe", "pass_without_effect", "pass_without_effect")}
     </div></div>`;
 }
 
@@ -278,10 +324,11 @@ async function runXray() {
           <span class="muted">${esc(block.flask_sees.parser ?? "")}</span></div>
         <div><h5>MySQL thực thi</h5><code>${esc(block.mysql_executes.query ?? "—")}</code><br>
           rows ${esc(JSON.stringify(block.mysql_executes.row_ids ?? []))} vs ref ${esc(JSON.stringify(block.mysql_executes.reference_row_ids ?? []))}<br>
-          effect: ${block.mysql_executes.semantic_effect ? "có" : "không"}</div>
+          <span data-term="semantic_effect">effect</span>: ${block.mysql_executes.semantic_effect ? "có" : "không"}</div>
       </div></div>`).join("");
   $("xray-conclusion").innerHTML = `<strong>${data.conclusion.duplication_changes_waf ? "Nhân đôi CÓ đổi WAF" : "Nhân đôi KHÔNG đổi WAF"}</strong>
     · ${data.conclusion.duplication_changes_db_rows ? "CÓ đổi row DB" : "KHÔNG đổi row DB"}<br>${esc(data.conclusion.text)}`;
+  enhanceTerms();
 }
 
 function outcomeClass(outcome) {
@@ -307,6 +354,7 @@ async function runReplay() {
       <td>${esc(r.label)}</td><td class="${outcomeClass(r.outcome)}">${esc(r.outcome)}</td>
       <td>${esc(r.detected)}</td><td>${esc(r.true_bypass)}</td><td>${esc(r.semantic_effect)}</td>
       <td>${esc((r.rule_ids || []).join(", ") || "—")}</td></tr>`).join("") + "</tbody>";
+  enhanceTerms();
 }
 
 async function runMatrix() {
@@ -327,6 +375,7 @@ async function runMatrix() {
       <td class="${c.ml_only === "block" ? "tag-block" : "tag-allow"}">${esc(c.ml_only)}</td>
       <td class="${c.hybrid === "block" ? "tag-block" : "tag-allow"}">${esc(c.hybrid)}</td>
       <td class="num">${esc(c.crs_status)}</td><td class="num">${esc(c.ml_status)}</td></tr>`).join("") + "</tbody>";
+  enhanceTerms();
 }
 
 async function runExplain() {
@@ -517,11 +566,16 @@ async function boot() {
   document.querySelectorAll(".overview-card").forEach((card) =>
     card.addEventListener("click", () => guard(openOverviewStep, Number(card.dataset.step))));
   document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeGlossary();
     if (!$("tab-presenter").classList.contains("active")) return;
     if (event.key === "ArrowRight") goPresenter(1);
     if (event.key === "ArrowLeft") goPresenter(-1);
   });
   $("mode-toggle").addEventListener("click", () => showTab("replay"));
+  $("glossary-open").addEventListener("click", openGlossary);
+  $("glossary-close").addEventListener("click", closeGlossary);
+  $("glossary-backdrop").addEventListener("click", closeGlossary);
+  enhanceTerms();
   await loadStatus();
   renderPresenter();
   guard(runJourney, $("journey-preset").value);
