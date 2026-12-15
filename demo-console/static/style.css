@@ -57,13 +57,16 @@ button.small { padding: 3px 10px; font-size: 13px; }
 .stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 .stage {
   border: 2px solid var(--line); border-radius: 10px; padding: 12px 14px;
-  min-height: 150px; transition: border-color 0.25s, box-shadow 0.25s;
+  min-height: 150px; min-width: 0; transition: border-color 0.25s, box-shadow 0.25s;
 }
 .stage.hot { border-color: #0969da; box-shadow: 0 0 0 3px #ddf4ff; }
 .stage h3 { margin: 0 0 8px; font-size: 16px; }
 .stage dl { margin: 0; font-size: 14px; }
 .stage dt { color: var(--muted); margin-top: 6px; }
 .stage dd { margin: 0; overflow-wrap: anywhere; }
+.stage h3, .stage p, .stage dt, .stage dd, .stage code {
+  overflow-wrap: anywhere; word-break: break-word;
+}
 .bars { display: grid; gap: 4px; margin-top: 6px; }
 .bar-row { display: grid; grid-template-columns: 52px 1fr 52px; gap: 6px; align-items: center; font-size: 13px; }
 .bar { height: 12px; background: #eef1f4; border-radius: 6px; overflow: hidden; }
