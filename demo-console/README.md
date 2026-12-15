@@ -15,7 +15,8 @@ $env:PYTHONUTF8 = '1'
 python -m uvicorn server:app --app-dir demo-console --host 127.0.0.1 --port 8090
 ```
 
-Mở **http://127.0.0.1:8090**.
+Mở **http://127.0.0.1:8090**. Tab đầu tiên là **Tổng quan**: 6 card ứng với 6 bước
+presenter, bấm card để chuyển tab, điền preset và chạy ngay.
 
 Tuỳ chọn môi trường (mặc định đúng lab hiện tại):
 
@@ -42,13 +43,19 @@ từ người dùng nên không có SSRF.
 | 5 | Tab **Parser X-ray**, Chạy | `?id=1+1` và `?id=1+1&id=1` cùng HTTP 200, cùng row 2; nhân đôi không đổi WAF/DB |
 | 6 | Tab **Ma trận so sánh**, `hpp-mal-004`, Chạy | PL1/PL2 CRS allow, PL3 block; ML block ở mọi PL |
 
-Hoặc dùng tab **Presenter** và phím ← → để tự chạy tuần tự 6 bước trên.
+Hoặc dùng tab **Presenter** và phím ← → để tự chạy tuần tự 6 bước trên. Mỗi bước có
+speaker note lấy từ `report/DEMO.md`; hàng số 1→6 bấm được để nhảy bước.
 
 ## Tính năng
 
+- **Tổng quan:** 6 card lớn ứng 6 bước presenter, icon SVG; click = chuyển tab + preset + chạy.
 - **Request Journey (P0-1):** chạy request thật qua Client → CRS → ML → App, hiện quyết định,
   HTTP status, rule ID/message, điểm ML 3 lớp, app effect (row IDs so reference), và đúng
   4 khái niệm `detected` / `blocked` / `true_bypass` / `pass_without_effect`.
+  Pipeline SVG sáng tuần tự, dừng/nhấp nháy đỏ tại node chặn; thanh latency lấy
+  `elapsed_ms` thật của từng stage; click node để xem chi tiết.
+- **So sánh CRS-only vs Hybrid:** chỉ hiện khi preset có `case_id`; chạy cùng payload 2 lần
+  và kết luận chỉ từ 2 response (nhãn, detected, blocked, true_bypass, app effect, CRS, ML).
 - **Parser X-ray (P0-2):** 3 cột WAF thấy / Flask thấy (first-value-wins) / MySQL thực thi,
   so single-parameter control với bản nhân đôi.
 - **Replay (P0-3):** nạp RUN-A/RUN-B từ `results/raw/locked/`, bảng 37 case × PL1–3, lọc theo
@@ -61,11 +68,14 @@ Hoặc dùng tab **Presenter** và phím ← → để tự chạy tuần tự 6
 - **Adversarial Loop Replay (P1-3):** biểu đồ điểm ML theo vòng từ run
   `20261208T040252Z-f40398a1`; cần raw evidence local (bị gitignore).
 - **FP Explorer (P2):** 10 cặp từ khóa tiếng Việt có/không dấu × PL1–3.
-- **Presenter mode (P2):** thanh bước 1→6, phím ← →.
+- **Presenter mode (P2):** thanh bước 1→6, phím ← →, speaker notes và dot 1→6 bấm nhảy bước.
+- **Chú giải:** tooltip "?" cạnh 8 thuật ngữ (`detected`, `blocked`, `true_bypass`,
+  `pass_without_effect`, `anomaly_score`, `paranoia_level`, `degraded`, `semantic_effect`)
+  và panel tra cứu đầy đủ ở header. Định nghĩa lấy từ `report/final-report-t03.md` §3.
 
 ## Kết quả chạy thử tay (14/12/2026, LIVE v1.16 + CRS PL1)
 
-- `pytest demo-console`: **9 passed**.
+- `pytest demo-console`: **29 passed** (15/12/2026).
 - Journey `hpp-ben-001` hybrid → `pass_without_effect` (detected=false, blocked=false).
 - Journey `hpp-mal-001` hybrid → `blocked` bởi CRS `942100`/`949110`.
 - Journey `hpp-mal-004` CRS-only → `true_bypass`; Hybrid → `blocked` bởi ML v1.16
