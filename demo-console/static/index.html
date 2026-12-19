@@ -14,7 +14,8 @@
     <span class="lab">LAB ONLY — 127.0.0.1</span>
     <span id="mode-badge" class="badge">…</span>
     <span>model: <code id="model-version">…</code></span>
-    <span>CRS PL: <code id="crs-pl">…</code></span>
+    <span data-term="paranoia_level">CRS PL: <code id="crs-pl">…</code></span>
+    <button id="glossary-open" class="small" type="button" aria-haspopup="dialog">Ch&#250; gi&#7843;i</button>
     <button id="mode-toggle" class="small" title="Mở tab Replay">Xem Replay</button>
   </div>
   <h1>T03 Demo Console</h1>
@@ -31,6 +32,7 @@
   </nav>
 </header>
 
+<dialog id="glossary-panel" aria-labelledby="glossary-title"><div class="glossary-head"><h2 id="glossary-title">Ch&#250; gi&#7843;i</h2><button id="glossary-close" type="button">Close</button></div><div id="glossary-list"></div></dialog>
 <main>
 <section id="tab-overview" class="tab active" role="tabpanel" aria-labelledby="tab-btn-overview"><div class="overview-intro"><p class="eyebrow">T03 / WAF LAB</p><h2>Six steps through the request</h2><p>Choose a card to run the corresponding live demonstration.</p><div class="overview-stats"><span id="overview-mode">...</span><span>Model <code id="overview-model">...</code></span><span>CRS PL <code id="overview-pl">...</code></span></div></div><div class="overview-grid"><button type="button" class="overview-card" data-step="0"><span class="step-num">01</span><strong>Benign passes</strong><span>Hybrid: no attack effect</span></button><button type="button" class="overview-card" data-step="1"><span class="step-num">02</span><strong>SQLi blocked</strong><span>Signature detection</span></button><button type="button" class="overview-card" data-step="2"><span class="step-num">03</span><strong>CRS blind spot</strong><span>Observed database effect</span></button><button type="button" class="overview-card" data-step="3"><span class="step-num">04</span><strong>Hybrid blocks</strong><span>ML second layer</span></button><button type="button" class="overview-card" data-step="4"><span class="step-num">05</span><strong>Parser X-ray</strong><span>Compare input and SQL</span></button><button type="button" class="overview-card" data-step="5"><span class="step-num">06</span><strong>PL matrix</strong><span>CRS and ML across levels</span></button></div></section>
   <!-- Journey -->
@@ -53,10 +55,10 @@
       Nhãn <code>true_bypass</code> chỉ tính ở các endpoint lab <code>/product</code>, <code>/search</code>, <code>/login</code>, <code>/comment</code>.</p>
     <div id="journey-line" class="request-line"></div>
     <div class="legend">
-      <span class="chip allow">allow / benign</span>
-      <span class="chip block">block</span>
-      <span class="chip pwe">pass_without_effect</span>
-      <span class="chip bypass">true_bypass</span>
+      <span class="chip allow">allow / benign</span><span class="chip inconclusive" data-term="protocol-anomaly">protocol-anomaly</span><span class="chip inconclusive" data-term="inconclusive">inconclusive</span>
+      <span class="chip block" data-term="blocked">block</span>
+      <span class="chip pwe" data-term="pass_without_effect">pass_without_effect</span>
+      <span class="chip bypass" data-term="true_bypass">true_bypass</span>
     </div>
     <p class="muted">Glossary: <code>detected</code> = có rule SQLi/XSS (941xxx/942xxx) hoặc ML label SQLi/XSS. HPP/protocol (921180), anomaly (949110) và blocked không tự động được tính là detected; đọc thêm cột rule/category.</p>
     <div id="journey-pipeline" class="pipeline-shell" role="group" aria-label="Request pipeline"></div>

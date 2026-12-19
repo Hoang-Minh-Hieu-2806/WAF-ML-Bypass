@@ -214,3 +214,17 @@ def test_pipeline_inconclusive_has_no_allow_or_bypass_tone(page, base_url):
     assert page.locator("#journey-pipeline .pipeline-warning").count() == 1
     assert "CRS evidence stale" in page.inner_text("#journey-pipeline")
     assert "\u004b\u0068\u00f4\u006e\u0067" in page.inner_text("#journey-verdict")
+
+
+def test_glossary_keys_and_keyboard_close(page, base_url):
+    page.goto(base_url)
+    keys = page.evaluate("Object.keys(GLOSSARY)")
+    assert set(("detected", "blocked", "true_bypass", "pass_without_effect",
+                "inconclusive", "anomaly_score", "paranoia_level", "degraded",
+                "protocol-anomaly", "semantic_effect")) <= set(keys)
+    page.click("#glossary-open")
+    assert page.locator("#glossary-panel").evaluate("el => el.open") is True
+    assert page.locator(".glossary-row").count() >= 10
+    page.keyboard.press("Escape")
+    assert page.locator("#glossary-panel").evaluate("el => el.open") is False
+    assert page.evaluate("document.activeElement.id") == "glossary-open"

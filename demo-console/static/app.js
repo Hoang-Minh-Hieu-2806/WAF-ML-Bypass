@@ -1,6 +1,43 @@
 const $ = (id) => document.getElementById(id);
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 
+const GLOSSARY = {
+  detected: "WAF hoặc ML gán nhãn request là tấn công, kể cả khi sau đó không chặn.",
+  blocked: "Quyết định chặn có hiệu lực trên đường đi của request (CRS hoặc ML trả HTTP 403).",
+  true_bypass: "Payload qua WAF không bị chặn và ứng dụng tạo effect tấn công xác minh được (semantic_effect=true), có evidence liên kết request → WAF → app.",
+  pass_without_effect: "Request đi qua WAF nhưng không tạo effect tấn công; không được tính là bypass.",
+  anomaly_score: "Điểm cộng dồn của CRS cho request; vượt ngưỡng cấu hình thì CRS chặn (rule 949110).",
+  paranoia_level: "Mức độ nghiêm ngặt của CRS: PL1 ít rule nhất, PL3 nhiều rule hơn và dễ chặn nhầm hơn.",
+  degraded: "ML-WAF đang chạy fallback (stub/regex) thay vì model thật vì không nạp được artifact.",
+  semantic_effect: "Ứng dụng thực sự bị tác động: MySQL trả row khác reference, hoặc browser thực thi payload XSS.",
+  inconclusive: "Kh\u00f4ng \u0111\u1ee7 b\u1eb1ng ch\u1ee9ng h\u1ee3p l\u1ec7: upstream l\u1ed7i, evidence c\u0169 ho\u1eb7c request ID ch\u01b0a kh\u1edbp. Ch\u01b0a th\u1ec3 k\u1ebft lu\u1eadn bypass hay blocked.",
+  "protocol-anomaly": "Quy t\u1eafc giao th\u1ee9c ph\u00e1t hi\u1ec7n request b\u1ea5t th\u01b0\u1eddng; kh\u00f4ng t\u1ef1 n\u00f3 ch\u1ee9ng minh SQLi hay XSS.",
+};
+function enhanceTerms(root = document) {
+  root.querySelectorAll("[data-term]").forEach((el) => {
+    if (el.dataset.enhanced || !Object.hasOwn(GLOSSARY, el.dataset.term)) return;
+    el.dataset.enhanced = "1";
+    el.classList.add("term");
+    const button = document.createElement("button");
+    button.type = "button"; button.className = "term-q";
+    button.textContent = "?"; button.setAttribute("aria-label", `Explain ${el.dataset.term}`);
+    const tip = document.createElement("span");
+    tip.className = "term-tip"; tip.setAttribute("role", "tooltip");
+    tip.textContent = GLOSSARY[el.dataset.term];
+    el.append(button, tip);
+  });
+}
+function openGlossary() {
+  const list = $("glossary-list"); list.replaceChildren();
+  for (const [term, definition] of Object.entries(GLOSSARY)) {
+    const row = document.createElement("div"); row.className = "glossary-row";
+    const title = document.createElement("strong"); title.textContent = term;
+    const meaning = document.createElement("p"); meaning.textContent = definition;
+    row.append(title, meaning); list.append(row);
+  }
+  $("glossary-panel").showModal();
+}
+
 async function api(path, body) {
   const options = body === undefined ? {} : {
     method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body),
@@ -61,7 +98,7 @@ function stageCard(stage, classification) {
     body = `<dl>
       <dt>Quyết định</dt><dd class="${d.decision === "block" ? "tag-block" : d.decision === "allow" ? "tag-allow" : "tag-inconclusive"}">${esc(d.decision || "?")} (HTTP ${esc(d.http_status)})</dd>
       <dt>Rule IDs</dt><dd>${(d.rule_ids || []).map(esc).join(", ") || "—"}</dd>
-      <dt>Anomaly score</dt><dd>${d.anomaly_score == null ? "không có trong audit format" : esc(d.anomaly_score)}</dd>
+      <dt data-term="anomaly_score">Anomaly score</dt><dd>${d.anomaly_score == null ? "không có trong audit format" : esc(d.anomaly_score)}</dd>
       ${(d.messages || []).slice(0, 3).map((m) => `<dt>${esc(m.id)}</dt><dd>${esc(m.message)}</dd>`).join("")}
       ${evidenceLine(d)}
       ${d.error ? `<dt>Lỗi</dt><dd>${esc(d.error)}</dd>` : ""}
@@ -71,7 +108,7 @@ function stageCard(stage, classification) {
     else body = `<dl>
       <dt>Quyết định</dt><dd class="${d.decision === "blocked" ? "tag-block" : d.decision === "allowed" ? "tag-allow" : "tag-inconclusive"}">${esc(d.decision)} (HTTP ${esc(d.http_status)})</dd>
       <dt>Label</dt><dd>${esc(d.label ?? "—")} · attack ${(d.attack_score ?? 0).toFixed(3)}</dd>
-      <dt>Model</dt><dd>${esc(d.model_version ?? "—")}${d.degraded ? " · DEGRADED" : ""}</dd>
+      <dt>Model</dt><dd>${esc(d.model_version ?? "—")}${d.degraded ? " · <span data-term=\"degraded\">DEGRADED</span>" : ""}</dd>
       <dt>Log khớp quyết định</dt><dd class="${d.consistent === false ? "tag-pwe" : "tag-allow"}">${d.consistent === null ? "không áp dụng" : d.consistent ? "có" : "KHÔNG"}</dd>
       ${evidenceLine(d)}
     </dl>${scoreBars(d.scores)}`;
@@ -89,7 +126,7 @@ function stageCard(stage, classification) {
       <dt>HTTP</dt><dd>${esc(d.http_status)}</dd>
       <dt>Rows</dt><dd>${esc(JSON.stringify(d.rows ?? "—"))}</dd>
       <dt>Query MySQL chạy</dt><dd><code>${esc(d.query ?? "—")}</code></dd>
-      <dt>App effect</dt><dd class="${effectClass}">${esc(effectText)}</dd>
+      <dt data-term="semantic_effect">App effect</dt><dd class="${effectClass}">${esc(effectText)}</dd>
       <dt>Row IDs</dt><dd>${esc(rows)} vs reference ${esc(reference)}</dd>
       ${evidenceLine(d)}
       ${d.sql_error ? `<dt>SQL error</dt><dd>${esc(d.sql_error)}</dd>` : ""}
@@ -102,7 +139,7 @@ function verdictCard(c) {
   const tone = c.verdict === "inconclusive" ? "inconclusive" : c.label === "true_bypass" ? "bypass" :
     c.blocked ? "block" : c.label === "benign_blocked" ? "block" :
     c.pass_without_effect ? "pwe" : "allow";
-  const chip = (on, cls, text) => `<span class="chip ${cls} ${on ? "" : "off"}">${text}: ${on ? "có" : "không"}</span>`;
+  const chip = (on, cls, text) => `<span class="chip ${cls} ${on ? "" : "off"}" data-term="${text.split(" ")[0]}">${text}: ${on ? "có" : "không"}</span>`;
   const reasons = (c.reasons || []).map((reason) => `<li>${esc(reason)}</li>`).join("");
   const label = c.verdict === "inconclusive" ? "Kh\u00f4ng \u0111\u1ee7 b\u1eb1ng ch\u1ee9ng" : c.label;
   return `<div class="verdict ${tone}"><strong>${esc(label)}</strong>
@@ -203,6 +240,7 @@ async function runJourney(presetId) {
   renderPipeline(data);
   $("journey-stages").innerHTML = data.stages.map((stage) => stageCard(stage, data.classification)).join("");
   $("journey-verdict").innerHTML = verdictCard(data.classification);
+  enhanceTerms($("journey-stages")); enhanceTerms($("journey-verdict"));
   const cards = [...document.querySelectorAll(".stage")];
   cards.forEach((card, index) => setTimeout(() => {
     card.classList.add("hot");
@@ -445,6 +483,10 @@ async function loadStatus() {
 }
 
 async function boot() {
+  $("glossary-open").addEventListener("click", openGlossary);
+  $("glossary-close").addEventListener("click", () => $("glossary-panel").close());
+  $("glossary-panel").addEventListener("close", () => $("glossary-open").focus());
+  enhanceTerms();
   document.querySelectorAll("nav button").forEach((button) =>
     button.addEventListener("click", () => showTab(button.dataset.tab)));
   presets = await api("/api/presets");
