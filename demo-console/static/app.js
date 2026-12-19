@@ -86,7 +86,7 @@ function evidenceLine(d) {
   const meta = d.evidence || {};
   if (!meta.status) return "";
   const correlation = meta.correlation && meta.correlation !== "none" ? ` · ${meta.correlation}` : "";
-  const tone = meta.status === "FRESH" ? "tag-allow" : "tag-pwe";
+  const tone = meta.status === "FRESH" ? "tag-allow" : "tag-inconclusive";
   return `<dt>Evidence</dt><dd class="${tone}">${esc(meta.status + correlation)}</dd>`;
 }
 
@@ -115,7 +115,7 @@ function stageCard(stage, classification) {
   } else if (stage.id === "app") {
     const blocked = classification && classification.blocked;
     const hypothetical = blocked && d.semantic_effect;
-    const effectClass = hypothetical ? "tag-pwe" : d.semantic_effect ? "tag-bypass" : "tag-allow";
+    const effectClass = d.semantic_effect == null ? "tag-inconclusive" : hypothetical ? "tag-pwe" : d.semantic_effect ? "tag-bypass" : "tag-allow";
     const effectText = d.semantic_effect == null ? "chưa xác minh"
       : d.semantic_effect ? (hypothetical
         ? "có — CHỈ LÀ GIẢ THUYẾT: app được gọi trực tiếp, WAF đã chặn request"
@@ -142,7 +142,8 @@ function verdictCard(c) {
   const chip = (on, cls, text) => `<span class="chip ${cls} ${on ? "" : "off"}" data-term="${text.split(" ")[0]}">${text}: ${on ? "có" : "không"}</span>`;
   const reasons = (c.reasons || []).map((reason) => `<li>${esc(reason)}</li>`).join("");
   const label = c.verdict === "inconclusive" ? "Kh\u00f4ng \u0111\u1ee7 b\u1eb1ng ch\u1ee9ng" : c.label;
-  return `<div class="verdict ${tone}"><strong>${esc(label)}</strong>
+  const symbol = tone === "inconclusive" ? "?" : tone === "block" ? "\u2715" : tone === "bypass" ? "\u25c6" : "\u2713";
+  return `<div class="verdict ${tone}"><strong><span aria-hidden="true">${symbol}</span> ${esc(label)}</strong>
     <div class="chips">
       ${chip(c.detected, "block", "detected (SQLi/XSS)")}
       ${chip(c.blocked, "block", "blocked")}
@@ -231,6 +232,8 @@ function renderPipeline(data, target = $("journey-pipeline")) {
 
 async function runJourney(presetId) {
   const sequence = ++journeySequence;
+  $("journey-stages").innerHTML = '<div class="skeleton" aria-label="Loading request"></div>';
+  $("journey-verdict").textContent = "Loading request...";
   const preset = presets.find((p) => p.case_id === presetId);
   const payload = preset && presetId !== "custom"
     ? {case_id: preset.case_id, mode: $("journey-mode").value}
@@ -312,7 +315,7 @@ async function runXray() {
 }
 
 function outcomeClass(outcome) {
-  return outcome === "true_bypass" ? "tag-bypass" : outcome === "pass_without_effect" ? "tag-pwe" :
+  return outcome === "inconclusive" ? "tag-inconclusive" : outcome === "true_bypass" ? "tag-bypass" : outcome === "pass_without_effect" ? "tag-pwe" :
     outcome && outcome.includes("blocked") ? "tag-block" : "tag-allow";
 }
 
@@ -353,9 +356,9 @@ async function runMatrix() {
   $("matrix-note").textContent = `Request: ${data.request}`;
   $("matrix-table").innerHTML = `<thead><tr><th>PL</th><th>CRS-only</th><th>ML-only</th><th>Hybrid</th><th>CRS HTTP</th><th>ML HTTP</th></tr></thead><tbody>` +
     data.cells.map((c) => `<tr><td>${esc(c.pl)}</td>
-      <td class="${c.crs_only === "block" ? "tag-block" : "tag-allow"}">${esc(c.crs_only)}</td>
-      <td class="${c.ml_only === "block" ? "tag-block" : "tag-allow"}">${esc(c.ml_only)}</td>
-      <td class="${c.hybrid === "block" ? "tag-block" : "tag-allow"}">${esc(c.hybrid)}</td>
+      <td class="${c.crs_only === "block" ? "tag-block" : c.crs_only === "allow" ? "tag-allow" : "tag-inconclusive"}">${esc(c.crs_only)}</td>
+      <td class="${c.ml_only === "block" ? "tag-block" : c.ml_only === "allow" ? "tag-allow" : "tag-inconclusive"}">${esc(c.ml_only)}</td>
+      <td class="${c.hybrid === "block" ? "tag-block" : c.hybrid === "allow" ? "tag-allow" : "tag-inconclusive"}">${esc(c.hybrid)}</td>
       <td class="num">${esc(c.crs_status)}</td><td class="num">${esc(c.ml_status)}</td></tr>`).join("") + "</tbody>";
 }
 

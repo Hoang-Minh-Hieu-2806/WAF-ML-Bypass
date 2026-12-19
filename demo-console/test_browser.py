@@ -219,9 +219,9 @@ def test_pipeline_inconclusive_has_no_allow_or_bypass_tone(page, base_url):
 def test_glossary_keys_and_keyboard_close(page, base_url):
     page.goto(base_url)
     keys = page.evaluate("Object.keys(GLOSSARY)")
-    assert set(("detected", "blocked", "true_bypass", "pass_without_effect",
+    assert {"detected", "blocked", "true_bypass", "pass_without_effect",
                 "inconclusive", "anomaly_score", "paranoia_level", "degraded",
-                "protocol-anomaly", "semantic_effect")) <= set(keys)
+                "protocol-anomaly", "semantic_effect"} <= set(keys)
     page.click("#glossary-open")
     assert page.locator("#glossary-panel").evaluate("el => el.open") is True
     assert page.locator(".glossary-row").count() >= 10
@@ -266,3 +266,49 @@ def test_presenter_notes_dots_and_rapid_step_changes(page, base_url):
     assert page.locator('#present-dots button[aria-current="step"]').count() == 1
     assert page.locator('#present-dots button[aria-current="step"]').inner_text() == "4"
     page.wait_for_selector("#present-live .verdict")
+
+
+def test_untrusted_input_is_escaped_in_all_interactive_views(page, base_url):
+    evil = "<img src=x onerror=window.__xss=1>"
+    def respond(route):
+        path = urllib.parse.urlparse(route.request.url).path
+        if path == "/api/journey":
+            data = journey_payload()
+            data["request"]["raw_target"] = evil
+            data["stages"][0]["detail"] = evil
+            data["stages"][1]["detail"]["messages"] = [{"id": evil, "message": evil}]
+            data["stages"][2]["detail"]["query"] = evil
+        elif path == "/api/xray":
+            block = {"request": evil, "waf_sees": {"state": "ALLOW", "http_status": 200,
+                     "rule_ids": [], "messages": [evil], "evidence": {"status": "FRESH"}},
+                     "flask_sees": {"parsed_pairs": [["id", evil]], "parser": evil,
+                                    "evidence": {"status": "FRESH"}},
+                     "mysql_executes": {"query": evil, "row_ids": [1], "reference_row_ids": [1],
+                                        "semantic_effect": False}}
+            data = {"blocks": {"single": block, "duplicate": block},
+                    "conclusion": {"duplication_changes_waf": False,
+                    "duplication_changes_db_rows": False, "text": evil}}
+        elif path == "/api/matrix":
+            data = {"available": True, "request": evil, "cells": [{"pl": "PL1",
+                    "crs_only": "allow", "ml_only": "block", "hybrid": "block",
+                    "crs_status": 200, "ml_status": 403}]}
+        else:
+            data = {"available": False, "reason": evil}
+        route.fulfill(status=200, content_type="application/json", body=json.dumps(data))
+    page.route("**/api/journey", respond)
+    page.route("**/api/xray", respond)
+    page.route("**/api/matrix", respond)
+    page.route("**/api/explain", respond)
+    page.goto(base_url)
+    for tab, fields, button in (
+        ("journey", ("journey-path", "journey-query"), "journey-run"),
+        ("xray", ("xray-param", "xray-value", "xray-duplicate"), "xray-run"),
+        ("matrix", ("matrix-path", "matrix-query"), "matrix-run"),
+        ("explain", ("explain-text",), "explain-run")):
+        page.click(f"#tab-btn-{tab}")
+        for field in fields:
+            page.fill(f"#{field}", evil)
+        with page.expect_response(f"**/api/{tab}"):
+            page.click(f"#{button}")
+    assert page.evaluate("window.__xss") is None
+    assert page.locator("img[src=x]").count() == 0

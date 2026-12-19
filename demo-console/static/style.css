@@ -204,3 +204,20 @@ code, .request-line { font-family: Consolas, "SFMono-Regular", monospace; }
 .present-dots button.active { border-color: var(--accent); background: var(--accent); color: #fff; }
 .present-note { padding: 16px; border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0 10px 10px 0; margin: 12px 0; }
 .present-note p { margin-bottom: 0; }
+
+/* Final projector polish */
+body { min-width: 0; }
+h1 { font-size: clamp(30px, 3.2vw, 42px); letter-spacing: -.025em; }
+h2 { font-size: clamp(24px, 2.4vw, 32px); }
+.stage, .card { box-shadow: var(--shadow); }
+.verdict { padding: 20px 24px; box-shadow: var(--shadow); }
+.verdict strong { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.2; }
+.verdict strong span { display: inline-block; min-width: 1em; }
+.bar > span { transition: width .5s ease; }
+.skeleton { height: 170px; border-radius: var(--radius); background: linear-gradient(90deg, var(--surface-soft) 20%, var(--line) 50%, var(--surface-soft) 80%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+button:hover, .stage:hover { filter: brightness(1.06); }
+button:focus-visible, input:focus-visible, select:focus-visible, .pipeline-node:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.request-line, pre, code, .stage dd { overflow-wrap: anywhere; word-break: break-word; }
+@media (prefers-reduced-motion: reduce) { .bar > span { transition: none; } .skeleton { animation: none; } }
+#replay-summary { overflow-wrap: anywhere; word-break: break-word; }
