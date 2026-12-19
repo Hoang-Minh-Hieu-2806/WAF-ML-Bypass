@@ -250,3 +250,19 @@ def test_compare_two_pipelines_and_inconclusive_path(page, base_url):
     assert page.locator("#compare-crs .pipeline-node").count() == 5
     assert page.locator("#compare-hybrid .tone-allow").count() == 0
     assert "Insufficient evidence" in page.inner_text("#compare-summary")
+
+
+def test_presenter_notes_dots_and_rapid_step_changes(page, base_url):
+    page.route("**/api/journey", lambda route: route.fulfill(
+        status=200, content_type="application/json", body=json.dumps(journey_payload())))
+    page.goto(base_url)
+    page.click("#tab-btn-presenter")
+    page.wait_for_selector("#present-live .verdict")
+    assert page.locator("#present-dots button").count() == 6
+    assert page.inner_text("#present-note").strip()
+    page.locator("#present-dots button").nth(2).click()
+    page.locator("#present-dots button").nth(3).click()
+    page.wait_for_function("document.querySelector('#present-step').textContent.includes('4/6')")
+    assert page.locator('#present-dots button[aria-current="step"]').count() == 1
+    assert page.locator('#present-dots button[aria-current="step"]').inner_text() == "4"
+    page.wait_for_selector("#present-live .verdict")

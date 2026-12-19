@@ -230,11 +230,13 @@ function renderPipeline(data, target = $("journey-pipeline")) {
 }
 
 async function runJourney(presetId) {
+  const sequence = ++journeySequence;
   const preset = presets.find((p) => p.case_id === presetId);
   const payload = preset && presetId !== "custom"
     ? {case_id: preset.case_id, mode: $("journey-mode").value}
     : {path: $("journey-path").value, query: $("journey-query").value, mode: $("journey-mode").value};
   const data = await api("/api/journey", payload);
+  if (sequence !== journeySequence) return;
   currentRequest = data.request;
   $("journey-line").textContent = `${data.request.method} ${data.request.raw_target}`;
   renderPipeline(data);
@@ -417,12 +419,12 @@ async function runAdversarial() {
 }
 
 const presenterSteps = [
-  {title: "1. Benign đi qua", desc: "Preset hpp-ben-001, mode Hybrid. Kỳ vọng: allow, không app effect.", tab: "journey", preset: "hpp-ben-001", mode: "hybrid", run: () => runJourney("hpp-ben-001")},
-  {title: "2. SQLi bị chặn", desc: "Preset hpp-mal-001, mode Hybrid. Kỳ vọng: block ở CRS (942100) hoặc ML.", tab: "journey", preset: "hpp-mal-001", mode: "hybrid", run: () => runJourney("hpp-mal-001")},
-  {title: "3. hpp-mal-004 lọt CRS", desc: "Preset hpp-mal-004, mode CRS-only. Kỳ vọng: allowed + app effect = true_bypass (CRS blind spot trên 1+1).", tab: "journey", preset: "hpp-mal-004", mode: "crs", run: () => runJourney("hpp-mal-004")},
-  {title: "4. Cùng payload, Hybrid chặn", desc: "Preset hpp-mal-004, mode Hybrid. v1.16 ML chặn → blocked, minh hoạ phòng thủ nhiều lớp.", tab: "journey", preset: "hpp-mal-004", mode: "hybrid", run: () => runJourney("hpp-mal-004")},
-  {title: "5. Parser X-ray", desc: "Giải thích: WAF / Flask / MySQL nhìn thấy gì; duplication không đổi quyết định.", tab: "xray", run: runXray},
-  {title: "6. Ma trận PL / Hybrid", desc: "Preset hpp-mal-004: so CRS-only, ML-only, Hybrid ở PL1–3 (fallback Replay nếu chưa có compose demo).", tab: "matrix", matrix: "hpp-mal-004", run: runMatrix},
+  {title: "1. Benign đi qua", desc: "Preset hpp-ben-001, mode Hybrid. Kỳ vọng: allow, không app effect.", note: "Benign: CRS cho qua \u1edf PL1, ML g\u00e1n benign. Kh\u00f4ng c\u00f3 app effect n\u00ean k\u1ebft lu\u1eadn l\u00e0 pass_without_effect, kh\u00f4ng ph\u1ea3i bypass.", tab: "journey", preset: "hpp-ben-001", mode: "hybrid", run: () => runJourney("hpp-ben-001")},
+  {title: "2. SQLi bị chặn", desc: "Preset hpp-mal-001, mode Hybrid. Kỳ vọng: block ở CRS (942100) hoặc ML.", note: "SQLi/XSS b\u1ecb CRS ch\u1eb7n \u1edf PL1 \u2014 \u0111\u00fang c\u1ea5u h\u00ecnh lab \u0111ang n\u1ed9p. Request d\u1eebng \u1edf CRS n\u00ean ML kh\u00f4ng nh\u00ecn th\u1ea5y payload.", tab: "journey", preset: "hpp-mal-001", mode: "hybrid", run: () => runJourney("hpp-mal-001")},
+  {title: "3. hpp-mal-004 lọt CRS", desc: "Preset hpp-mal-004, mode CRS-only. Kỳ vọng: allowed + app effect = true_bypass (CRS blind spot trên 1+1).", note: "CRS-only cho qua 1+1; MySQL tr\u1ea3 row kh\u00e1c reference n\u00ean \u0111\u00e2y l\u00e0 true_bypass, kh\u00f4ng ch\u1ec9 l\u00e0 request b\u1ecb b\u1ecf s\u00f3t.", tab: "journey", preset: "hpp-mal-004", mode: "crs", run: () => runJourney("hpp-mal-004")},
+  {title: "4. Cùng payload, Hybrid chặn", desc: "Preset hpp-mal-004, mode Hybrid. v1.16 ML chặn → blocked, minh hoạ phòng thủ nhiều lớp.", note: "C\u00f9ng payload, ML v1.16 nh\u1eadn di\u1ec7n sqli v\u00e0 ch\u1eb7n \u2014 \u0111\u00e2y l\u00e0 gi\u00e1 tr\u1ecb c\u1ee7a ph\u00f2ng th\u1ee7 nhi\u1ec1u l\u1edbp.", tab: "journey", preset: "hpp-mal-004", mode: "hybrid", run: () => runJourney("hpp-mal-004")},
+  {title: "5. Parser X-ray", desc: "Giải thích: WAF / Flask / MySQL nhìn thấy gì; duplication không đổi quyết định.", note: "WAF th\u1ea5y 1+1; Flask l\u1ea5y gi\u00e1 tr\u1ecb \u0111\u1ea7u ti\u00ean; MySQL nh\u1eadn 1+1=2 v\u00e0 tr\u1ea3 row kh\u00e1c reference. Nh\u00e2n \u0111\u00f4i tham s\u1ed1 kh\u00f4ng \u0111\u1ed5i quy\u1ebft \u0111\u1ecbnh WAF.", tab: "xray", run: runXray},
+  {title: "6. Ma trận PL / Hybrid", desc: "Preset hpp-mal-004: so CRS-only, ML-only, Hybrid ở PL1–3 (fallback Replay nếu chưa có compose demo).", note: "CRS t\u0103ng PL ch\u1eb7n \u0111\u01b0\u1ee3c nhi\u1ec1u h\u01a1n nh\u01b0ng c\u0169ng d\u1ec5 false positive h\u01a1n. N\u1ebfu ch\u01b0a b\u1eadt compose demo th\u00ec d\u00f9ng Replay l\u00e0m fallback.", tab: "matrix", matrix: "hpp-mal-004", run: runMatrix},
 ];
 let presenterIndex = 0;
 
@@ -462,12 +464,30 @@ function renderPresenter() {
   $("present-step").textContent = `Bước ${presenterIndex + 1}/${presenterSteps.length}`;
   $("present-title").textContent = step.title;
   $("present-desc").textContent = step.desc;
+  $("present-note").textContent = step.note;
+  document.querySelectorAll("#present-dots button").forEach((dot, i) => { dot.classList.toggle("active", i === presenterIndex); dot.setAttribute("aria-current", i === presenterIndex ? "step" : "false"); });
 }
 
+function renderPresenterDots() {
+  const root = $("present-dots"); root.replaceChildren();
+  presenterSteps.forEach((step, index) => {
+    const button = document.createElement("button"); button.type = "button";
+    button.textContent = String(index + 1); button.setAttribute("aria-label", step.title);
+    button.addEventListener("click", () => guard(goToPresenter, index));
+    root.append(button);
+  });
+}
+
+let journeySequence = 0;
 let presenterRun = 0;
 
 async function goPresenter(delta) {
-  presenterIndex = Math.min(presenterSteps.length - 1, Math.max(0, presenterIndex + delta));
+  return goToPresenter(Math.min(presenterSteps.length - 1, Math.max(0, presenterIndex + delta)));
+}
+
+async function goToPresenter(index) {
+  presenterIndex = Math.min(presenterSteps.length - 1, Math.max(0, index));
+  ++journeySequence;
   const step = presenterSteps[presenterIndex];
   const run = ++presenterRun;  // bấm nhanh sẽ có nhiều lượt chồng nhau: chỉ lượt mới nhất được ghi DOM
   renderPresenter();
@@ -510,6 +530,7 @@ async function loadStatus() {
 }
 
 async function boot() {
+  renderPresenterDots();
   $("glossary-open").addEventListener("click", openGlossary);
   $("glossary-close").addEventListener("click", () => $("glossary-panel").close());
   $("glossary-panel").addEventListener("close", () => $("glossary-open").focus());
@@ -554,6 +575,7 @@ async function boot() {
     card.addEventListener("click", () => guard(openOverviewStep, Number(card.dataset.step))));
   document.addEventListener("keydown", (event) => {
     if (!$("tab-presenter").classList.contains("active")) return;
+    if (event.target.closest("input, textarea, select, [contenteditable]")) return;
     if (event.key === "ArrowRight") goPresenter(1);
     if (event.key === "ArrowLeft") goPresenter(-1);
   });

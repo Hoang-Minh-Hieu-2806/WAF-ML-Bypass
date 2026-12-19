@@ -198,3 +198,9 @@ code, .request-line { font-family: Consolas, "SFMono-Regular", monospace; }
 .compare-grid .pipeline-shell svg { min-width: 470px; }
 #compare-summary { padding: 10px 14px; border-left: 4px solid var(--accent); background: var(--surface); }
 @media (max-width: 900px) { .compare-grid { grid-template-columns: 1fr; } }
+
+.present-dots { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+.present-dots button { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line); color: var(--ink); background: var(--surface); font: 700 16px system-ui; cursor: pointer; }
+.present-dots button.active { border-color: var(--accent); background: var(--accent); color: #fff; }
+.present-note { padding: 16px; border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0 10px 10px 0; margin: 12px 0; }
+.present-note p { margin-bottom: 0; }
