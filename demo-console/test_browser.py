@@ -196,3 +196,21 @@ def test_overview_cards_open_and_run_step(page, base_url):
     page.wait_for_selector("#journey-verdict .verdict.pwe")
     assert page.get_attribute("#tab-btn-journey", "aria-selected") == "true"
     assert page.input_value("#journey-preset") == "hpp-ben-001"
+
+
+def test_pipeline_inconclusive_has_no_allow_or_bypass_tone(page, base_url):
+    payload = journey_payload()
+    payload["classification"].update(verdict="inconclusive", label="inconclusive",
+                                     true_bypass=False, pass_without_effect=False,
+                                     reasons=["CRS evidence stale"])
+    payload["stages"][1]["detail"].update(state="UPSTREAM_ERROR", decision="error",
+                                             evidence={"status": "STALE_EVIDENCE"})
+    page.route("**/api/journey", lambda route: route.fulfill(
+        status=200, content_type="application/json", body=json.dumps(payload)))
+    page.goto(base_url)
+    page.click("#tab-btn-journey")
+    page.wait_for_selector("#journey-pipeline .pipeline-node")
+    assert page.locator("#journey-pipeline .tone-allow, #journey-pipeline .tone-bypass").count() == 0
+    assert page.locator("#journey-pipeline .pipeline-warning").count() == 1
+    assert "CRS evidence stale" in page.inner_text("#journey-pipeline")
+    assert "\u004b\u0068\u00f4\u006e\u0067" in page.inner_text("#journey-verdict")

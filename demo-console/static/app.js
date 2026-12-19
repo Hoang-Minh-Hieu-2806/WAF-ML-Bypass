@@ -59,7 +59,7 @@ function stageCard(stage, classification) {
   if (stage.id === "client") body = `<p>${esc(d)}</p>`;
   else if (stage.id === "crs") {
     body = `<dl>
-      <dt>Quyết định</dt><dd class="${d.decision === "block" ? "tag-block" : "tag-allow"}">${esc(d.decision || "?")} (HTTP ${esc(d.http_status)})</dd>
+      <dt>Quyết định</dt><dd class="${d.decision === "block" ? "tag-block" : d.decision === "allow" ? "tag-allow" : "tag-inconclusive"}">${esc(d.decision || "?")} (HTTP ${esc(d.http_status)})</dd>
       <dt>Rule IDs</dt><dd>${(d.rule_ids || []).map(esc).join(", ") || "—"}</dd>
       <dt>Anomaly score</dt><dd>${d.anomaly_score == null ? "không có trong audit format" : esc(d.anomaly_score)}</dd>
       ${(d.messages || []).slice(0, 3).map((m) => `<dt>${esc(m.id)}</dt><dd>${esc(m.message)}</dd>`).join("")}
@@ -69,7 +69,7 @@ function stageCard(stage, classification) {
   } else if (stage.id === "ml") {
     if (d.ran === false) body = `<p class="muted">${esc(d.note)}</p>`;
     else body = `<dl>
-      <dt>Quyết định</dt><dd class="${d.decision === "blocked" ? "tag-block" : "tag-allow"}">${esc(d.decision)} (HTTP ${esc(d.http_status)})</dd>
+      <dt>Quyết định</dt><dd class="${d.decision === "blocked" ? "tag-block" : d.decision === "allowed" ? "tag-allow" : "tag-inconclusive"}">${esc(d.decision)} (HTTP ${esc(d.http_status)})</dd>
       <dt>Label</dt><dd>${esc(d.label ?? "—")} · attack ${(d.attack_score ?? 0).toFixed(3)}</dd>
       <dt>Model</dt><dd>${esc(d.model_version ?? "—")}${d.degraded ? " · DEGRADED" : ""}</dd>
       <dt>Log khớp quyết định</dt><dd class="${d.consistent === false ? "tag-pwe" : "tag-allow"}">${d.consistent === null ? "không áp dụng" : d.consistent ? "có" : "KHÔNG"}</dd>
@@ -104,7 +104,8 @@ function verdictCard(c) {
     c.pass_without_effect ? "pwe" : "allow";
   const chip = (on, cls, text) => `<span class="chip ${cls} ${on ? "" : "off"}">${text}: ${on ? "có" : "không"}</span>`;
   const reasons = (c.reasons || []).map((reason) => `<li>${esc(reason)}</li>`).join("");
-  return `<div class="verdict ${tone}"><strong>${esc(c.label)}</strong>
+  const label = c.verdict === "inconclusive" ? "Kh\u00f4ng \u0111\u1ee7 b\u1eb1ng ch\u1ee9ng" : c.label;
+  return `<div class="verdict ${tone}"><strong>${esc(label)}</strong>
     <div class="chips">
       ${chip(c.detected, "block", "detected (SQLi/XSS)")}
       ${chip(c.blocked, "block", "blocked")}
@@ -115,6 +116,82 @@ function verdictCard(c) {
     ${reasons ? `<ul class="reasons">${reasons}</ul>` : ""}</div>`;
 }
 
+const svgNS = "http://www.w3.org/2000/svg";
+function svgNode(tag, attrs = {}, value = "") {
+  const el = document.createElementNS(svgNS, tag);
+  for (const [key, val] of Object.entries(attrs)) el.setAttribute(key, String(val));
+  if (value) el.textContent = value;
+  return el;
+}
+
+function stageSummary(stage) {
+  const d = stage?.detail || {};
+  if (!stage) return "No stage data";
+  if (stage.id === "crs") return `CRS: ${d.state || "?"}; rules ${(d.rule_ids || []).join(", ") || "none"}; anomaly ${d.anomaly_score ?? "n/a"}; ${(d.messages || []).map((m) => m.message || m).join("; ")}`;
+  if (stage.id === "ml") return `ML: ${d.state || "?"}; ${JSON.stringify(d.scores || {})}`;
+  if (stage.id === "app") return `App direct control: ${d.state || "?"}; SQL ${d.query || "n/a"}; rows ${JSON.stringify(d.row_ids ?? [])}`;
+  return String(stage.title || stage.id);
+}
+
+function renderPipeline(data, target = $("journey-pipeline")) {
+  target.replaceChildren();
+  const classification = data.classification || {};
+  const inconclusive = classification.verdict === "inconclusive";
+  const stages = new Map((data.stages || []).map((stage) => [stage.id, stage]));
+  const entries = [
+    ["client", "Client"], ["crs", "CRS"], ["ml", "ML"], ["app", "App"], ["db", "DB"],
+  ];
+  const svg = svgNode("svg", {viewBox: "0 0 1000 165", role: "img", "aria-label": "Client to database request pipeline"});
+  svg.append(svgNode("line", {x1: 80, x2: 920, y1: 70, y2: 70, class: "pipeline-track"}));
+  const tones = [];
+  for (const [index, [id, label]] of entries.entries()) {
+    const stage = stages.get(id);
+    const detail = stage?.detail || {};
+    const meta = detail.evidence || {};
+    const state = detail.state;
+    const tone = inconclusive ? "inconclusive" : state === "BLOCK" ? "block" :
+      state === "UPSTREAM_ERROR" || state === "TIMEOUT" || (meta.status && meta.status !== "FRESH") ? "inconclusive" :
+      state === "ALLOW" || state === "OK" ? "allow" : "neutral";
+    tones.push(tone);
+    const x = 80 + index * 210;
+    const group = svgNode("g", {class: `pipeline-node tone-${tone}`, tabindex: "0", role: "button", "aria-label": `${label}: ${tone}`});
+    group.append(svgNode("circle", {cx: x, cy: 70, r: 26}));
+    group.append(svgNode("text", {x, y: 76, "text-anchor": "middle", class: "pipeline-icon"}, ["1", "2", "3", "4", "5"][index]));
+    group.append(svgNode("text", {x, y: 122, "text-anchor": "middle", class: "pipeline-label"}, label));
+    const summary = id === "db" ? "DB effect is shown only when app evidence is verified" : stageSummary(stage);
+    group.append(svgNode("title", {}, summary));
+    const focus = () => document.querySelector(`#journey-stages [data-stage="${id === "db" ? "app" : id}"]`)?.scrollIntoView({behavior: "smooth", block: "nearest"});
+    group.addEventListener("click", focus);
+    group.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); focus(); } });
+    svg.append(group);
+  }
+  let stop = 4;
+  if (tones[1] === "block" || tones[1] === "inconclusive") stop = 1;
+  else if (tones[2] === "block" || tones[2] === "inconclusive") stop = 2;
+  else if (tones[3] === "inconclusive") stop = 3;
+  const packet = svgNode("circle", {class: "pipeline-packet", cx: 80, cy: 70, r: 8});
+  svg.append(packet);
+  target.append(svg);
+  requestAnimationFrame(() => packet.setAttribute("cx", String(80 + stop * 210)));
+  const notes = document.createElement("p");
+  notes.className = inconclusive ? "pipeline-warning" : "pipeline-caption";
+  notes.textContent = inconclusive ? `Warning: insufficient evidence. ${(classification.reasons || []).join("; ")}` :
+    classification.effect_hypothetical ? "App effect is direct-control only: hypothetical on the WAF path." : "Click or hover over each stage for details.";
+  target.append(notes);
+  const latency = (data.stages || []).filter((stage) => Number.isFinite(stage.detail?.elapsed_ms));
+  if (latency.length) {
+    const row = document.createElement("div"); row.className = "latency-row";
+    const max = Math.max(...latency.map((stage) => stage.detail.elapsed_ms), 1);
+    for (const stage of latency) {
+      const item = document.createElement("span");
+      item.textContent = `${stage.title}: ${stage.detail.elapsed_ms.toFixed(1)} ms`;
+      item.style.width = `${Math.max(12, stage.detail.elapsed_ms / max * 100)}%`;
+      row.append(item);
+    }
+    target.append(row);
+  }
+}
+
 async function runJourney(presetId) {
   const preset = presets.find((p) => p.case_id === presetId);
   const payload = preset && presetId !== "custom"
@@ -123,6 +200,7 @@ async function runJourney(presetId) {
   const data = await api("/api/journey", payload);
   currentRequest = data.request;
   $("journey-line").textContent = `${data.request.method} ${data.request.raw_target}`;
+  renderPipeline(data);
   $("journey-stages").innerHTML = data.stages.map((stage) => stageCard(stage, data.classification)).join("");
   $("journey-verdict").innerHTML = verdictCard(data.classification);
   const cards = [...document.querySelectorAll(".stage")];
