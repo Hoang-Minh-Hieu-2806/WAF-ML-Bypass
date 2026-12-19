@@ -17,7 +17,8 @@ import server
 
 client = TestClient(server.app)
 NOW = datetime.now(UTC).isoformat()
-FRESH = {"status": "FRESH", "correlation": "request_id", "timestamp_valid": True}
+FRESH = {"status": "FRESH", "correlation": "request_id", "timestamp_valid": True,
+         "source": "logs/application/integrated/app.jsonl"}
 
 
 def fresh_meta():
@@ -80,27 +81,109 @@ def test_status_probes_each_upstream_once(monkeypatch):
 
 def test_audit_lookup_prefers_exact_uri_match(tmp_path):
     audit = tmp_path / "audit.log"
-    shorter = {"transaction": {"request": {"uri": "/product?id=1"},
+    shorter = {"transaction": {"time_stamp": NOW,
+                                "request": {"uri": "/product?id=1"},
                                "messages": [{"details": {"ruleId": 100}}]}}
-    longer = {"transaction": {"request": {"uri": "/product?id=1&id=2"},
+    longer = {"transaction": {"time_stamp": NOW,
+                               "request": {"uri": "/product?id=1&id=2"},
                               "messages": [{"details": {"ruleId": 200}}]}}
     audit.write_text("\n".join(json.dumps(entry) for entry in (longer, shorter)), encoding="utf-8")
-    assert server.last_audit_entry(audit, "/product?id=1")[0]["rule_ids"] == [100]
-    assert server.last_audit_entry(audit, "/product?id=1&id=2")[0]["rule_ids"] == [200]
+    since = time.time() - 30
+    assert server.last_audit_entry(audit, "/product?id=1", since=since)[0]["rule_ids"] == [100]
+    assert server.last_audit_entry(audit, "/product?id=1&id=2", since=since)[0]["rule_ids"] == [200]
 
 
 def test_audit_lookup_requires_matching_request_id(tmp_path):
     audit = tmp_path / "audit.log"
     entry = {"transaction": {
         "request": {"uri": "/product?id=1", "headers": {"X-Lab-Request-Id": "r1"}},
-        "messages": [{"details": {"ruleId": 100}}], "time_stamp": "Tue Dec 15 08:54:15 2026"}}
+        "messages": [{"details": {"ruleId": 100}}], "time_stamp": NOW}}
     audit.write_text(json.dumps(entry), encoding="utf-8")
-    record, meta = server.last_audit_entry(audit, "/product?id=1", request_id="r1")
+    since = time.time() - 30
+    record, meta = server.last_audit_entry(audit, "/product?id=1", request_id="r1", since=since)
     assert record["rule_ids"] == [100] and meta["status"] == "FRESH"
-    record, meta = server.last_audit_entry(audit, "/product?id=1", request_id="r2")
+    assert meta["source"] == "audit.log"
+    record, meta = server.last_audit_entry(audit, "/product?id=1", request_id="r2", since=since)
     assert record is None and meta["status"] == "STALE_EVIDENCE"
-    record, meta = server.last_audit_entry(audit, "/product?id=2", request_id="r1")
+    record, meta = server.last_audit_entry(audit, "/product?id=2", request_id="r1", since=since)
     assert record is None and meta["status"] == "INVALID_EVIDENCE"
+
+
+@pytest.mark.parametrize("timestamp", [None, "not-a-timestamp"])
+def test_audit_lookup_rejects_missing_or_invalid_timestamp(tmp_path, timestamp):
+    audit = tmp_path / "audit.log"
+    transaction = {"request": {"uri": "/product?id=1",
+                                "headers": {"X-Lab-Request-Id": "r1"}}, "messages": []}
+    if timestamp is not None:
+        transaction["time_stamp"] = timestamp
+    audit.write_text(json.dumps({"transaction": transaction}), encoding="utf-8")
+
+    record, meta = server.last_audit_entry(
+        audit, "/product?id=1", request_id="r1", since=time.time() - 30)
+
+    assert record is None
+    assert meta["status"] == "INVALID_EVIDENCE"
+    assert meta["timestamp_valid"] is False
+
+
+def test_audit_lookup_accepts_valid_modsecurity_timestamp(tmp_path):
+    audit = tmp_path / "audit.log"
+    entry = {"transaction": {
+        "request": {"uri": "/product?id=1", "headers": {"X-Lab-Request-Id": "r1"}},
+        "messages": [], "time_stamp": datetime.now(UTC).strftime("%a %b %d %H:%M:%S %Y")}}
+    audit.write_text(json.dumps(entry), encoding="utf-8")
+
+    record, meta = server.last_audit_entry(
+        audit, "/product?id=1", request_id="r1", since=time.time() - 30)
+
+    assert record is not None
+    assert meta["status"] == "FRESH"
+    assert meta["timestamp_valid"] is True
+
+
+def test_audit_lookup_rejects_stale_timestamp_even_with_matching_request_id(tmp_path):
+    audit = tmp_path / "audit.log"
+    entry = {"transaction": {
+        "request": {"uri": "/product?id=1", "headers": {"X-Lab-Request-Id": "r1"}},
+        "messages": [], "time_stamp": "Tue Dec 15 08:54:15 2026"}}
+    audit.write_text(json.dumps(entry), encoding="utf-8")
+
+    record, meta = server.last_audit_entry(
+        audit, "/product?id=1", request_id="r1", since=time.time())
+
+    assert record is None
+    assert meta["status"] == "STALE_EVIDENCE"
+    assert meta["timestamp_valid"] is True
+
+
+def test_classify_rejects_fresh_evidence_with_invalid_timestamp():
+    invalid_time = {"status": "FRESH", "correlation": "request_id",
+                    "timestamp_valid": False}
+    fresh = {"status": "FRESH", "correlation": "request_id", "timestamp_valid": True}
+    fresh["source"] = "app.jsonl"
+    verdict = server.classify(
+        {"path": "/product", "label": "malicious", "request_id": "r1"},
+        {"ran": True, "state": "ALLOW", "rule_ids": [], "evidence": invalid_time},
+        {"ran": False, "state": "NOT_RUN", "evidence": {}},
+        {"state": "OK", "semantic_effect": True, "evidence": fresh})
+
+    assert verdict["true_bypass"] is False
+    assert verdict["label"] == "inconclusive"
+
+
+def test_classify_requires_evidence_source():
+    fresh_without_source = {"status": "FRESH", "correlation": "request_id",
+                            "timestamp_valid": True}
+    fresh_app = {**fresh_meta(), "request_id": "r1"}
+    verdict = server.classify(
+        {"path": "/product", "label": "malicious", "request_id": "r1"},
+        {"ran": True, "state": "ALLOW", "rule_ids": [],
+         "evidence": fresh_without_source},
+        {"ran": False, "state": "NOT_RUN", "evidence": {}},
+        {"state": "OK", "semantic_effect": True, "evidence": fresh_app})
+
+    assert verdict["true_bypass"] is False
+    assert verdict["label"] == "inconclusive"
 
 
 def test_allowlist_rejects_unknown_upstream():
@@ -603,19 +686,23 @@ def test_audit_record_extracts_anomaly_score_from_949110():
 
 def test_last_evidence_never_falls_back_to_another_request_id(tmp_path):
     log = tmp_path / "app.jsonl"
-    old = {"timestamp": NOW, "raw_target": "/product?id=1", "semantic_effect": True,
+    old = {"timestamp": datetime.now(UTC).isoformat(),
+           "raw_target": "/product?id=1", "semantic_effect": True,
            "request_id": "old"}
     log.write_text(json.dumps(old) + "\n", encoding="utf-8")
-    record, meta = server.last_evidence(log, "/product?id=1", request_id="new", since=time.time())
+    since = time.time() - 2
+    record, meta = server.last_evidence(log, "/product?id=1", request_id="new", since=since)
     assert record is None and meta["status"] == "STALE_EVIDENCE"
-    record, meta = server.last_evidence(log, "/product?id=1", request_id="old", since=time.time())
+    record, meta = server.last_evidence(log, "/product?id=1", request_id="old", since=since)
     assert record is not None and meta["status"] == "FRESH"
     assert meta["correlation"] == "request_id"
+    assert meta["source"] == "app.jsonl"
 
 
 def test_last_evidence_requires_timestamp_for_request_id(tmp_path):
     log = tmp_path / "app.jsonl"
     log.write_text(json.dumps({"raw_target": "/product?id=1", "request_id": "r1"}) + "\n",
                    encoding="utf-8")
-    record, meta = server.last_evidence(log, "/product?id=1", request_id="r1")
+    record, meta = server.last_evidence(
+        log, "/product?id=1", request_id="r1", since=time.time() - 30)
     assert record is None and meta["status"] == "INVALID_EVIDENCE"

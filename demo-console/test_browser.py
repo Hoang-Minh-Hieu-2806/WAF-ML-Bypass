@@ -77,12 +77,14 @@ def journey_payload(blocked=False):
                 "http_status": 403 if blocked else 200,
                 "rule_ids": [942100] if blocked else [], "messages": [],
                 "anomaly_score": 5 if blocked else None,
-                "evidence": {"status": "FRESH", "correlation": "request_id"}}},
+                "evidence": {"status": "FRESH", "correlation": "request_id",
+                             "timestamp_valid": True, "source": "audit.log"}}},
             {"id": "app", "title": "App (direct, no WAF)", "detail": {
                 "http_status": 200, "query": "SELECT id FROM users WHERE id = 1",
                 "row_ids": [1, 2] if blocked else [1], "reference_row_ids": [1],
                 "semantic_effect": blocked,
-                "evidence": {"status": "FRESH", "correlation": "request_id"}}},
+                "evidence": {"status": "FRESH", "correlation": "request_id",
+                             "timestamp_valid": True, "source": "app.jsonl"}}},
         ],
         "classification": {
             "detected": blocked, "blocked": blocked, "true_bypass": False,

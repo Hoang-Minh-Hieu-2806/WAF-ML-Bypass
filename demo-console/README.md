@@ -74,13 +74,14 @@ bước 1 chạy ngay (không cần bấm Tiếp).
   HPP/protocol `921180`, anomaly `949110` và quyết định `blocked` **không** tự động là
   `detected`; UI hiện thêm `attack_category`/`rule_categories` để đọc đúng ngữ cảnh (F-17).
 
-## Kết quả chạy thử tay (15/12/2026, LIVE v1.16 + CRS PL1)
+## Latest manual verification (2026-12-19, LIVE v1.16 + CRS PL1)
 
-- `pytest demo-console`: **56 passed** (52 server test + 4 browser smoke test Playwright, tự skip
+- `pytest demo-console`: **62 passed** (58 server tests + 4 browser smoke tests Playwright, tự skip
   browser test nếu máy không có Chromium).
 - `ruff check demo-console`, `node --check demo-console/static/app.js` và
   `docker compose -f docker-compose.yml -f docker-compose.demo.yml config --quiet` đều pass;
-  CI chạy cả ba bước.
+  The CI workflow includes all three checks; CI for this commit runs after push.
+- F-02 evidence freshness: CRS, ML, and app records require matching request IDs, valid timestamps, and a source; missing timestamps are not fresh evidence.
 - Journey `hpp-ben-001` hybrid → `pass_without_effect` (detected=false, blocked=false).
 - Journey `hpp-mal-001` hybrid → `blocked` bởi CRS `942100`/`949110`.
 - Journey `hpp-mal-004` CRS-only → `true_bypass`; Hybrid → `blocked` bởi ML v1.16

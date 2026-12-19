@@ -395,20 +395,36 @@ def _parse_timestamp(value):
     try:
         parsed = datetime.fromisoformat(value)  # Python 3.11+ accepts trailing Z
     except ValueError:
-        return None
+        try:
+            # ModSecurity JSON audit logs use e.g. "Fri Dec 18 12:24:58 2026".
+            parsed = datetime.strptime(value, "%a %b %d %H:%M:%S %Y")
+        except ValueError:
+            return None
     if parsed.tzinfo is None:
         parsed = parsed.replace(tzinfo=UTC)
     return parsed.timestamp()
 
 
-def _evidence_meta(status, correlation="none", timestamp_valid=False, request_id=None, record=None):
+def _evidence_source(path):
+    try:
+        return Path(path).resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return Path(path).name
+
+
+def _evidence_meta(status, correlation="none", timestamp_valid=False, request_id=None,
+                   record=None, source=None):
     return {"status": status, "correlation": correlation, "timestamp_valid": timestamp_valid,
             "request_id": request_id,
-            "timestamp": (record or {}).get("timestamp") if record else None}
+            "timestamp": (record or {}).get("timestamp") if record else None,
+            "source": source}
 
 
 def last_evidence(path, raw_target, request_id=None, since=None, limit=400):
     """Return (record, meta) for evidence of this exact request (F-02/F-08)."""
+    source = _evidence_source(path)
+    if since is None:
+        return None, _evidence_meta("NO_EVIDENCE", "none", False, source=source)
     records = tail_json_lines(path, limit)
     stale = invalid = False
     for record in reversed(records):
@@ -418,30 +434,36 @@ def last_evidence(path, raw_target, request_id=None, since=None, limit=400):
         timestamp = _parse_timestamp(record.get("timestamp"))
         if request_id:
             if record_id == request_id:
-                if timestamp is None:
-                    return None, _evidence_meta("INVALID_EVIDENCE", "request_id", False, request_id)
-                return record, _evidence_meta("FRESH", "request_id", True, request_id, record)
+                if timestamp is None or timestamp > time.time() + 5:
+                    return None, _evidence_meta("INVALID_EVIDENCE", "request_id", False,
+                                                request_id, source=source)
+                if since is not None and timestamp < since - 2:
+                    return None, _evidence_meta("STALE_EVIDENCE", "request_id", True,
+                                                request_id, record, source)
+                return record, _evidence_meta("FRESH", "request_id", True, request_id,
+                                              record, source)
             if record_id is not None:
                 stale = True
                 continue
             # Legacy record without a request id: only accept a fresh timestamp, never an old one.
             if since is not None:
-                if timestamp is None:
+                if timestamp is None or timestamp > time.time() + 5:
                     invalid = True
                     continue
                 if timestamp >= since - 2:
-                    return record, _evidence_meta("FRESH", "timestamp", True, request_id, record)
+                    return record, _evidence_meta("FRESH", "timestamp", True, request_id,
+                                                  record, source)
             stale = True
             continue
-        if timestamp is None:
+        if timestamp is None or timestamp > time.time() + 5:
             invalid = True
             continue
         if since is not None and timestamp < since - 2:
             stale = True
             continue
-        return record, _evidence_meta("FRESH", "timestamp", True, None, record)
+        return record, _evidence_meta("FRESH", "timestamp", True, None, record, source)
     status = "INVALID_EVIDENCE" if invalid else "STALE_EVIDENCE" if stale else "NO_EVIDENCE"
-    return None, _evidence_meta(status, "none", False, request_id)
+    return None, _evidence_meta(status, "none", False, request_id, source=source)
 
 
 def _audit_record(entry):
@@ -471,27 +493,48 @@ def _audit_record(entry):
 def last_audit_entry(path, uri, request_id=None, since=None):
     """Return (audit, meta); exact URI match wins over substring, and a request id
     never falls back to another transaction's evidence (F-02/F-08)."""
+    source = _evidence_source(path)
+    if since is None:
+        return None, _evidence_meta("NO_EVIDENCE", "none", False, request_id, source=source)
     if not Path(path).is_file():
-        return None, _evidence_meta("NO_EVIDENCE", "none", False, request_id)
+        return None, _evidence_meta("NO_EVIDENCE", "none", False, request_id, source=source)
     records = [_audit_record(entry) for entry in reversed(tail_json_lines(path, limit=300))]
     if request_id:
         for record in records:
             if record["request_id"] != request_id:
                 continue
             if record["uri"] != uri:
-                return None, _evidence_meta("INVALID_EVIDENCE", "request_id", False, request_id)
-            return record, _evidence_meta("FRESH", "request_id", bool(record["timestamp"]),
-                                          request_id, record)
+                return None, _evidence_meta("INVALID_EVIDENCE", "request_id", False,
+                                            request_id, source=source)
+            timestamp = _parse_timestamp(record["timestamp"])
+            if timestamp is None or timestamp > time.time() + 5:
+                return None, _evidence_meta("INVALID_EVIDENCE", "request_id", False,
+                                            request_id, source=source)
+            if since is not None and timestamp < since - 2:
+                return None, _evidence_meta("STALE_EVIDENCE", "request_id", True,
+                                            request_id, record, source)
+            return record, _evidence_meta("FRESH", "request_id", True, request_id,
+                                          record, source)
         return None, _evidence_meta("STALE_EVIDENCE" if records else "NO_EVIDENCE",
-                                    "none", False, request_id)
+                                    "none", False, request_id, source=source)
     for record in records:
         if record["uri"] == uri:
-            return record, _evidence_meta("FRESH", "uri", bool(record["timestamp"]), None, record)
+            timestamp = _parse_timestamp(record["timestamp"])
+            if timestamp is None:
+                continue
+            if since is not None and timestamp < since - 2:
+                continue
+            return record, _evidence_meta("FRESH", "uri", True, None, record, source)
     for record in records:
         if uri and uri in (record["uri"] or ""):
-            return record, _evidence_meta("FRESH", "uri", bool(record["timestamp"]), None, record)
+            timestamp = _parse_timestamp(record["timestamp"])
+            if timestamp is None:
+                continue
+            if since is not None and timestamp < since - 2:
+                continue
+            return record, _evidence_meta("FRESH", "uri", True, None, record, source)
     return None, _evidence_meta("STALE_EVIDENCE" if records else "NO_EVIDENCE",
-                                "none", False, request_id)
+                                "none", False, request_id, source=source)
 
 
 def evidence_with_retry(finder, *args, attempts=5, delay=0.1, **kwargs):
@@ -576,7 +619,8 @@ def classify(request, crs, ml, app_result):
 
     def fresh(name):
         meta = evidence[name]
-        return meta.get("status") == "FRESH" and meta.get("correlation") == "request_id"
+        return meta.get("status") == "FRESH" and meta.get("correlation") == "request_id" \
+            and meta.get("timestamp_valid") is True and bool(meta.get("source"))
 
     crs_evidence_ok = (not crs_ran) or crs_state == "BLOCK" or fresh("crs")
     ml_evidence_ok = (not ml_ran) or ml_state == "BLOCK" or fresh("ml")

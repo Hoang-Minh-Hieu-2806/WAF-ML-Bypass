@@ -12,4 +12,4 @@ def pytest_configure(config):
     if not config.option.basetemp:
         base = tempfile.mkdtemp(prefix="pytest-demo-")
         config.option.basetemp = base
-        config.add_cleanup(lambda: shutil.rmtree(base, ignore_errors=True))
+        config.add_cleanup(lambda: shutil.rmtree(base))
