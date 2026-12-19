@@ -4,13 +4,13 @@ Mục tiêu: cho thầy thấy hệ thống chạy thật, không phải chỉ s
 
 ## Demo bằng Demo Console (khuyến nghị)
 
-Giao diện web bấm nút, có Journey / X-ray / Replay / Matrix / Explainer:
+Giao diện web bấm nút, có Overview / Journey / Compare / X-ray / Replay / Matrix / Explainer / Presenter:
 
 ```powershell
 python -m uvicorn server:app --app-dir demo-console --host 127.0.0.1 --port 8090
 ```
 
-Mở **http://127.0.0.1:8090**, dùng tab **Presenter** (phím ← →) theo kịch bản 6 bước:
+Mở **http://127.0.0.1:8090**, bấm thẻ Overview hoặc dùng tab **Presenter** (phím ← →, chấm 1-6, speaker notes) theo kịch bản 6 bước:
 benign → SQLi bị chặn → `hpp-mal-004` lọt CRS (true_bypass) → cùng payload bị ML chặn →
 X-ray parser → ma trận PL/hybrid. Chi tiết và giới hạn: [demo-console/README.md](../demo-console/README.md).
 
