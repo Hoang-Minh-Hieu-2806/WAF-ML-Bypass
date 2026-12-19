@@ -54,6 +54,9 @@ bước 1 chạy ngay (không cần bấm Tiếp).
 
 ## Tính năng
 
+- **Overview and projector UI:** six clickable scenario cards, shared Presenter runner, light/dark themes, responsive layouts, loading states, and a visual request pipeline.
+- **Glossary and Compare:** keyboard accessible evidence glossary; sequential CRS-only/Hybrid comparison, with explicit inconclusive state.
+- **Presenter notes:** six speaker notes and jump-to-step dots. The original six-step script remains the source of the narrative.
 - **Request Journey (P0-1):** chạy request thật qua Client → CRS → ML → App, hiện quyết định,
   HTTP status, rule ID/message, điểm ML 3 lớp, app effect (row IDs so reference), và đúng
   4 khái niệm `detected` / `blocked` / `true_bypass` / `pass_without_effect`.
@@ -76,7 +79,7 @@ bước 1 chạy ngay (không cần bấm Tiếp).
 
 ## Latest manual verification (2026-12-19, LIVE v1.16 + CRS PL1)
 
-- `pytest demo-console`: **62 passed** (58 server tests + 4 browser smoke tests Playwright, tự skip
+- `pytest demo-console`: **68 passed** (58 server tests + 10 browser smoke tests Playwright, tự skip
   browser test nếu máy không có Chromium).
 - `ruff check demo-console`, `node --check demo-console/static/app.js` và
   `docker compose -f docker-compose.yml -f docker-compose.demo.yml config --quiet` đều pass;
