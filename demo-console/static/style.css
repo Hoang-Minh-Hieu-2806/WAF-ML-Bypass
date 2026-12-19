@@ -191,3 +191,10 @@ code, .request-line { font-family: Consolas, "SFMono-Regular", monospace; }
 .glossary-head { display: flex; justify-content: space-between; align-items: center; }
 .glossary-row { border-top: 1px solid var(--line); padding: 10px 0; }
 .glossary-row p { margin: 3px 0; }
+
+.compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.compare-grid > * { min-width: 0; }
+.compare-grid .pipeline-shell { padding: 8px; }
+.compare-grid .pipeline-shell svg { min-width: 470px; }
+#compare-summary { padding: 10px 14px; border-left: 4px solid var(--accent); background: var(--surface); }
+@media (max-width: 900px) { .compare-grid { grid-template-columns: 1fr; } }

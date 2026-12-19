@@ -260,6 +260,32 @@ function fillFromPreset(select, pathId = "journey-path", queryId = "journey-quer
   $(queryId).value = paramsToQuery(preset.params);
 }
 
+let compareBusy = false;
+async function runCompare() {
+  const caseId = $("journey-preset").value;
+  if (!presets.some((p) => p.case_id === caseId) || compareBusy) return;
+  compareBusy = true;
+  const button = $("journey-compare"); button.disabled = true;
+  $("compare-panel").hidden = false;
+  $("compare-summary").textContent = "Loading two correlated requests...";
+  try {
+    const crs = await api("/api/journey", {case_id: caseId, mode: "crs"});
+    const hybrid = await api("/api/journey", {case_id: caseId, mode: "hybrid"});
+    if ($("journey-preset").value !== caseId) { $("compare-panel").hidden = true; return; }
+    renderPipeline(crs, $("compare-crs"));
+    renderPipeline(hybrid, $("compare-hybrid"));
+    $("compare-crs-verdict").innerHTML = verdictCard(crs.classification);
+    $("compare-hybrid-verdict").innerHTML = verdictCard(hybrid.classification);
+    enhanceTerms($("compare-crs-verdict")); enhanceTerms($("compare-hybrid-verdict"));
+    const a = crs.classification.verdict, b = hybrid.classification.verdict;
+    $("compare-summary").textContent = a === "inconclusive" || b === "inconclusive"
+      ? `Insufficient evidence to compare: CRS-only ${a}, Hybrid ${b}.`
+      : `Observed verdicts: CRS-only ${a}; Hybrid ${b}.`;
+  } finally {
+    compareBusy = false; button.disabled = false;
+  }
+}
+
 async function runXray() {
   const data = await api("/api/xray", {param: $("xray-param").value, value: $("xray-value").value,
     duplicate_value: $("xray-duplicate").value});
@@ -403,6 +429,7 @@ let presenterIndex = 0;
 function prepareStep(step) {
   if (step.preset) {
     $("journey-preset").value = step.preset;
+    $("journey-compare").hidden = false;
     if (step.mode) $("journey-mode").value = step.mode;
     fillFromPreset($("journey-preset"));
   }
@@ -500,6 +527,7 @@ async function boot() {
   fillFromPreset($("matrix-preset"), "matrix-path", "matrix-query");
   $("journey-preset").addEventListener("change", (event) => {
     fillFromPreset($("journey-preset"));
+    $("journey-compare").hidden = event.target.value === "custom";
     if (event.target.value === "custom") $("journey-query").focus();
   });
   $("matrix-preset").addEventListener("change", (event) => {
@@ -507,8 +535,9 @@ async function boot() {
     if (event.target.value === "custom") $("matrix-query").focus();
   });
   $("journey-run").addEventListener("click", () => guard(runJourney, $("journey-preset").value));
+  $("journey-compare").addEventListener("click", () => guard(runCompare));
   for (const id of ["journey-path", "journey-query"])
-    $(id).addEventListener("input", () => { $("journey-preset").value = "custom"; });
+    $(id).addEventListener("input", () => { $("journey-preset").value = "custom"; $("journey-compare").hidden = true; });
   for (const id of ["matrix-path", "matrix-query"])
     $(id).addEventListener("input", () => { $("matrix-preset").value = "custom"; });
   $("xray-run").addEventListener("click", () => guard(runXray));

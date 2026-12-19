@@ -48,6 +48,7 @@
       </label>
       <label class="grow">Path <input id="journey-path" value="/product"></label>
       <label class="grow">Query <input id="journey-query" value="id=1+1&id=1"></label>
+      <button id="journey-compare" type="button">Compare CRS / Hybrid</button>
       <button id="journey-run">Gửi request</button>
     </div>
     <p class="muted">Chọn preset để điền sẵn Path/Query, hoặc sửa Path/Query (sẽ tự chuyển sang Tuỳ chỉnh) rồi Gửi.
@@ -64,6 +65,7 @@
     <div id="journey-pipeline" class="pipeline-shell" role="group" aria-label="Request pipeline"></div>
     <div id="journey-stages" class="stages"></div>
     <div id="journey-verdict" aria-live="polite"></div>
+    <section id="compare-panel" hidden aria-label="CRS-only and Hybrid comparison"><h2>Same request, two paths</h2><div id="compare-summary" aria-live="polite"></div><div class="compare-grid"><article class="card"><h3>CRS-only</h3><div id="compare-crs"></div><div id="compare-crs-verdict"></div></article><article class="card"><h3>Hybrid</h3><div id="compare-hybrid"></div><div id="compare-hybrid-verdict"></div></article></div></section>
   </section>
 
   <!-- X-ray -->

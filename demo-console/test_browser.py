@@ -228,3 +228,25 @@ def test_glossary_keys_and_keyboard_close(page, base_url):
     page.keyboard.press("Escape")
     assert page.locator("#glossary-panel").evaluate("el => el.open") is False
     assert page.evaluate("document.activeElement.id") == "glossary-open"
+
+
+def test_compare_two_pipelines_and_inconclusive_path(page, base_url):
+    calls = []
+    def respond(route):
+        body = json.loads(route.request.post_data)
+        calls.append(body["mode"])
+        payload = journey_payload()
+        if body["mode"] == "hybrid":
+            payload["classification"].update(verdict="inconclusive", label="inconclusive",
+                                              pass_without_effect=False, reasons=["ML unavailable"])
+        route.fulfill(status=200, content_type="application/json", body=json.dumps(payload))
+    page.route("**/api/journey", respond)
+    page.goto(base_url)
+    page.click("#tab-btn-journey")
+    with page.expect_response(lambda response: "/api/journey" in response.url):
+        page.click("#journey-compare")
+    page.wait_for_selector("#compare-hybrid .pipeline-node")
+    assert calls[-2:] == ["crs", "hybrid"]
+    assert page.locator("#compare-crs .pipeline-node").count() == 5
+    assert page.locator("#compare-hybrid .tone-allow").count() == 0
+    assert "Insufficient evidence" in page.inner_text("#compare-summary")
