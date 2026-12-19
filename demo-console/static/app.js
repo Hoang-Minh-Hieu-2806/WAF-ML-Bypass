@@ -99,7 +99,7 @@ function stageCard(stage, classification) {
 }
 
 function verdictCard(c) {
-  const tone = c.verdict === "inconclusive" ? "pwe" : c.label === "true_bypass" ? "bypass" :
+  const tone = c.verdict === "inconclusive" ? "inconclusive" : c.label === "true_bypass" ? "bypass" :
     c.blocked ? "block" : c.label === "benign_blocked" ? "block" :
     c.pass_without_effect ? "pwe" : "allow";
   const chip = (on, cls, text) => `<span class="chip ${cls} ${on ? "" : "off"}">${text}: ${on ? "có" : "không"}</span>`;
@@ -284,6 +284,36 @@ const presenterSteps = [
 ];
 let presenterIndex = 0;
 
+function prepareStep(step) {
+  if (step.preset) {
+    $("journey-preset").value = step.preset;
+    if (step.mode) $("journey-mode").value = step.mode;
+    fillFromPreset($("journey-preset"));
+  }
+  if (step.matrix) {
+    $("matrix-preset").value = step.matrix;
+    fillFromPreset($("matrix-preset"), "matrix-path", "matrix-query");
+  }
+}
+
+async function executeStep(step) {
+  prepareStep(step);
+  if (step.tab === "journey") await runJourney(step.preset);
+  else if (step.tab === "xray") await runXray();
+  else if (step.tab === "matrix") await runMatrix();
+}
+
+let overviewRun = 0;
+async function openOverviewStep(index) {
+  const step = presenterSteps[index];
+  if (!step) return;
+  const run = ++overviewRun;
+  presenterIndex = index;
+  showTab(step.tab);
+  await executeStep(step);
+  if (run !== overviewRun) return;
+}
+
 function renderPresenter() {
   const step = presenterSteps[presenterIndex];
   $("present-step").textContent = `Bước ${presenterIndex + 1}/${presenterSteps.length}`;
@@ -298,19 +328,11 @@ async function goPresenter(delta) {
   const step = presenterSteps[presenterIndex];
   const run = ++presenterRun;  // bấm nhanh sẽ có nhiều lượt chồng nhau: chỉ lượt mới nhất được ghi DOM
   renderPresenter();
-  if (step.preset) {
-    $("journey-preset").value = step.preset;
-    if (step.mode) $("journey-mode").value = step.mode;
-    fillFromPreset($("journey-preset"));
-  }
-  if (step.matrix) {
-    $("matrix-preset").value = step.matrix;
-    fillFromPreset($("matrix-preset"), "matrix-path", "matrix-query");
-  }
   $("present-live").innerHTML = '<p class="muted">Đang chạy…</p>';
   $("present-live").setAttribute("aria-busy", "true");
   let html = "";
   try {
+    await executeStep(step);
     if (step.tab === "journey") {
       await runJourney(step.preset);
       html = `<div class="request-line">${esc($("journey-line").textContent)}</div>` +
@@ -339,6 +361,9 @@ async function loadStatus() {
   $("mode-badge").className = "badge " + status.mode.toLowerCase();
   $("model-version").textContent = status.model_version || "?";
   $("crs-pl").textContent = status.crs_pl;
+  $("overview-mode").textContent = status.mode;
+  $("overview-model").textContent = status.model_version || "?";
+  $("overview-pl").textContent = status.crs_pl;
 }
 
 async function boot() {
@@ -376,6 +401,8 @@ async function boot() {
   $("adv-load").addEventListener("click", () => guard(runAdversarial));
   $("present-prev").addEventListener("click", () => goPresenter(-1));
   $("present-next").addEventListener("click", () => goPresenter(1));
+  document.querySelectorAll(".overview-card").forEach((card) =>
+    card.addEventListener("click", () => guard(openOverviewStep, Number(card.dataset.step))));
   document.addEventListener("keydown", (event) => {
     if (!$("tab-presenter").classList.contains("active")) return;
     if (event.key === "ArrowRight") goPresenter(1);

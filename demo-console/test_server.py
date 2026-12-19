@@ -81,10 +81,10 @@ def test_status_probes_each_upstream_once(monkeypatch):
 
 def test_audit_lookup_prefers_exact_uri_match(tmp_path):
     audit = tmp_path / "audit.log"
-    shorter = {"transaction": {"time_stamp": NOW,
+    shorter = {"transaction": {"time_stamp": datetime.now(UTC).isoformat(),
                                 "request": {"uri": "/product?id=1"},
                                "messages": [{"details": {"ruleId": 100}}]}}
-    longer = {"transaction": {"time_stamp": NOW,
+    longer = {"transaction": {"time_stamp": datetime.now(UTC).isoformat(),
                                "request": {"uri": "/product?id=1&id=2"},
                               "messages": [{"details": {"ruleId": 200}}]}}
     audit.write_text("\n".join(json.dumps(entry) for entry in (longer, shorter)), encoding="utf-8")
@@ -97,7 +97,7 @@ def test_audit_lookup_requires_matching_request_id(tmp_path):
     audit = tmp_path / "audit.log"
     entry = {"transaction": {
         "request": {"uri": "/product?id=1", "headers": {"X-Lab-Request-Id": "r1"}},
-        "messages": [{"details": {"ruleId": 100}}], "time_stamp": NOW}}
+        "messages": [{"details": {"ruleId": 100}}], "time_stamp": datetime.now(UTC).isoformat()}}
     audit.write_text(json.dumps(entry), encoding="utf-8")
     since = time.time() - 30
     record, meta = server.last_audit_entry(audit, "/product?id=1", request_id="r1", since=since)

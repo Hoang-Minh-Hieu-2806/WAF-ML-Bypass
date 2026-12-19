@@ -19,7 +19,8 @@
   </div>
   <h1>T03 Demo Console</h1>
   <nav id="tabs" role="tablist" aria-label="Demo console sections">
-    <button id="tab-btn-journey" role="tab" aria-selected="true" aria-controls="tab-journey" data-tab="journey" class="active">Request Journey</button>
+    <button id="tab-btn-overview" role="tab" aria-selected="true" aria-controls="tab-overview" data-tab="overview" class="active">Overview</button>
+    <button id="tab-btn-journey" role="tab" aria-selected="false" aria-controls="tab-journey" data-tab="journey">Request Journey</button>
     <button id="tab-btn-xray" role="tab" aria-selected="false" aria-controls="tab-xray" data-tab="xray">Parser X-ray</button>
     <button id="tab-btn-replay" role="tab" aria-selected="false" aria-controls="tab-replay" data-tab="replay">Replay</button>
     <button id="tab-btn-matrix" role="tab" aria-selected="false" aria-controls="tab-matrix" data-tab="matrix">Ma trận so sánh</button>
@@ -31,8 +32,9 @@
 </header>
 
 <main>
+<section id="tab-overview" class="tab active" role="tabpanel" aria-labelledby="tab-btn-overview"><div class="overview-intro"><p class="eyebrow">T03 / WAF LAB</p><h2>Six steps through the request</h2><p>Choose a card to run the corresponding live demonstration.</p><div class="overview-stats"><span id="overview-mode">...</span><span>Model <code id="overview-model">...</code></span><span>CRS PL <code id="overview-pl">...</code></span></div></div><div class="overview-grid"><button type="button" class="overview-card" data-step="0"><span class="step-num">01</span><strong>Benign passes</strong><span>Hybrid: no attack effect</span></button><button type="button" class="overview-card" data-step="1"><span class="step-num">02</span><strong>SQLi blocked</strong><span>Signature detection</span></button><button type="button" class="overview-card" data-step="2"><span class="step-num">03</span><strong>CRS blind spot</strong><span>Observed database effect</span></button><button type="button" class="overview-card" data-step="3"><span class="step-num">04</span><strong>Hybrid blocks</strong><span>ML second layer</span></button><button type="button" class="overview-card" data-step="4"><span class="step-num">05</span><strong>Parser X-ray</strong><span>Compare input and SQL</span></button><button type="button" class="overview-card" data-step="5"><span class="step-num">06</span><strong>PL matrix</strong><span>CRS and ML across levels</span></button></div></section>
   <!-- Journey -->
-  <section id="tab-journey" class="tab active" role="tabpanel" aria-labelledby="tab-btn-journey">
+  <section id="tab-journey" class="tab" role="tabpanel" aria-labelledby="tab-btn-journey">
     <div class="controls">
       <label>Preset <select id="journey-preset"></select></label>
       <label>Mode

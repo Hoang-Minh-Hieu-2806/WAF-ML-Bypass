@@ -129,6 +129,7 @@ def test_blocked_request_marks_direct_app_effect_hypothetical(page, base_url):
     page.route("**/api/journey", lambda route: route.fulfill(
         status=200, content_type="application/json", body=json.dumps(journey_payload(blocked=True))))
     page.goto(base_url)
+    page.click("#tab-btn-journey")
     page.wait_for_selector("#journey-verdict .verdict.block")
     assert "CHỈ LÀ GIẢ THUYẾT" in page.inner_text("#journey-stages [data-stage='app']")
 
@@ -183,3 +184,15 @@ def test_adversarial_chart_has_legend_and_non_colour_encoding(page, base_url):
     dashes = page.eval_on_selector_all("#adv-chart polyline",
                                        "els => els.map(el => el.getAttribute('stroke-dasharray'))")
     assert dashes == ["", "7 4", "2 3"]
+
+
+def test_overview_cards_open_and_run_step(page, base_url):
+    page.route("**/api/journey", lambda route: route.fulfill(
+        status=200, content_type="application/json", body=json.dumps(journey_payload())))
+    page.goto(base_url)
+    assert page.locator(".overview-card").count() == 6
+    with page.expect_request("**/api/journey"):
+        page.click('.overview-card[data-step="0"]')
+    page.wait_for_selector("#journey-verdict .verdict.pwe")
+    assert page.get_attribute("#tab-btn-journey", "aria-selected") == "true"
+    assert page.input_value("#journey-preset") == "hpp-ben-001"
