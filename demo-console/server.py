@@ -48,6 +48,14 @@ LOCKED_RUNS = {
               "sha256": "a142fb3b90d6ef47c822ed295155bfd48e778a089acded0876fe5c92d429a561",
               "sha256_lf": "15b4ecc83c002be7fa61b0c17412ddaff88f5581c77762877e3884b00105ec6d",
               "mode": "CRS -> ML hybrid"},
+    "V1.16 RUN-A": {"path": "evidence/v1.16-37case-20261220/run-a/results.json",
+                    "sha256": "60ca08a7299f55acfd74da893d3e6cf9a58e4c0febab8da08a20f12a1f856bc5",
+                    "sha256_lf": "60ca08a7299f55acfd74da893d3e6cf9a58e4c0febab8da08a20f12a1f856bc5",
+                    "mode": "v1.16 CRS direct + standalone ML probe"},
+    "V1.16 RUN-B": {"path": "evidence/v1.16-37case-20261220/run-b/results.json",
+                    "sha256": "eaaae9fef2a877c97ce372426a3491251591f043badfd5976e8058a17aec0dde",
+                    "sha256_lf": "eaaae9fef2a877c97ce372426a3491251591f043badfd5976e8058a17aec0dde",
+                    "mode": "v1.16 CRS -> ML hybrid"},
 }
 ADVERSARIAL_RUN = ROOT / "results/raw/wafamole-ml/20261208T040252Z-f40398a1/results.json"
 VIETNAMESE_PAIRS = ROOT / "waf-crs/vietnamese-search.json"

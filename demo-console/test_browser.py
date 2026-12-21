@@ -114,7 +114,7 @@ def test_presenter_first_step_runs_and_tabs_expose_aria(page, base_url):
     page.click("#tab-btn-presenter")
     page.wait_for_selector("#present-live .verdict")
 
-    assert page.inner_text("#present-step") == "Bước 1/6"
+    assert page.inner_text("#present-step") == "Bước 1/9"
     assert "1. Benign" in page.inner_text("#present-title")
     assert "pass_without_effect" in page.inner_text("#present-live")
     assert page.get_attribute("#tab-btn-presenter", "aria-selected") == "true"
@@ -153,7 +153,7 @@ def test_matrix_fallback_and_technique_filter_auto_load(page, base_url):
     page.wait_for_selector("#matrix-to-replay")
     with page.expect_request("**/api/replay?**") as first:
         page.click("#matrix-to-replay")
-    assert "run=RUN-A" in first.value.url
+    assert "run=V1.16%20RUN-A" in first.value.url
     assert page.get_attribute("#tab-btn-replay", "aria-selected") == "true"
     page.wait_for_function("document.querySelectorAll('#replay-tech option').length > 1")
 
@@ -258,11 +258,11 @@ def test_presenter_notes_dots_and_rapid_step_changes(page, base_url):
     page.goto(base_url)
     page.click("#tab-btn-presenter")
     page.wait_for_selector("#present-live .verdict")
-    assert page.locator("#present-dots button").count() == 6
+    assert page.locator("#present-dots button").count() == 9
     assert page.inner_text("#present-note").strip()
     page.locator("#present-dots button").nth(2).click()
     page.locator("#present-dots button").nth(3).click()
-    page.wait_for_function("document.querySelector('#present-step').textContent.includes('4/6')")
+    page.wait_for_function("document.querySelector('#present-step').textContent.includes('4/9')")
     assert page.locator('#present-dots button[aria-current="step"]').count() == 1
     assert page.locator('#present-dots button[aria-current="step"]').inner_text() == "4"
     page.wait_for_selector("#present-live .verdict")

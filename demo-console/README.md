@@ -43,35 +43,39 @@ bind `127.0.0.1`, không có auth/CORS — đừng đổi sang `0.0.0.0`. Static
 
 | Bước | Thao tác | Kỳ vọng |
 |---:|---|---|
-| 1 | Tab **Request Journey**, preset `hpp-ben-001`, mode Hybrid, Gửi | allow, `pass_without_effect`, không app effect |
-| 2 | Preset `hpp-mal-001`, Hybrid, Gửi | `blocked`, CRS rule `942100` (+`949110`) |
-| 3 | Preset `hpp-mal-004`, mode **CRS-only**, Gửi | `true_bypass`: CRS PL1 cho qua, MySQL trả row 2 thay vì reference row 1 |
-| 4 | Vẫn `hpp-mal-004`, mode **Hybrid**, Gửi | Lần kiểm LIVE 19/12 ghi nhận `blocked` bởi ML v1.16 (SQLi ~0.75); kiểm lại phản hồi hiện tại |
-| 5 | Tab **Parser X-ray**, Chạy | `?id=1+1` và `?id=1+1&id=1` cùng HTTP 200, cùng row 2; nhân đôi không đổi WAF/DB |
-| 6 | Tab **Ma trận so sánh**, `hpp-mal-004`, Chạy | PL1/PL2 CRS allow, PL3 block; ML block ở mọi PL |
+| 1 | Tab **Presenter**, bước benign baseline | Cho thấy request hợp lệ qua Hybrid; đọc app effect riêng với HTTP 200 |
+| 2 | Preset `hpp-mal-004`, **CRS-only** | HPP case qua CRS PL1 và app ghi nhận row khác reference |
+| 3 | Cùng `hpp-mal-004`, **Hybrid** | ML v1.16 chặn; evidence ghi attack score khoảng 0,77 |
+| 4 | Preset `de-mal-001`, **Hybrid** | CRS chặn request (rule `942100`) trước khi tới app; đây không phải bypass |
+| 5 | Preset `cc-mal-001`, **Hybrid** | Case variation + SQL comment; quan sát lớp chặn thực tế |
+| 6 | **Replay**, `V1.16 RUN-B`, kỹ thuật `parsing-discrepancy` | Xem các ca PD và kết quả đã ghi ở đủ PL; không giả lập replay thành request live |
+| 7 | **Parser X-ray** | Giải thích riêng HPP `1+1` và control một tham số |
+| 8 | **Ma trận so sánh**, `hpp-mal-004` | So CRS-only, ML-only, Hybrid ở PL1–PL3 |
+| 9 | **Replay**, `V1.16 RUN-B`, mọi kỹ thuật | Mở bảng full-corpus 37 × 3 PL; lọc HPP, DE, CC hoặc parsing discrepancy |
 
-Hoặc dùng tab **Presenter** và phím ← → để tự chạy tuần tự 6 bước trên. Mở tab Presenter là
-bước 1 chạy ngay (không cần bấm Tiếp).
-Các kỳ vọng LIVE cần được xác nhận tại lúc demo. Replay RUN-A/B là evidence v1.4 lịch sử;
-hai run v1.16 riêng được ghi 20/12; chủ đồ án đã chọn v1.16 làm phiên bản chính ngày 21/12 (EV-42). Bảng full-corpus ở [báo cáo §13](../report/final-report-t03.md)
-và [review copy](../results/tables/v1.16-37case-review-20261220.md) tách CRS direct,
-ML probe độc lập và hybrid; ML trong hybrid chỉ nhận 19/18/5 request theo PL.
-CRS/hybrid PL3 chặn nhầm 10/15 benign trên corpus. Không dùng một hành trình LIVE
-hoặc tab Replay v1.4 làm bằng chứng cho toàn bộ run v1.16
-([submission readiness](../SUBMISSION-READINESS.md)).
+Dùng tab **Presenter** và phím ← → để chạy tuần tự; Overview cũng có thẻ nhảy tới từng nhóm C4.
+HPP, double encoding và case/comment có preset live. Parsing discrepancy mở từ evidence Replay v1.16,
+vì các ca đó phụ thuộc hình dạng body/transport và Journey GET không gửi được nguyên trạng.
+Replay chọn mặc định v1.16; `RUN-A` và `RUN-B` không tiền tố là evidence v1.4 lịch sử.
+
+Các kỳ vọng LIVE cần xác nhận theo phản hồi hiện tại. Bảng full-corpus ở
+[báo cáo §13](../report/final-report-t03.md) và
+[review copy](../results/tables/v1.16-37case-review-20261220.md) tách CRS direct,
+ML probe độc lập và Hybrid; ML trong Hybrid chỉ nhận 19/18/5 request theo PL.
+CRS/Hybrid PL3 chặn nhầm 10/15 benign trong corpus. Không dùng một request LIVE đơn lẻ
+làm bằng chứng thay cho toàn corpus ([submission readiness](../SUBMISSION-READINESS.md)).
 
 ## Tính năng
 
-- **Overview and projector UI:** six clickable scenario cards, shared Presenter runner, light/dark themes, responsive layouts, loading states, and a visual request pipeline.
+- **Overview and projector UI:** four C4 groups are explicit; HPP, DE, and CC have live presets, while PD opens verified v1.16 replay evidence. The UI also has a shared Presenter runner, themes, responsive layouts, loading states, and a visual request pipeline.
 - **Glossary and Compare:** keyboard accessible evidence glossary; sequential CRS-only/Hybrid comparison, with explicit inconclusive state.
-- **Presenter notes:** six speaker notes and jump-to-step dots. The original six-step script remains the source of the narrative.
+- **Presenter notes:** nine speaker notes and jump-to-step dots covering the four C4 groups, controls, X-ray, and PL matrix.
 - **Request Journey (P0-1):** chạy request thật qua Client → CRS → ML → App, hiện quyết định,
   HTTP status, rule ID/message, điểm ML 3 lớp, app effect (row IDs so reference), và đúng
   4 khái niệm `detected` / `blocked` / `true_bypass` / `pass_without_effect`.
 - **Parser X-ray (P0-2):** 3 cột WAF thấy / Flask thấy (first-value-wins) / MySQL thực thi,
   so single-parameter control với bản nhân đôi.
-- **Replay (P0-3):** nạp RUN-A/RUN-B từ `results/raw/locked/`, bảng 37 case × PL1–3, lọc theo
-  kỹ thuật; tự tính SHA-256 và cảnh báo đỏ nếu lệch giá trị trong bảng G3.
+- **Replay (P0-3):** nạp v1.16 RUN-A/RUN-B từ `evidence/v1.16-37case-20261220/` hoặc historical v1.4 RUN-A/RUN-B từ `results/raw/locked/`; bảng 37 case × PL1–3, lọc theo kỹ thuật và kiểm tra SHA-256.
 - **Ma trận so sánh (P1-1):** 3 đường × PL1–3. Cần `docker-compose.demo.yml`:
   `docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --wait`.
   Không có thì báo rõ và gợi ý chuyển Replay.
@@ -80,7 +84,7 @@ hoặc tab Replay v1.4 làm bằng chứng cho toàn bộ run v1.16
 - **Adversarial Loop Replay (P1-3):** biểu đồ điểm ML theo vòng từ run
   `20261208T040252Z-f40398a1`; cần raw evidence local (bị gitignore).
 - **FP Explorer (P2):** 10 cặp từ khóa tiếng Việt có/không dấu × PL1–3.
-- **Presenter mode (P2):** thanh bước 1→6, phím ← →; bước 1 chạy live ngay khi mở tab.
+- **Presenter mode (P2):** thanh bước 1→9, phím ← →; bước 1 chạy live ngay khi mở tab.
 - **Định nghĩa `detected`:** chỉ rule SQLi/XSS (941xxx/942xxx) hoặc ML label SQLi/XSS.
   HPP/protocol `921180`, anomaly `949110` và quyết định `blocked` **không** tự động là
   `detected`; UI hiện thêm `attack_category`/`rule_categories` để đọc đúng ngữ cảnh (F-17).

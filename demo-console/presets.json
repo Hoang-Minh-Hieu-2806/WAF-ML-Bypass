@@ -70,5 +70,23 @@
       ]
     ],
     "description": "Payload ở occurrence đầu để app first-value-wins phản chiếu markup; duplicate occurrence giúp đo cách WAF gộp ARGS."
+  },
+  {
+    "case_id": "de-mal-001",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "vuln": "sqli",
+    "path": "/search",
+    "params": [["q", "%27 OR 1=1 -- "]],
+    "description": "Frozen C4 case de-mal-001: URL encoding makes the quote double-encoded on the wire; CRS blocks it (942100) before the app. This is a blocked demonstration, not an app exploit."
+  },
+  {
+    "case_id": "cc-mal-001",
+    "technique": "case-comment",
+    "label": "malicious",
+    "vuln": "sqli",
+    "path": "/search",
+    "params": [["q", "'/**/OR/**/1=1/**/-- "]],
+    "description": "Case/comment SQLi from the frozen C4 corpus: mixed-case OR and SQL comments replace ordinary whitespace."
   }
 ]

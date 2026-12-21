@@ -10,9 +10,10 @@ Giao diện web bấm nút, có Overview / Journey / Compare / X-ray / Replay / 
 python -m uvicorn server:app --app-dir demo-console --host 127.0.0.1 --port 8090
 ```
 
-Mở **http://127.0.0.1:8090**, bấm thẻ Overview hoặc dùng tab **Presenter** (phím ← →, chấm 1-6, speaker notes) theo kịch bản 6 bước:
-benign → SQLi bị chặn → `hpp-mal-004` lọt CRS (true_bypass) → cùng payload bị ML chặn →
-X-ray parser → ma trận PL/hybrid. Chi tiết và giới hạn: [demo-console/README.md](../demo-console/README.md).
+Mở **http://127.0.0.1:8090**, bấm thẻ Overview hoặc dùng tab **Presenter** (phím ← →, speaker notes) để đi qua đủ bốn nhóm C4:
+HPP live → double encoding live → case/comment live → parsing discrepancy từ Replay evidence v1.16.
+Kịch bản còn có benign baseline, HPP CRS-only/Hybrid, Parser X-ray và ma trận PL. PD được trình bày từ replay
+vì các ca đó phụ thuộc body/transport; không giả lập chúng thành request GET live. Chi tiết: [demo-console/README.md](../demo-console/README.md).
 
 Script CLI dưới đây giữ làm phương án dự phòng.
 

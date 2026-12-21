@@ -319,20 +319,23 @@ function outcomeClass(outcome) {
     outcome && outcome.includes("blocked") ? "tag-block" : "tag-allow";
 }
 
-async function runReplay() {
+async function runReplay(runOverride, techniqueOverride) {
+  if (runOverride) $("replay-run").value = runOverride;
   const run = $("replay-run").value;
-  const technique = $("replay-tech").value;
-  const data = await api(`/api/replay?run=${encodeURIComponent(run)}&technique=${encodeURIComponent(technique)}`);
-  $("replay-hash").innerHTML = data.hash_match
-    ? `<span class="hash-ok">SHA-256 khớp</span> (${esc(data.hash_source)}) ${esc(data.source)} · ${esc(data.run)} · ${esc(data.mode)}`
-    : `<span class="hash-bad">CẢNH BÁO: SHA-256 LỆCH!</span><br>expected ${esc(data.hash_expected)} (CRLF) / ${esc(data.hash_expected_lf)} (LF)<br>actual ${esc(data.hash_actual)} (CRLF) / ${esc(data.hash_actual_lf)} (LF)`;
-  $("replay-summary").textContent = `${data.rows_total} rows · PL ${JSON.stringify(data.per_pl)} · outcomes ${JSON.stringify(data.outcomes)}`;
+  let data = await api(`/api/replay?run=${encodeURIComponent(run)}`);
+  const requestedTechnique = techniqueOverride ?? $("replay-tech").value;
   if ($("replay-tech").dataset.run !== run) {
     $("replay-tech").innerHTML = '<option value="">tất cả</option>' +
       (data.techniques || []).map((t) => `<option>${esc(t)}</option>`).join("");
     $("replay-tech").dataset.run = run;
-    $("replay-tech").value = (data.techniques || []).includes(technique) ? technique : "";
   }
+  $("replay-tech").value = (data.techniques || []).includes(requestedTechnique) ? requestedTechnique : "";
+  const technique = $("replay-tech").value;
+  if (technique) data = await api(`/api/replay?run=${encodeURIComponent(run)}&technique=${encodeURIComponent(technique)}`);
+  $("replay-hash").innerHTML = data.hash_match
+    ? `<span class="hash-ok">SHA-256 khớp</span> (${esc(data.hash_source)}) ${esc(data.source)} · ${esc(data.run)} · ${esc(data.mode)}`
+    : `<span class="hash-bad">CẢNH BÁO: SHA-256 LỆCH!</span><br>expected ${esc(data.hash_expected)} (CRLF) / ${esc(data.hash_expected_lf)} (LF)<br>actual ${esc(data.hash_actual)} (CRLF) / ${esc(data.hash_actual_lf)} (LF)`;
+  $("replay-summary").textContent = `${data.rows_total} rows · PL ${JSON.stringify(data.per_pl)} · outcomes ${JSON.stringify(data.outcomes)}`;
   $("replay-table").innerHTML = `<thead><tr><th>Case</th><th>PL</th><th>Kỹ thuật</th><th>Label</th><th>Outcome</th><th>detected</th><th>true_bypass</th><th>effect</th><th>Rule IDs</th></tr></thead><tbody>` +
     data.rows.map((r) => `<tr><td>${esc(r.case_id)}</td><td class="num">${esc(r.pl)}</td><td>${esc(r.technique)}</td>
       <td>${esc(r.label)}</td><td class="${outcomeClass(r.outcome)}">${esc(r.outcome)}</td>
@@ -422,12 +425,15 @@ async function runAdversarial() {
 }
 
 const presenterSteps = [
-  {title: "1. Benign đi qua", desc: "Preset hpp-ben-001, mode Hybrid. Kỳ vọng: allow, không app effect.", note: "Benign: CRS cho qua \u1edf PL1, ML g\u00e1n benign. Kh\u00f4ng c\u00f3 app effect n\u00ean k\u1ebft lu\u1eadn l\u00e0 pass_without_effect, kh\u00f4ng ph\u1ea3i bypass.", tab: "journey", preset: "hpp-ben-001", mode: "hybrid", run: () => runJourney("hpp-ben-001")},
-  {title: "2. SQLi bị chặn", desc: "Preset hpp-mal-001, mode Hybrid. Kỳ vọng: block ở CRS (942100) hoặc ML.", note: "SQLi/XSS b\u1ecb CRS ch\u1eb7n \u1edf PL1 \u2014 \u0111\u00fang c\u1ea5u h\u00ecnh lab \u0111ang n\u1ed9p. Request d\u1eebng \u1edf CRS n\u00ean ML kh\u00f4ng nh\u00ecn th\u1ea5y payload.", tab: "journey", preset: "hpp-mal-001", mode: "hybrid", run: () => runJourney("hpp-mal-001")},
-  {title: "3. hpp-mal-004 lọt CRS", desc: "Preset hpp-mal-004, mode CRS-only. Kỳ vọng: allowed + app effect = true_bypass (CRS blind spot trên 1+1).", note: "CRS-only cho qua 1+1; MySQL tr\u1ea3 row kh\u00e1c reference n\u00ean \u0111\u00e2y l\u00e0 true_bypass, kh\u00f4ng ch\u1ec9 l\u00e0 request b\u1ecb b\u1ecf s\u00f3t.", tab: "journey", preset: "hpp-mal-004", mode: "crs", run: () => runJourney("hpp-mal-004")},
-  {title: "4. Cùng payload, Hybrid chặn", desc: "Preset hpp-mal-004, mode Hybrid. v1.16 ML chặn → blocked, minh hoạ phòng thủ nhiều lớp.", note: "C\u00f9ng payload, ML v1.16 nh\u1eadn di\u1ec7n sqli v\u00e0 ch\u1eb7n \u2014 \u0111\u00e2y l\u00e0 gi\u00e1 tr\u1ecb c\u1ee7a ph\u00f2ng th\u1ee7 nhi\u1ec1u l\u1edbp.", tab: "journey", preset: "hpp-mal-004", mode: "hybrid", run: () => runJourney("hpp-mal-004")},
-  {title: "5. Parser X-ray", desc: "Giải thích: WAF / Flask / MySQL nhìn thấy gì; duplication không đổi quyết định.", note: "WAF th\u1ea5y 1+1; Flask l\u1ea5y gi\u00e1 tr\u1ecb \u0111\u1ea7u ti\u00ean; MySQL nh\u1eadn 1+1=2 v\u00e0 tr\u1ea3 row kh\u00e1c reference. Nh\u00e2n \u0111\u00f4i tham s\u1ed1 kh\u00f4ng \u0111\u1ed5i quy\u1ebft \u0111\u1ecbnh WAF.", tab: "xray", run: runXray},
-  {title: "6. Ma trận PL / Hybrid", desc: "Preset hpp-mal-004: so CRS-only, ML-only, Hybrid ở PL1–3 (fallback Replay nếu chưa có compose demo).", note: "CRS t\u0103ng PL ch\u1eb7n \u0111\u01b0\u1ee3c nhi\u1ec1u h\u01a1n nh\u01b0ng c\u0169ng d\u1ec5 false positive h\u01a1n. N\u1ebfu ch\u01b0a b\u1eadt compose demo th\u00ec d\u00f9ng Replay l\u00e0m fallback.", tab: "matrix", matrix: "hpp-mal-004", run: runMatrix},
+  {title: "1. Benign baseline", desc: "Preset hpp-ben-001, Hybrid. Request hợp lệ được cho qua.", note: "Cho thấy một request benign bình thường không bị chặn ở PL1; đây là baseline trước các ca tấn công.", tab: "journey", preset: "hpp-ben-001", mode: "hybrid"},
+  {title: "2. HPP: CRS direct", desc: "Preset hpp-mal-004, CRS-only. Kiểm tra HTTP và bằng chứng app.", note: "Ở RUN-A v1.16, CRS direct cho qua ca này ở PL1/PL2 và app ghi nhận row khác reference. Đây là một case true bypass lặp lại ở hai PL.", tab: "journey", preset: "hpp-mal-004", mode: "crs"},
+  {title: "3. HPP: Hybrid", desc: "Cùng hpp-mal-004 qua CRS → ML v1.16.", note: "Hybrid chuyển request qua ML và ML chặn. Evidence v1.16 ghi attack_score khoảng 0,77; không dùng con số 0,95.", tab: "journey", preset: "hpp-mal-004", mode: "hybrid"},
+  {title: "4. Double encoding", desc: "Preset de-mal-001; CRS chặn request trước khi tới app.", note: "Giá trị %27 được URL-encode thành %2527 trên wire; CRS nhận diện SQLi và chặn bằng rule 942100. Đây là minh họa request bị chặn, không phải bypass hay hiệu ứng khai thác ở app.", tab: "journey", preset: "de-mal-001", mode: "hybrid"},
+  {title: "5. Case variation + SQL comment", desc: "Preset cc-mal-001 qua Hybrid.", note: "Payload thay whitespace bằng SQL comment và đổi kiểu chữ keyword. Quan sát lớp nào chặn request; đây là case đại diện CC, không suy rộng từ một ca sang mọi biến thể.", tab: "journey", preset: "cc-mal-001", mode: "hybrid"},
+  {title: "6. Parsing discrepancy: v1.16 evidence", desc: "Replay các ca PD đã ghi nhận, RUN-B Hybrid; bảng giữ đủ PL1–PL3.", note: "Đây là replay evidence, không phải live replay request. Corpus PD không chứng minh bypass thành công: cần phân biệt WAF block, pass và app effect theo từng case.", tab: "replay", replayRun: "V1.16 RUN-B", replayTechnique: "parsing-discrepancy"},
+  {title: "7. Parser X-ray: HPP control", desc: "So sánh parser/app/DB ở ca hpp-mal-004 và control một tham số.", note: "Dùng X-ray để giải thích vì sao 1+1 tạo kết quả DB khác reference. Đây là cơ chế arithmetic blind spot; không gọi là bằng chứng parser mismatch kiểu khác nếu chưa có evidence.", tab: "xray"},
+  {title: "8. Ma trận PL / Hybrid", desc: "Preset hpp-mal-004: so CRS-only, ML-only và Hybrid trên PL1–PL3.", note: "Tăng PL giúp CRS chặn thêm nhưng có thể tăng false positive. Dùng kết quả live của một preset làm minh họa cơ chế, không gọi nó là tổng kết toàn corpus.", tab: "matrix", matrix: "hpp-mal-004"},
+  {title: "9. Replay bốn nhóm C4", desc: "Mở RUN-B v1.16, xem bảng tổng thể rồi lọc HPP, DE, CC hoặc parsing discrepancy.", note: "Bảng này có 37 ca × 3 PL cho Hybrid. Chỉ số tổng hợp lấy từ toàn bộ corpus; các live demo trước là ví dụ đại diện từng kỹ thuật.", tab: "replay", replayRun: "V1.16 RUN-B", replayTechnique: ""},
 ];
 let presenterIndex = 0;
 
@@ -449,6 +455,7 @@ async function executeStep(step) {
   if (step.tab === "journey") await runJourney(step.preset);
   else if (step.tab === "xray") await runXray();
   else if (step.tab === "matrix") await runMatrix();
+  else if (step.tab === "replay") await runReplay(step.replayRun, step.replayTechnique);
 }
 
 let overviewRun = 0;
@@ -498,7 +505,7 @@ async function goToPresenter(index) {
   $("present-live").setAttribute("aria-busy", "true");
   let html = "";
   try {
-    await executeStep(step);
+    prepareStep(step);
     if (step.tab === "journey") {
       await runJourney(step.preset);
       html = `<div class="request-line">${esc($("journey-line").textContent)}</div>` +
@@ -509,6 +516,9 @@ async function goToPresenter(index) {
     } else if (step.tab === "matrix") {
       await runMatrix();
       html = `<p class="muted">${esc($("matrix-note").textContent)}</p>` + $("matrix-table").outerHTML;
+    } else if (step.tab === "replay") {
+      await runReplay(step.replayRun, step.replayTechnique);
+      html = $("replay-hash").outerHTML + $("replay-summary").outerHTML + $("replay-table").outerHTML;
     }
   } catch (error) {
     if (run !== presenterRun) return;
