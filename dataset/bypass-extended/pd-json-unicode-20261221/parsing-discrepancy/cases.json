@@ -1,0 +1,42 @@
+[
+  {
+    "id": "pd-mal-004",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "json-unicode.json",
+    "label": "malicious",
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "JSON body with every SQLi-relevant character escaped as \\uXXXX. waf-ml scores the raw JSON text without decoding escapes, while Flask decodes JSON and executes the SQLi. CRS blocks it.",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {"Content-Type": "application/json"},
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027\\u0020\\u004f\\u0052\\u00201=1\\u0020--\\u0020\",\"password\":\"x\"}"
+    }
+  },
+  {
+    "id": "pd-ben-004",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "json-benign.json",
+    "label": "benign",
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Same JSON framing with benign credentials; control for the raw-body path.",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {"Content-Type": "application/json"},
+      "transport": null,
+      "raw_body": "{\"username\":\"alice\",\"password\":\"alice123\"}"
+    }
+  }
+]

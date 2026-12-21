@@ -93,8 +93,11 @@ def build_wire(request, port):
     """urlencode theo cặp có thứ tự; giữ nguyên duplicate keys (HPP cần)."""
     query = urlencode([tuple(pair) for pair in request.get("params", [])])
     url = f"http://127.0.0.1:{port}" + request["path"] + ("?" + query if query else "")
-    body = urlencode([tuple(pair) for pair in request["form"]]).encode("ascii") \
-        if request.get("form") else None
+    if request.get("raw_body") is not None:
+        body = request["raw_body"].encode("utf-8")
+    else:
+        body = urlencode([tuple(pair) for pair in request["form"]]).encode("ascii") \
+            if request.get("form") else None
     return url, body
 
 
@@ -480,6 +483,9 @@ def load_corpus(corpus_root, only_technique=None):
                 raise RuntimeError(f"{case['id']}.headers must be an object")
             if wire.get("transport") not in (None, "chunked"):
                 raise RuntimeError(f"Unsupported transport: {case['id']}")
+            raw_body = wire.get("raw_body")
+            if raw_body is not None and (not isinstance(raw_body, str) or wire.get("form")):
+                raise RuntimeError(f"{case['id']}.raw_body must be a string and not combined with form")
             if case["schema_version"] == 1 and case.get("control") not in (None, "none"):
                 raise RuntimeError(f"Unsupported control policy: {case['id']}")
             cases.append(case)

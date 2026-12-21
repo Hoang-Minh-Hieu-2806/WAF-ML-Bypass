@@ -72,6 +72,15 @@ class MetadataTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             runner.corpus_paths(runner.DEFAULT_CORPUS, "../logs")
 
+    def test_raw_body_is_sent_verbatim_instead_of_form_encoding(self):
+        request = {"path": "/login", "params": [], "form": [], "method": "POST",
+                   "raw_body": '{"username":"\\u0027 OR 1=1 -- "}'}
+        _, body = runner.build_wire(request, 8083)
+        self.assertEqual(body, b'{"username":"\\u0027 OR 1=1 -- "}')
+        _, form_body = runner.build_wire(
+            {"path": "/login", "params": [], "form": [["username", "a b"]]}, 8083)
+        self.assertEqual(form_body, b"username=a+b")
+
 
 class XssMetricTests(unittest.TestCase):
     def test_unverified_xss_is_pending_and_excluded_from_metrics(self):
