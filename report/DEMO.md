@@ -1,6 +1,6 @@
 # Live demo script — 2–3 phút trước thầy
 
-Mục tiêu: cho thầy thấy hệ thống chạy thật, không phải chỉ slide. Mọi lệnh đã chạy thật trên lab local ngày 15/12/2026.
+Mục tiêu: cho thầy thấy hệ thống chạy thật, không phải chỉ slide. Các lệnh dưới đây là kịch bản demo; đối chiếu phản hồi thực tế khi chạy. Không có log được lưu để xác nhận toàn bộ kịch bản đã chạy ngày 15/12/2026.
 
 ## Demo bằng Demo Console (khuyến nghị)
 
@@ -26,7 +26,7 @@ Kỳ vọng: 6 service `waf-app`, `waf-crs`, `waf-crs-pl2`, `waf-crs-pl3`, `waf-
 
 Mở `dashboard.html` trong browser để thầy thấy ngay tổng hợp số liệu trước khi chạy lệnh.
 
-## 1. Model đang serve là đúng model đã báo cáo (20 giây)
+## 1. Xác nhận model đang serve trước khi demo (20 giây)
 
 ```powershell
 curl.exe -s http://127.0.0.1:8082/health
@@ -38,7 +38,9 @@ Kỳ vọng:
 {"status":"ok","model_version":"lr-tfidf-3cls-1.16"}
 ```
 
-Nói với thầy: "Đây là model đang serve (v1.16, owner override 13/12); các candidate trước đã đánh giá nhưng phần lớn không promote."
+Nói với thầy: "Nếu `/health` thực tế trả v1.16, đây là cấu hình demo theo owner override 13/12. Bảng 37 case lịch sử v1.4 và hai run v1.16 ngày 20/12 là bằng chứng riêng. Kết quả v1.16 trong báo cáo §13 và slide 11–13 chỉ được chuẩn bị trình bày có điều kiện; chủ đồ án chưa phê duyệt."
+
+Trước khi trình bày kết quả 37-case v1.16, đối chiếu [bản review](../results/tables/v1.16-37case-review-20261220.md) và `SUBMISSION-READINESS.md`: nêu riêng CRS direct, ML probe độc lập và hybrid, cùng PL3 chặn nhầm 10/15 benign ở CRS/hybrid. Không gọi một hành trình LIVE đơn lẻ là đánh giá toàn bộ corpus.
 
 ## 1b. Demo console (30 giây)
 
@@ -53,7 +55,7 @@ Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8082/score' -ContentType '
 Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8082/score' -ContentType 'application/json' -Body '{"text":"<script>alert(1)</script>"}' | ConvertTo-Json -Compress
 ```
 
-Kỳ vọng (rút gọn):
+Ví dụ minh họa cấu trúc phản hồi (không phải kết quả `/score` được lưu trong evidence; các xác suất dưới đây không được xác minh bằng capture):
 
 ```json
 {"label":"benign","score":{"benign":0.99919,"sqli":0.00013,"xss":0.00068},"model_version":"lr-tfidf-3cls-1.16","degraded":false}
@@ -61,11 +63,11 @@ Kỳ vọng (rút gọn):
 {"label":"xss","score":{"benign":0.000016,"sqli":0.000002,"xss":0.99998},"model_version":"lr-tfidf-3cls-1.16","degraded":false}
 ```
 
-Điểm nhấn: ba payload được xếp đúng nhãn, `degraded:false` chứng tỏ model thật đang dùng, không phải fallback regex.
+Khi demo, kiểm tra nhãn, xác suất và `model_version` từ phản hồi thực tế cho từng input. Chỉ kết luận model đang hoạt động bình thường nếu phản hồi live có `degraded:false` và `/health` khớp phiên bản đang dùng; không đọc các xác suất minh họa như số liệu thực nghiệm.
 
 ## 3. CRS chặn tấn công nhưng không chặn benign (30 giây)
 
-Chạy qua cổng CRS `:8081`, không phải cổng app trực tiếp `:8083`.
+Chạy qua cổng CRS `:8081`; cổng app trực tiếp mặc định của Compose là `:8080` (`WEBAPP_PORT` trong `.env` có thể đổi).
 
 ```powershell
 curl.exe -s -o NUL -w '%{http_code}' 'http://127.0.0.1:8081/search?q=laptop'
@@ -93,7 +95,7 @@ git tag -n
 git status --short --branch
 ```
 
-Kỳ vọng: commit mới nhất của `main` ở cả 3 nhánh, tag `t03-submission-20261204` trỏ cùng commit đó, working tree sạch sau khi commit (trong lúc chỉnh sửa có thể còn thay đổi). CI badge trên dashboard/README đang xanh.
+Kỳ vọng: `main` sạch sau khi commit. Tag `t03-submission-20261204` là tag lịch sử, không kỳ vọng nó trỏ tới HEAD hiện tại; kiểm tra object tag/commit riêng bằng `git cat-file -p t03-submission-20261204`. CI badge chỉ phản ánh workflow/run được liên kết, không tự xác nhận commit mới nếu chưa có run tương ứng.
 
 ## Nếu thầy hỏi vì sao không promote v1.10/v1.11
 
@@ -101,7 +103,7 @@ Chỉ cần mở dashboard, chỉ vào biểu đồ macro-F1 và nói: v1.11 ful
 
 ## Nếu thầy hỏi vì sao lại serve v1.16
 
-Nói: "v1.16 là bản cân bằng 3 lớp (736 dòng/lớp, 63 family), OOF macro-F1 0.9254, đã chốt để demo theo yêu cầu của nhóm; external chỉ hơn v1.4 `0.0030`, dưới ngưỡng `0.01`, nên các kết luận học thuật cũ không đổi." Chi tiết: `results/tables/v1.16-balanced-20261213.md`.
+Nói: "v1.16 là bản cân bằng 3 lớp (736 dòng/lớp, 63 family), OOF macro-F1 0.9254; owner override dùng cho lab/demo. External payload-level chỉ hơn v1.4 `0.0030`, dưới ngưỡng `0.01`. Hai run 37-case v1.16 ngày 20/12 được trình bày có điều kiện: CRS direct có một true-bypass case ở PL1/2; ML probe và hybrid ghi 0 true bypass; CRS/hybrid PL3 chặn nhầm 10/15 benign. Đây là corpus lab nhỏ và chưa có phê duyệt của chủ đồ án." Chi tiết: `results/tables/v1.16-balanced-20261213.md` và `results/tables/v1.16-37case-review-20261220.md`.
 
 ## Evidence liên quan
 

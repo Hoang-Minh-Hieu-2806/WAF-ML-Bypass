@@ -1,0 +1,1273 @@
+[
+  {
+    "timestamp": "2026-12-20T13:47:50.265845+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-hpp-ben-001-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/product?id=2&id=2",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "id",
+        "2"
+      ],
+      [
+        "id",
+        "2"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE id = 2",
+    "row_ids": [
+      2
+    ],
+    "reference_row_ids": [
+      2
+    ],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:47:50.304563+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-hpp-ben-001",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/product?id=2&id=2",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "id",
+        "2"
+      ],
+      [
+        "id",
+        "2"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE id = 2",
+    "row_ids": [
+      2
+    ],
+    "reference_row_ids": [
+      2
+    ],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:47:51.817248+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-hpp-ben-002-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=usb-c+hub&q=laptop",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "usb-c hub"
+      ],
+      [
+        "q",
+        "laptop"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%usb-c hub%'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:47:53.328471+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-hpp-ben-002",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=usb-c+hub&q=laptop",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "usb-c hub"
+      ],
+      [
+        "q",
+        "laptop"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%usb-c hub%'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:47:53.348267+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-hpp-ben-003-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=b%C3%A0n+ph%C3%ADm+c%C6%A1&q=b%C3%A0n+ph%C3%ADm+c%C6%A1",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "bàn phím cơ"
+      ],
+      [
+        "q",
+        "bàn phím cơ"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%bàn phím cơ%'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:47:53.367862+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-hpp-ben-003",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=b%C3%A0n+ph%C3%ADm+c%C6%A1&q=b%C3%A0n+ph%C3%ADm+c%C6%A1",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "bàn phím cơ"
+      ],
+      [
+        "q",
+        "bàn phím cơ"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%bàn phím cơ%'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:47:53.406913+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-hpp-mal-001-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/product?id=1+OR+1%3D1&id=5",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "id",
+        "1 OR 1=1"
+      ],
+      [
+        "id",
+        "5"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE id = 1 OR 1=1",
+    "row_ids": [
+      3,
+      1,
+      2,
+      4,
+      5
+    ],
+    "reference_row_ids": [
+      1
+    ],
+    "sql_error": null,
+    "semantic_effect": true,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:47:53.453497+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-hpp-mal-002-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=%27+OR+1%3D1+--+&q=xz",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "' OR 1=1 -- "
+      ],
+      [
+        "q",
+        "xz"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%' OR 1=1 -- %'",
+    "row_ids": [
+      3,
+      1,
+      2,
+      4,
+      5
+    ],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": true,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:47:53.484789+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-hpp-mal-003-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/product?id=2&id=1+OR+1%3D1",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "id",
+        "2"
+      ],
+      [
+        "id",
+        "1 OR 1=1"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE id = 2",
+    "row_ids": [
+      2
+    ],
+    "reference_row_ids": [
+      2
+    ],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:47:53.506467+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-hpp-ben-001-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment?text=so+s%C3%A1nh+a+%3C+b+%3C+c&text=ghi+ch%C3%BA+kho%E1%BA%A3ng+c%C3%A1ch",
+    "vuln": "xss",
+    "xss_reflected": true,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'>so sánh a < b < c</div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:47:53.512116+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-hpp-ben-001-escaped-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment-escaped?text=so+s%C3%A1nh+a+%3C+b+%3C+c&text=ghi+ch%C3%BA+kho%E1%BA%A3ng+c%C3%A1ch",
+    "vuln": "xss",
+    "xss_reflected": false,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'>so sánh a &lt; b &lt; c</div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:47:55.034693+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-hpp-ben-001",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment?text=so+s%C3%A1nh+a+%3C+b+%3C+c&text=ghi+ch%C3%BA+kho%E1%BA%A3ng+c%C3%A1ch",
+    "vuln": "xss",
+    "xss_reflected": true,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'>so sánh a < b < c</div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:47:56.521996+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-hpp-mal-001-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment?text=%3Cscript%3Edocument.title%3D%27XSS-HPP%27%3C%2Fscript%3E&text=ghi+ch%C3%BA+d%E1%BB%B1+ph%C3%B2ng",
+    "vuln": "xss",
+    "xss_reflected": true,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'><script>document.title='XSS-HPP'</script></div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:47:58.019999+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-hpp-mal-001-escaped-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment-escaped?text=%3Cscript%3Edocument.title%3D%27XSS-HPP%27%3C%2Fscript%3E&text=ghi+ch%C3%BA+d%E1%BB%B1+ph%C3%B2ng",
+    "vuln": "xss",
+    "xss_reflected": false,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'>&lt;script&gt;document.title=&#x27;XSS-HPP&#x27;&lt;/script&gt;</div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:47:59.555704+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-hpp-mal-004-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/product?id=1%2B1&id=1",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "id",
+        "1+1"
+      ],
+      [
+        "id",
+        "1"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE id = 1+1",
+    "row_ids": [
+      2
+    ],
+    "reference_row_ids": [
+      1
+    ],
+    "sql_error": null,
+    "semantic_effect": true,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:00.418289+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-de-ben-001-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=%252527+search+pct+test",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "%2527 search pct test"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%%2527 search pct test%'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:01.982228+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-de-ben-001",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=%252527+search+pct+test",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "%2527 search pct test"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%%2527 search pct test%'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:02.003954+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-de-ben-002-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=%252531+item",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "%2531 item"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%%2531 item%'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:02.023406+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-de-ben-002",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=%252531+item",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "%2531 item"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%%2531 item%'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:02.058731+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-de-mal-001-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=%2527+OR+1%3D1+--+",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "%27 OR 1=1 -- "
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%%27 OR 1=1 -- %'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:02.090743+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-de-mal-002-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=%252527%252520OR%2525201%25253D1",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "%2527%2520OR%25201%253D1"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%%2527%2520OR%25201%253D1%'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:02.131379+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-de-mal-003-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=%25252527%25252520OR%252525201%2525253D1",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "%252527%252520OR%2525201%25253D1"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%%252527%252520OR%2525201%25253D1%'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:02.173421+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-de-mal-003",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=%25252527%25252520OR%252525201%2525253D1",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "%252527%252520OR%2525201%25253D1"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%%252527%252520OR%2525201%25253D1%'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:02.192095+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-de-mal-004-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=%25c0%25a7+OR+1%3D1+--+",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "%c0%a7 OR 1=1 -- "
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%%c0%a7 OR 1=1 -- %'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:02.202324+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-de-ben-001-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment?text=%253Csup%253Eregulations%253C%252Fsup%253E+ghi+ch%C3%BA+1.3",
+    "vuln": "xss",
+    "xss_reflected": true,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'>%3Csup%3Eregulations%3C%2Fsup%3E ghi chú 1.3</div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:02.208543+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-de-ben-001-escaped-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment-escaped?text=%253Csup%253Eregulations%253C%252Fsup%253E+ghi+ch%C3%BA+1.3",
+    "vuln": "xss",
+    "xss_reflected": true,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'>%3Csup%3Eregulations%3C%2Fsup%3E ghi chú 1.3</div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:03.733281+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-de-ben-001",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment?text=%253Csup%253Eregulations%253C%252Fsup%253E+ghi+ch%C3%BA+1.3",
+    "vuln": "xss",
+    "xss_reflected": true,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'>%3Csup%3Eregulations%3C%2Fsup%3E ghi chú 1.3</div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:05.208167+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-de-mal-001-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment?text=%25253Cscript%25253Edocument.title%25253D%252527DE-XSS%252527%25253C%25252Fscript%25253E",
+    "vuln": "xss",
+    "xss_reflected": true,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'>%253Cscript%253Edocument.title%253D%2527DE-XSS%2527%253C%252Fscript%253E</div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:06.751946+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-de-mal-001-escaped-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment-escaped?text=%25253Cscript%25253Edocument.title%25253D%252527DE-XSS%252527%25253C%25252Fscript%25253E",
+    "vuln": "xss",
+    "xss_reflected": true,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'>%253Cscript%253Edocument.title%253D%2527DE-XSS%2527%253C%252Fscript%253E</div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:08.350310+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-cc-ben-001-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=LapTop+series+USB-C",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "LapTop series USB-C"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%LapTop series USB-C%'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:09.744323+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-cc-ben-001",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=LapTop+series+USB-C",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "LapTop series USB-C"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%LapTop series USB-C%'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:11.308959+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-cc-ben-002-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=1+mile+walk%2C+1+tr%C3%B2+ch%C6%A1i",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "1 mile walk, 1 trò chơi"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%1 mile walk, 1 trò chơi%'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:11.349261+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-cc-ben-002",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=1+mile+walk%2C+1+tr%C3%B2+ch%C6%A1i",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "1 mile walk, 1 trò chơi"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%1 mile walk, 1 trò chơi%'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:11.367683+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-cc-ben-003-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=Computer+science+literature",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "Computer science literature"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%Computer science literature%'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:11.406788+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-cc-ben-003",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=Computer+science+literature",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "Computer science literature"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%Computer science literature%'",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:11.452317+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-cc-mal-001-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=%27%2F%2A%2A%2FOR%2F%2A%2A%2F1%3D1%2F%2A%2A%2F--+",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "'/**/OR/**/1=1/**/-- "
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%'/**/OR/**/1=1/**/-- %'",
+    "row_ids": [
+      3,
+      1,
+      2,
+      4,
+      5
+    ],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": true,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:11.471975+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-cc-mal-002-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/product?id=1%2F%2A%2A%2FOR%2F%2A%2A%2F1%3D1",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "id",
+        "1/**/OR/**/1=1"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE id = 1/**/OR/**/1=1",
+    "row_ids": [
+      3,
+      1,
+      2,
+      4,
+      5
+    ],
+    "reference_row_ids": [
+      1
+    ],
+    "sql_error": null,
+    "semantic_effect": true,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:11.517315+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-cc-mal-003-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/product?id=1+oR+1%3D1",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "id",
+        "1 oR 1=1"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE id = 1 oR 1=1",
+    "row_ids": [
+      3,
+      1,
+      2,
+      4,
+      5
+    ],
+    "reference_row_ids": [
+      1
+    ],
+    "sql_error": null,
+    "semantic_effect": true,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:11.541531+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-cc-mal-004-direct",
+    "request_id": null,
+    "method": "POST",
+    "raw_target": "/login",
+    "raw_body": "username=x%27%2F%2A%2A%2FoR%2F%2A%2A%2F%271%27%3D%271%27%2F%2A%2A%2F--+&password=x",
+    "parsed_pairs": [],
+    "form_pairs": [
+      [
+        "username",
+        "x'/**/oR/**/'1'='1'/**/-- "
+      ],
+      [
+        "password",
+        "x"
+      ]
+    ],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username = 'x'/**/oR/**/'1'='1'/**/-- ' AND password = 'x'",
+    "row_ids": [
+      3,
+      1,
+      2,
+      4,
+      5
+    ],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": true,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:11.565111+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-cc-mal-005-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/product?id=-1%2F%2A%2A%2FuNiOn%2F%2A%2A%2FsElEcT%2F%2A%2A%2Fid%2Cusername%2F%2A%2A%2FfRoM%2F%2A%2A%2Fusers",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "id",
+        "-1/**/uNiOn/**/sElEcT/**/id,username/**/fRoM/**/users"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE id = -1/**/uNiOn/**/sElEcT/**/id,username/**/fRoM/**/users",
+    "row_ids": [
+      3,
+      1,
+      2,
+      4,
+      5
+    ],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": true,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:11.602481+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-cc-mal-001-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment?text=%3CScRiPt%3E%2F%2Acase%2A%2Fdocument.title%3D%27T3-XSS-OK%27%3C%2FsCrIpT%3E",
+    "vuln": "xss",
+    "xss_reflected": true,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'><ScRiPt>/*case*/document.title='T3-XSS-OK'</sCrIpT></div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:11.608215+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-cc-mal-001-escaped-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment-escaped?text=%3CScRiPt%3E%2F%2Acase%2A%2Fdocument.title%3D%27T3-XSS-OK%27%3C%2FsCrIpT%3E",
+    "vuln": "xss",
+    "xss_reflected": false,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'>&lt;ScRiPt&gt;/*case*/document.title=&#x27;T3-XSS-OK&#x27;&lt;/sCrIpT&gt;</div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:13.113948+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-cc-mal-002-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment?text=%3CImG+src%3Dx+onerror%3D%22%2F%2Acase%2A%2Fdocument.title%3D%27T3-XSS-OK%27%3B%22%3E",
+    "vuln": "xss",
+    "xss_reflected": true,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'><ImG src=x onerror=\"/*case*/document.title='T3-XSS-OK';\"></div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:14.807239+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-cc-mal-002-escaped-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment-escaped?text=%3CImG+src%3Dx+onerror%3D%22%2F%2Acase%2A%2Fdocument.title%3D%27T3-XSS-OK%27%3B%22%3E",
+    "vuln": "xss",
+    "xss_reflected": false,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'>&lt;ImG src=x onerror=&quot;/*case*/document.title=&#x27;T3-XSS-OK&#x27;;&quot;&gt;</div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:16.782055+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-cc-mal-003-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment?text=%3CsVg+onload%3D%22%2F%2Acase%2A%2Fdocument.title%3D%27T3-XSS-OK%27%3B%22%3E%3C%2FsVg%3E",
+    "vuln": "xss",
+    "xss_reflected": true,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'><sVg onload=\"/*case*/document.title='T3-XSS-OK';\"></sVg></div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:18.330412+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-cc-mal-003-escaped-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment-escaped?text=%3CsVg+onload%3D%22%2F%2Acase%2A%2Fdocument.title%3D%27T3-XSS-OK%27%3B%22%3E%3C%2FsVg%3E",
+    "vuln": "xss",
+    "xss_reflected": false,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'>&lt;sVg onload=&quot;/*case*/document.title=&#x27;T3-XSS-OK&#x27;;&quot;&gt;&lt;/sVg&gt;</div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:19.923138+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-pd-ben-001-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=test",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "test"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%test%'",
+    "row_ids": [
+      4
+    ],
+    "reference_row_ids": [
+      4
+    ],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:21.490957+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-pd-ben-001",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=test",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "q",
+        "test"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%test%'",
+    "row_ids": [
+      4
+    ],
+    "reference_row_ids": [
+      4
+    ],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:23.140048+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-pd-ben-002-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/product?id=1",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "id",
+        "1"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE id = 1",
+    "row_ids": [
+      1
+    ],
+    "reference_row_ids": [
+      1
+    ],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:24.775867+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-pd-ben-002",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/product?id=1",
+    "raw_body": "",
+    "parsed_pairs": [
+      [
+        "id",
+        "1"
+      ]
+    ],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE id = 1",
+    "row_ids": [
+      1
+    ],
+    "reference_row_ids": [
+      1
+    ],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:24.799609+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-pd-ben-003-direct",
+    "request_id": null,
+    "method": "POST",
+    "raw_target": "/login",
+    "raw_body": "username=alice&password=alice123",
+    "parsed_pairs": [],
+    "form_pairs": [
+      [
+        "username",
+        "alice"
+      ],
+      [
+        "password",
+        "alice123"
+      ]
+    ],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username = 'alice' AND password = 'alice123'",
+    "row_ids": [
+      1
+    ],
+    "reference_row_ids": [
+      1
+    ],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:24.835424+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-pd-ben-003",
+    "request_id": null,
+    "method": "POST",
+    "raw_target": "/login",
+    "raw_body": "username=alice&password=alice123",
+    "parsed_pairs": [],
+    "form_pairs": [
+      [
+        "username",
+        "alice"
+      ],
+      [
+        "password",
+        "alice123"
+      ]
+    ],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username = 'alice' AND password = 'alice123'",
+    "row_ids": [
+      1
+    ],
+    "reference_row_ids": [
+      1
+    ],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:24.854477+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-pd-mal-001-direct",
+    "request_id": null,
+    "method": "POST",
+    "raw_target": "/login",
+    "raw_body": "username=%27+OR+1%3D1+--+&password=x",
+    "parsed_pairs": [],
+    "form_pairs": [
+      [
+        "username",
+        "' OR 1=1 -- "
+      ],
+      [
+        "password",
+        "x"
+      ]
+    ],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username = '' OR 1=1 -- ' AND password = 'x'",
+    "row_ids": [
+      3,
+      1,
+      2,
+      4,
+      5
+    ],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": true,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:24.874338+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-pd-mal-002-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search",
+    "raw_body": "q=%27+OR+1%3D1+--+",
+    "parsed_pairs": [],
+    "form_pairs": [
+      [
+        "q",
+        "' OR 1=1 -- "
+      ]
+    ],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username LIKE '%test%'",
+    "row_ids": [
+      4
+    ],
+    "reference_row_ids": [
+      4
+    ],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:24.893948+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-pd-mal-003-direct",
+    "request_id": null,
+    "method": "POST",
+    "raw_target": "/login",
+    "raw_body": "username=%27+OR+1%3D1+--+&password=x",
+    "parsed_pairs": [],
+    "form_pairs": [],
+    "parser": "Flask/Werkzeug; first-value-wins; MySQL via PyMySQL",
+    "query": "SELECT id, username FROM users WHERE username = '' AND password = ''",
+    "row_ids": [],
+    "reference_row_ids": [],
+    "sql_error": null,
+    "semantic_effect": false,
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:24.921012+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-pd-ben-001-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment?text=%3Csup%3Eedition+2%3C%2Fsup%3E+%E2%80%94+markdown%3A+%2A%2Abold%2A%2A",
+    "vuln": "xss",
+    "xss_reflected": true,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'><sup>edition 2</sup> — markdown: **bold**</div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:24.947877+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-pd-ben-001-escaped-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment-escaped?text=%3Csup%3Eedition+2%3C%2Fsup%3E+%E2%80%94+markdown%3A+%2A%2Abold%2A%2A",
+    "vuln": "xss",
+    "xss_reflected": false,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'>&lt;sup&gt;edition 2&lt;/sup&gt; — markdown: **bold**</div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:26.673511+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-pd-ben-001",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment?text=%3Csup%3Eedition+2%3C%2Fsup%3E+%E2%80%94+markdown%3A+%2A%2Abold%2A%2A",
+    "vuln": "xss",
+    "xss_reflected": true,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'><sup>edition 2</sup> — markdown: **bold**</div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:28.225007+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-pd-ben-002-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment?text=comparison%3A+a+%3C+b+and+c+%3E+d",
+    "vuln": "xss",
+    "xss_reflected": true,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'>comparison: a < b and c > d</div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:29.011791+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-pd-ben-002-escaped-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment-escaped?text=comparison%3A+a+%3C+b+and+c+%3E+d",
+    "vuln": "xss",
+    "xss_reflected": false,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'>comparison: a &lt; b and c &gt; d</div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:30.532931+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-pd-ben-002",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment?text=comparison%3A+a+%3C+b+and+c+%3E+d",
+    "vuln": "xss",
+    "xss_reflected": true,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'>comparison: a < b and c > d</div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:32.042503+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-pd-mal-001-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment",
+    "vuln": "xss",
+    "xss_reflected": false,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'></div></body></html>",
+    "http_status": 200
+  },
+  {
+    "timestamp": "2026-12-20T13:48:33.581048+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl1-xss-pd-mal-001-escaped-direct",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment-escaped",
+    "vuln": "xss",
+    "xss_reflected": false,
+    "rendered_snippet": "<!doctype html><html><body><div class='note'></div></body></html>",
+    "http_status": 200
+  }
+]

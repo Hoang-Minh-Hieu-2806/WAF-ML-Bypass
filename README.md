@@ -1,8 +1,8 @@
 # TL;DR (English)
 
 - T03 is a local, Docker-based study of signature-based OWASP CRS and a three-class ML web application firewall.
-- We measured four SQL injection evasion families with request, WAF, and application-effect evidence.
-- The frozen 37-case lab corpus produced one true bypass; requests that passed without an application effect were not counted as bypasses.
+- We measured four WAF evasion technique families across SQLi/XSS lab cases with request, WAF, and application-effect evidence.
+- The locked v1.4 RUN-A/RUN-B results remain historical. Separate v1.16 runs recorded on 20/12 are included for conditional presentation, pending project-owner approval. On this 37-case corpus, CRS direct records one true-bypass case at PL1/2; the independent ML probe and hybrid record zero true bypasses. CRS direct and hybrid each block 10/15 benign cases at PL3. Requests without a recorded application effect are reported separately, not as bypasses.
 - CRS PL3 blocked all 10 accented Vietnamese search terms in a paired 10-term lab sample; PL1 and PL2 blocked none of the accented terms.
 - The served model is `lr-tfidf-3cls-1.16` by owner override (13/12/2026) and CRS remains at PL1; candidates v1.5–v1.15 were not promoted. v1.16 does not beat v1.4 on the external holdout by more than the 0.01 significance threshold.
 - Family-disjoint evaluation is still **NOT EVALUATED** for the original 33,118 HttpParams/Mendeley training rows because those sources lack family labels.
@@ -17,7 +17,7 @@
 
 <p align="center">
 
-![Status](https://img.shields.io/badge/status-completed-brightgreen)
+![Status](https://img.shields.io/badge/submission-NOT_READY-orange)
 [![CI](https://github.com/Hoang-Minh-Hieu-2806/WAF-ML-Bypass/actions/workflows/ci.yml/badge.svg)](https://github.com/Hoang-Minh-Hieu-2806/WAF-ML-Bypass/actions/workflows/ci.yml)
 ![Project](https://img.shields.io/badge/project-T03-blue)
 ![Security](https://img.shields.io/badge/domain-Web%20Security-red)
@@ -579,9 +579,10 @@ và [báo cáo baseline](report/waf-crs-baseline.md). Corpus, runner và evidenc
 SQLite được giữ riêng với kết quả của backend Flask/MySQL.
 
 **Lab tích hợp:** 4 service từ `feature/docker`, CRS blocking + JSON audit,
-application evidence có correlation ID. ML `/score` chạy model học máy
-lr-tfidf-3cls-1.4 (33,118 mẫu; external macro-F1 0.996; A1–A5 OOF/group
-**NOT EVALUATED** — `results/tables/v1.4-promotion-20261201.md`). Từ 26/10/2026 các route ứng dụng trên `:8082` là
+application evidence có correlation ID. ML `/score` dùng cấu hình serve v1.16 theo
+owner override 13/12/2026; v1.4 (33,118 mẫu; external macro-F1 0.996;
+A1–A5 OOF/group **NOT EVALUATED**) là baseline lịch sử được đo trên 37 case
+(`results/tables/v1.4-promotion-20261201.md`). Từ 26/10/2026 các route ứng dụng trên `:8082` là
 **enforcement proxy** (block 403 / forward raw khi `score ≥ ML_THRESHOLD`;
 `/score` giữ contract cũ). Bypass SQLi
 4 nhóm có runner `scripts/run_experiment.py` + evidence
@@ -744,7 +745,7 @@ Tuần 05–06: ML-WAF Pipeline & Đào tạo Model
   - dataset/raw (SQLi + benign), schema CSV/JSON, TF-IDF/BOW
   - Logistic Regression, GroupKFold theo family (chống leakage), OOF validation
   - API scoring Flask/FastAPI {label, score} + version model
-   - MILESTONE: curl 1 request vào ML-WAF nhận được nhãn, chạy song song CRS — ✅ 25/10/2026: model thật vào `/score` (bỏ stub); từ 01/12/2026 service dùng `lr-tfidf-3cls-1.4` (33,118 mẫu, external macro-F1 0.996; OOF/group NOT EVALUATED) — xem `docker-compose.yml`
+   - MILESTONE: curl 1 request vào ML-WAF nhận được nhãn, chạy song song CRS — ✅ 25/10/2026: model thật vào `/score` (bỏ stub); từ 01/12/2026 service dùng `lr-tfidf-3cls-1.4` (33,118 mẫu, external macro-F1 0.996; OOF/group NOT EVALUATED). Ngày 13/12/2026 owner override cấu hình serve sang v1.16 — xem `docker-compose.yml` và `waf-ml/MODEL_CARD.md`
         │
         ▼
 Tuần 07–08: Bypass HPP & Double-Encoding
@@ -1030,7 +1031,11 @@ Repository này thể hiện các kỹ năng phục vụ CV:
 
 ## 🚧 Project Status
 
-**Status (13/12/2026): đồ án T03 đã hoàn tất và báo cáo đã chốt; lab, CRS, ML enforcement proxy, corpus 37 case, thí nghiệm PL1–PL3, report và slide đều có evidence. Nhánh `main` đã hợp nhất audit. Theo quyết định của chủ đồ án ngày 13/12, model serve đổi sang `lr-tfidf-3cls-1.16` (candidate cân bằng 2,208 dòng family/63 family, OOF macro 0.9254; external 0.9989 vs v1.4 0.9959, tức chỉ +0.0030 — dưới ngưỡng 0.01); CRS giữ PL1. Đây là owner override sau khi báo cáo chốt, không phải kết luận mới của bằng chứng cũ. A1–A5 family-disjoint cho 33,118 dòng gốc vẫn NOT EVALUATED — xem [quyết định v1.4](./results/tables/v1.4-promotion-20261201.md) và [bổ sung dataset expansion trong báo cáo cuối](./report/final-report-t03.md).**
+**Trạng thái hồ sơ (21/12/2026): bản báo cáo nguồn và slide nguồn đang được chuẩn bị trình bày có điều kiện; PDF/PPTX tên chính thức vẫn là bản xuất cũ, còn bản ứng viên 20 slide đã được xem trực quan, xem [submission readiness](./SUBMISSION-READINESS.md). Bảng bypass lịch sử theo kỹ thuật thuộc các run v1.4 đã khóa; kết quả v1.16 ở §13 của [báo cáo cuối](./report/final-report-t03.md) và slide 11–13 là hai run riêng ngày 20/12. CRS direct v1.16 ghi một true-bypass case ở PL1/2; ML probe độc lập và hybrid ghi 0 true bypass trên corpus, nhưng CRS/hybrid PL3 chặn nhầm 10/15 benign. Cấu hình serve v1.16 là owner override 13/12; kết quả mới chưa được chủ đồ án phê duyệt. A1–A5 family-disjoint cho dữ liệu gốc vẫn NOT EVALUATED; overlap của artifact v1.16 chưa được xác minh trực tiếp vì thiếu fit-sample manifest. Xem [bản review v1.16](./results/tables/v1.16-37case-review-20261220.md) và [quyết định v1.4](./results/tables/v1.4-promotion-20261201.md).**
+
+Model v1.16 có 2,208 dòng family mới (736/lớp, 63 family), OOF macro-F1 0.9254; external payload-level macro-F1 0.9989 so với v1.4 0.9959 (+0.0030, dưới ngưỡng 0.01) theo [bảng model ngày 13/12](./results/tables/v1.16-balanced-20261213.md). Đây là phép đo khác với run 37-case ngày 20/12.
+
+**Điều kiện chốt hồ sơ (Decision A, 20/12/2026):** hai run 37-case v1.16 có nguồn EV-30/EV-31; chỉ dẫn mới cho phép chuẩn bị trình bày kết quả có điều kiện (EV-40), không phải phê duyệt của chủ đồ án/giảng viên. Cần duyệt Markdown, cách diễn giải `pass_without_effect` và các giới hạn trước khi chốt hồ sơ. Kết quả v1.4 vẫn là lịch sử riêng; xem `SUBMISSION-READINESS.md`.
 
 **Cập nhật audit 03–04/12/2026:** WAF-A-MoLE PL1–PL3 có 0 true bypass; pseudo-family OOF v1.4 đạt macro-F1 0.9975 nhưng không thay thế family metadata thật; parsing-discrepancy mở rộng có 0 true bypass. Dataset expansion v1.8–v1.11 đã đóng mà không promote; 33,118 dòng gốc vẫn NOT EVALUATED family-disjoint. Phép đo CRS tiếng Việt ghi nhận 10/10 từ khóa có dấu bị chặn ở PL3 và 0/10 ở PL1–PL2. Xem phần [khuyến nghị CRS theo PL](./report/final-report-t03.md#crs-vietnamese-false-positive) và phần [dataset expansion v1.8–v1.11](./report/final-report-t03.md#dataset-expansion-v1-8-v1-11) trong báo cáo cuối.
 
@@ -1055,11 +1060,11 @@ Khi nộp: lấy source từ git (không copy folder) — `.env` chứa mật kh
 - [x] Prepare ML dataset (25/10/2026: 312 mẫu — 133 mal / 179 ben / 16 family; OOF GroupKFold5 → `results/tables/ml-v0-summary.md`)
 - [x] Implement ML-WAF (tuần 05–06; model hiện tại `lr-tfidf-3cls-1.16` từ 13/12 theo owner override, giữ nguyên contract `/score`)
 - [x] Bypass experiments HPP / double-encoding / case-comment / parsing-discrepancy (corpus khóa 37 case; kết quả theo kỹ thuật tại `results/tables/t03-final-synthesis-20261115.md`)
-- [x] Build automated testing pipeline (`scripts/run_experiment.py` — corpus 26 case, matrix PL1–3)
+- [x] Build automated testing pipeline (`scripts/run_experiment.py` — corpus khóa 37 case trong RUN-A/B v1.4, matrix PL1–3)
 - [x] Analyze results — `results/tables/t03-final-synthesis-20261115.md` (per-technique × PL1–3, CRS/ML/hybrid)
 - [x] CRS hardening — thu hẹp thành khuyến nghị PL; không đổi rule CRS (`report/final-report-t03.md` §7)
 - [x] Final report — `report/final-report-t03.md`
-- [x] Final presentation — `report/slides-t03.pptx` / `.pdf`
+- [ ] Final presentation export — `report/slides-t03.pptx` / `.pdf` cần xuất lại từ Markdown đã duyệt và kiểm tra từng trang; xem `SUBMISSION-READINESS.md`
 
 ---
 

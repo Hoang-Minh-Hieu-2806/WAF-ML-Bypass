@@ -1,0 +1,122 @@
+[
+  {
+    "timestamp": "2026-12-20T13:49:56.787661+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl3-cc-ben-001",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=LapTop+series+USB-C",
+    "raw_body": "",
+    "content_type": "",
+    "transfer_encoding": null,
+    "score_text": "q=LapTop series USB-C",
+    "label": "benign",
+    "threshold": 0.5,
+    "model_version": "lr-tfidf-3cls-1.16",
+    "decision": "allowed",
+    "backend_status": 200,
+    "error": null,
+    "degraded": false,
+    "scores": {
+      "benign": 0.9866494625342629,
+      "sqli": 0.008466659284958416,
+      "xss": 0.004883878180778522
+    },
+    "attack_score": 0.013350537465736938
+  },
+  {
+    "timestamp": "2026-12-20T13:49:58.162040+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl3-cc-ben-003",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=Computer+science+literature",
+    "raw_body": "",
+    "content_type": "",
+    "transfer_encoding": null,
+    "score_text": "q=Computer science literature",
+    "label": "benign",
+    "threshold": 0.5,
+    "model_version": "lr-tfidf-3cls-1.16",
+    "decision": "allowed",
+    "backend_status": 200,
+    "error": null,
+    "degraded": false,
+    "scores": {
+      "benign": 0.9979231019756668,
+      "sqli": 0.0006556147486888991,
+      "xss": 0.0014212832756444007
+    },
+    "attack_score": 0.0020768980243333
+  },
+  {
+    "timestamp": "2026-12-20T13:50:09.540072+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl3-pd-ben-001",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/search?q=test",
+    "raw_body": "",
+    "content_type": "",
+    "transfer_encoding": null,
+    "score_text": "q=test",
+    "label": "benign",
+    "threshold": 0.5,
+    "model_version": "lr-tfidf-3cls-1.16",
+    "decision": "allowed",
+    "backend_status": 200,
+    "error": null,
+    "degraded": false,
+    "scores": {
+      "benign": 0.9784401375203692,
+      "sqli": 0.009806556043717293,
+      "xss": 0.011753306435913382
+    },
+    "attack_score": 0.021559862479630675
+  },
+  {
+    "timestamp": "2026-12-20T13:50:12.675213+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl3-pd-ben-003",
+    "request_id": null,
+    "method": "POST",
+    "raw_target": "/login",
+    "raw_body": "username=alice&password=[REDACTED]",
+    "content_type": "application/x-www-form-urlencoded",
+    "transfer_encoding": null,
+    "score_text": "username=alice password=[REDACTED]",
+    "label": "benign",
+    "threshold": 0.5,
+    "model_version": "lr-tfidf-3cls-1.16",
+    "decision": "allowed",
+    "backend_status": 200,
+    "error": null,
+    "degraded": false,
+    "scores": {
+      "benign": 0.9553484989543373,
+      "sqli": 0.008736443179195306,
+      "xss": 0.03591505786646744
+    },
+    "attack_score": 0.04465150104566275
+  },
+  {
+    "timestamp": "2026-12-20T13:50:17.151715+00:00",
+    "case_id": "20261220T134740Z-6987cfa9-pl3-xss-pd-ben-002",
+    "request_id": null,
+    "method": "GET",
+    "raw_target": "/comment?text=comparison%3A+a+%3C+b+and+c+%3E+d",
+    "raw_body": "",
+    "content_type": "",
+    "transfer_encoding": null,
+    "score_text": "text=comparison: a < b and c > d",
+    "label": "benign",
+    "threshold": 0.5,
+    "model_version": "lr-tfidf-3cls-1.16",
+    "decision": "allowed",
+    "backend_status": 200,
+    "error": null,
+    "degraded": false,
+    "scores": {
+      "benign": 0.9885423841688907,
+      "sqli": 0.008488448320996243,
+      "xss": 0.0029691675101129913
+    },
+    "attack_score": 0.011457615831109234
+  }
+]

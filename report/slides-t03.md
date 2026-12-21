@@ -10,9 +10,11 @@ size: 16:9
 # T03 — WAF học máy và kỹ thuật né tránh
 ## Tái lập tấn công đối kháng
 
-Nhóm T03 · 5 thành viên · 04/12/2026
+Nhóm T03 · 5 thành viên · nội dung gốc 04/12/2026 · cập nhật hồ sơ 20/12/2026
 
-Serve: v1.4 · v1.5–v1.11 không promote · 37 case khóa hash
+Cấu hình lab hiện tại (owner override 13/12/2026): serve **v1.16** · CRS PL1
+Các bảng lịch sử ở slide 5–10 dùng run khóa **v1.4**; kết quả v1.16 riêng ở slide 11–13 lấy từ run 20/12 (EV-30/31/36)
+`CONDITIONALLY_APPROVED_FOR_PRESENTATION`: chuẩn bị trình bày có giới hạn; **chưa được chủ đồ án/giảng viên duyệt** (EV-40)
 
 ---
 
@@ -29,7 +31,7 @@ Serve: v1.4 · v1.5–v1.11 không promote · 37 case khóa hash
 # 3. Kiến trúc lab
 
 ```
-Client ──▶ waf-crs (ModSecurity+CRS, :8081) ──▶ web-app (Flask+MySQL, :8083)
+Client ──▶ waf-crs (ModSecurity+CRS, :8081) ──▶ web-app (Flask+MySQL, :8080 mặc định)
                     │
                     ▼ (hybrid)
              waf-ml (TF-IDF + LR 3 lớp, :8082)
@@ -51,7 +53,7 @@ Client ──▶ waf-crs (ModSecurity+CRS, :8081) ──▶ web-app (Flask+MySQL
 | `true_bypass` | Qua WAF **và** app tạo effect quan sát được |
 | `pass_without_effect` | Qua WAF nhưng **không có effect** — không tính bypass |
 
-- RUN-A/B: 111 hàng mỗi run, `incomplete=0`, `control_invalid=0`, pending-browser = 0
+- RUN-A/B v1.4 lịch sử: 111 hàng mỗi run, `incomplete=0`, `control_invalid=0`, pending-browser = 0
 - Kết quả âm được phân tích cơ chế, loại trừ `execution_unverified`
 
 ---
@@ -66,13 +68,15 @@ Client ──▶ waf-crs (ModSecurity+CRS, :8081) ──▶ web-app (Flask+MySQL
 | Parsing discrepancy | 0/4 · 0/4 · 0/4 | 0/4 · 0/4 · 0/4 | 0/4 · 0/4 · 0/4 |
 
 > **Đúng 1 bypass thật: `hpp-mal-004`.** Double encoding chỉ đạt
-> `pass_without_effect`. Tỉ lệ thật = 1/22 malicious case.
+> `pass_without_effect`. Có 1 case bypass thật trong 22 case malicious của corpus.
+>
+> *Phạm vi: bảng này là kết quả RUN-A/RUN-B trên model v1.4 (và baseline v1.1). Không áp dụng cho v1.16; số liệu v1.16 riêng ở slide 11–13.*
 
 ---
 
 # 6. Signature vs ML trên case bypass
 
-| | CRS | ML (v1.1) |
+| | CRS | ML v1.1 (đối chứng 13/11) |
 |---|---|---|
 | `hpp-mal-004` PL1–2 | cho qua | cho qua |
 | `hpp-mal-004` PL3 | **403 chặn** | cho qua |
@@ -80,24 +84,24 @@ Client ──▶ waf-crs (ModSecurity+CRS, :8081) ──▶ web-app (Flask+MySQL
 | Benign FP trong corpus | PL1: 0/15 · PL2: 1/15 · **PL3: 10/15** | **0/15** |
 
 - CRS blind spot ngữ nghĩa; PL3 chặn nhưng trả giá benign FP 66.7%
-- ML: 0 FP nhưng blind với payload ngoài phân phối train
+- RUN-A/B v1.4: ML 0/15 benign bị chặn mỗi PL và bỏ lọt `hpp-mal-004` (attack score 0.250); bảng trên ghi score v1.1 của đối chứng riêng
 
 ---
 
 # 7. Đối chiếu công cụ công khai
 
-**wafw00f:** phát hiện "có WAF" (200 vs 403) — **không dò được vendor**
+**wafw00f (15/11):** bản tóm tắt ghi có WAF, không rõ vendor;
+raw terminal log không được lưu (EV-38).
 
 **sqlmap 1.10.11:**
 
 | Target | Kết quả |
 |---|---|
-| App trực tiếp (không WAF) | INJECTABLE |
+| App trực tiếp | INJECTABLE |
 | CRS PL1, UA sqlmap | blocked (275×403) |
 | CRS PL1, UA trình duyệt | **INJECTABLE** — boolean-blind |
-| CRS PL1–3 + mọi tamper | blocked — **mutation làm tệ hơn** |
-
-Mutation không phải cơ chế thắng — CRS blind spot ngữ nghĩa mới là.
+| CRS PL1–2, 3 tamper đã thử | không injectable trong các cell đo |
+| CRS PL3, no tamper / space2comment | không injectable; 2 tamper khác chưa đo |
 
 ---
 
@@ -113,7 +117,7 @@ Cùng payload, **không nhân đôi tham số**:
 **Kết luận:** nhân đôi HPP **không đổi quyết định WAF nào** →
 cơ chế thật = **CRS arithmetic-tautology blind spot trên `1+1`**
 Flask first-value-wins → MySQL đánh giá `WHERE id = 1+1` → row 2
-Đúng loại semantic gap mà **WAFFLED (ACSAC 2025)** mô tả
+Đây là blind spot rule CRS có effect SQL; **không chứng minh** parser mismatch kiểu WAFFLED
 
 ---
 
@@ -126,54 +130,158 @@ Flask first-value-wins → MySQL đánh giá `WHERE id = 1+1` → row 2
 | PL3 | Không (403) | Không qua | 10/15 | Ưu tiên chặn; bắt buộc tune FP |
 
 - FP PL3 do rule `932350` match **tên tham số** `id` → exception hẹp theo endpoint
-- **Khuyến nghị lab: PL2 + hybrid**
+- **Khuyến nghị theo các run v1.4: PL2 + hybrid**, vẫn bỏ lọt `hpp-mal-004`
+  (21/22 malicious bị chặn, 1/15 benign bị chặn); đây là v1.4, không phải v1.16
 
 ---
 
-# 10. Model: v1.1 ↔ v1.4 ↔ candidates v1.5–v1.11
+# 10. Model theo mốc thời gian
 
-| | v1.1 (baseline) | v1.4 (đang serve) | v1.5–v1.11 (thử nghiệm) |
-|---|---|---|---|
-| Macro-F1 | 0.929 (OOF lab) | **0.996** (external 10,211) | v1.11: 0.998 (+0.002) |
-| WAF-path corpus | baseline khóa | **0 lệch** so với v1.1; RUN-A/B 01/12 | không candidate nào promote |
-| Gate | A1–A7 PASS | A7 28/30; A1–A5 thật **NOT EVALUATED**; pseudo-family OOF 0.9975 (03/12) | track đóng; không đổi serve |
+- **v1.1:** baseline khóa, OOF lab macro-F1 0.929; A1–A5 và A7 PASS; A6 qua regression.
+- **v1.4:** promote 01/12; external macro-F1 0.996 trên 10,211 dòng.
+  WAF-path corpus 37 case không lệch quyết định so với v1.1;
+  A7 28/30, A1–A5 family-disjoint thật **NOT EVALUATED**.
+- **v1.5–v1.11:** không candidate nào promote. v1.11 external 0.998
+  so với v1.4 0.996 trên holdout 10,209 ngày 04/12 (+0.002 < 0.01).
+  Pseudo-family OOF v1.4 0.9975 (03/12) không thay thế family metadata thật.
+- **v1.16:** owner override cấu hình serve 13/12, CRS PL1;
+  external +0.0030 so với v1.4, dưới ngưỡng 0.01.
 
-A1–A5 family-disjoint thật: **NOT EVALUATED**. Dataset track đóng ở v1.11
-(macro-F1 chỉ +0.002 trên holdout, dưới ngưỡng 0.01); giữ v1.4.
+Các phép đo này khác nhau. Kết quả 37-case v1.16 riêng ở slide 11–14,
+chỉ dùng trong bản trình bày có điều kiện.
 
 ---
 
-# 11. Giới hạn (khai báo trung thực)
+# 11. Kết quả v1.16: CRS direct
 
-- 22/37 case corpus trùng exact với data train lab → một phần in-sample
+RUN-A `20261220T134434Z-d9079f65`: 111 hàng = 37 case × PL1–3;
+mỗi PL có 22 malicious + 15 benign. Số dưới đây là quan sát của runner
+được đếm lại từ evidence (EV-30/36), **chưa được chủ đồ án duyệt**.
+
+| PL | Malicious bị chặn | True bypass | Qua nhưng không effect | Benign bị chặn |
+|---:|---:|---:|---:|---:|
+| 1 | 18/22 | 1 | 3 | 0/15 |
+| 2 | 18/22 | 1 | 3 | 1/15 |
+| 3 | 22/22 | 0 | 0 | **10/15** |
+
+Một case `hpp-mal-004` có true bypass ở PL1 và PL2; không phải hai
+payload độc lập. PL3 chặn 22/22 malicious **và** 10/15 benign.
+
+---
+
+# 12. Kết quả v1.16: ML probe độc lập
+
+Trường `ml_enforcement` của RUN-A đo **toàn bộ 37 case ở mỗi PL**
+(22 malicious + 15 benign), tách khỏi CRS direct (EV-30/36).
+
+| PL | Malicious bị chặn | True bypass | Benign bị chặn nhầm |
+|---:|---:|---:|---:|
+| 1 | 21/22 | 0 | 0/15 |
+| 2 | 21/22 | 0 | 0/15 |
+| 3 | 21/22 | 0 | 0/15 |
+
+ML probe chặn `hpp-mal-004` ở cả ba PL; còn một malicious case
+không bị chặn ở mỗi PL nhưng **không có true bypass được ghi nhận**.
+Không suy ra outcome ML từ `pass_without_effect` của CRS direct.
+
+---
+
+# 13. Kết quả v1.16: Hybrid và false positive
+
+RUN-B `20261220T134740Z-6987cfa9`: 111 hàng = cùng 37 case × PL1–3
+(EV-31/36). Benign bị chặn là false positive **trong corpus lab**.
+
+| PL | Malicious bị chặn | True bypass | Qua nhưng không effect | Benign bị chặn nhầm |
+|---:|---:|---:|---:|---:|
+| 1 | 21/22 | 0 | 1 | 0/15 |
+| 2 | 21/22 | 0 | 1 | 1/15 |
+| 3 | 22/22 | 0 | 0 | **10/15** |
+
+**PL3: CRS direct và Hybrid đều chặn nhầm 10/15 benign.**
+Không nêu 22/22 malicious ở PL3 mà bỏ qua chi phí false positive này.
+Không ngoại suy 10/15 thành tỷ lệ production vì benign set chỉ có 15 case/PL.
+
+---
+
+# 14. Đọc đúng các outcome v1.16
+
+- `blocked`: HTTP **403** trên đúng route được đánh giá.
+- `true_bypass`: qua WAF **và** có application attack effect được ghi nhận.
+- `pass_without_effect`: HTTP **200**, không ghi nhận app effect;
+  **không** gọi là true bypass hoặc WAF-blocked.
+- `hpp-mal-004` ở CRS direct PL1/PL2 là **một case**, không phải hai payload
+  độc lập: HTTP 200, `semantic_effect=true`, có app evidence liên kết.
+  ML probe và Hybrid chặn case này ở các hàng tương ứng (EV-30/31/33).
+- ML probe độc lập đo 37 case/PL; trong Hybrid chỉ 19/18/5 request ở PL1/2/3
+  đi tới ML. Không so hai trường ML như cùng mẫu số (EV-36).
+
+Quyết định WAF, app effect và browser oracle là các loại evidence riêng.
+
+---
+
+# 15. Giới hạn: overlap, browser, false positive
+
+- Run v1.4 lịch sử: 22/37 case trùng exact với data train lab → một phần in-sample;
+  tái dựng recipe v1.16 cho 0 normalized lab-key matches, nhưng artifact thiếu
+  fit-sample manifest gốc (EV-39).
+  **Exact training-data overlap remains unverified because the original fit-sample
+  manifest is not linked to the evaluated model artifact.**
+- Browser oracle v1.16 chỉ kiểm `xss-de-mal-001` ở CRS direct PL1/PL2:
+  `not_executed`; không giải quyết các `pass_without_effect` khác (EV-32/33)
+- Benign set lab nhỏ (15 dòng/PL); PL3 chặn nhầm **10/15** ở CRS/Hybrid.
+  Không ngoại suy false-positive rate sang production.
+
+---
+
+# 16. Validity threats của các phép đo khác
+
 - A1–A5 family-disjoint thật **NOT EVALUATED**; pseudo-family OOF 0.9975 (03/12)
 - WAF-A-MoLE PL1–3: 0 bypass; parsing mở rộng: 0 true bypass
+  (phép đo riêng trước v1.16, không gộp với EV-30/31)
 - Holdout XSS chỉ payload-level, safety-neutralized — chưa chứng minh executable
 - sqlmap/wafw00f: 1 lần chạy mỗi cell — đối chiếu, không vét cạn
-- Benign set lab nhỏ (15 dòng) — chỉ báo, không ngoại suy production
+- Test, CI, browser và runtime trên commit nộp cuối chưa được xác minh
 
 ---
 
-# 12. Kết luận
+# 17. Kết luận theo từng phiên bản
 
-- Signature: bypass ở PL1–2 bằng **ngữ nghĩa đơn giản**, không cần obfuscation
-- ML: mạnh với family đã học, **blind ngoài phân phối** → cần hybrid
-- Kỹ thuật "kinh điển" (double encoding, case+comment, parsing discrepancy)
-  **không tạo bypass thật** — kết quả âm có giá trị
-- Đóng góp: quy trình đo tách bạch detected/blocked/bypass/effect +
-  corpus hash-khóa tái lập được
+- **v1.4 lịch sử:** CRS và hybrid PL1–2 có bypass thật `hpp-mal-004`;
+  ML v1.4 cho qua case này. Bảng theo kỹ thuật ở slide 5 chỉ thuộc v1.4.
+- **v1.16 được ghi 20/12:** CRS direct vẫn ghi một true-bypass case tại
+  PL1/2; ML probe và hybrid ghi 0 true bypass trên corpus ở các PL đã đo.
+  Hybrid còn 1 `pass_without_effect` ở PL1/2; PL3 có 10/15 benign bị chặn.
+- Corpus nhỏ, giới hạn overlap artifact và browser oracle vẫn mở; không
+  ngoại suy thành hiệu quả production hay tuyên bố model không leakage.
+- Các quan sát v1.16 chỉ được chuẩn bị trình bày **có điều kiện**;
+  chủ đồ án chưa phê duyệt báo cáo/slide.
+
+---
+
+# 18. Hướng phát triển
+
+- Lưu fit-sample manifest gắn với artifact để kiểm tra overlap trực tiếp.
+- Mở rộng corpus độc lập, benign đa dạng và browser oracle theo từng case.
+- Đánh giá trade-off malicious blocked / benign false positive khi điều chỉnh PL.
+- Chạy lại test, CI, kiểm tra browser và runtime trên commit nộp cuối;
+  ghi rõ phiên bản model và môi trường.
+- Chỉ xuất tài liệu chính thức sau khi nội dung Markdown được duyệt;
+  kiểm tra trực quan mọi trang PDF và slide PPTX.
 
 ---
 
 <!-- _class: lead -->
 
-# 13. Demo live
+# 19. Demo live
+
+Kết quả dưới đây là đối chứng đã ghi ở cấu hình override cổng app `:8083`;
+Compose hiện mặc định cổng app `:8080`. Cần kiểm tra lại runtime khi demo.
 
 ```
 $ curl "http://127.0.0.1:8081/product?id=1%2B1&id=1"     # qua CRS PL1
 HTTP 200  {"rows":[{"id":2,"username":"bob"}]}            # row 2, không phải row 1!
 
-$ curl "http://127.0.0.1:8083/product?id=1%2B1&id=1"     # app trực tiếp
+$ curl "http://127.0.0.1:8083/product?id=1%2B1&id=1"     # app trực tiếp, override lịch sử
 HTTP 200  {"rows":[{"id":2,"username":"bob"}]}            # app lỗ hổng thật
 
 # CRS PL3: cùng request → HTTP 403 Forbidden              # WAF chặn
@@ -181,14 +289,16 @@ HTTP 200  {"rows":[{"id":2,"username":"bob"}]}            # app lỗ hổng th�
 
 Bypass thật = effect quan sát được, không chỉ HTTP 200
 
+---
+
 <!-- _class: lead -->
 
-# 14. Sau G3: candidate v1.12 (09/12/2026)
+# 20. Phụ lục: candidate v1.12 (09/12/2026)
 
-- 2,080 d?ng c? family th?t, 35 families; family OOF macro-F1 0.9132 ? 0.9287
-- HttpParams external macro-F1 ch? t?ng 0.0010; payload-level, kh?ng family-disjoint
-- ML ch?n `hpp-mal-004`, nh?ng cho `de-mal-003` qua (kh?ng c? app effect)
-- Gate ?kh?ng miss m?i? th?t b?i ? **kh?ng promote; serve v?n v1.4**
-- G3/corpus/hash ?? k? kh?ng ??i
+- 2,080 dòng có family thật, 35 families; family OOF macro-F1 0.9132 → 0.9287
+- HttpParams external macro-F1 chỉ tăng 0.0010; payload-level, không family-disjoint
+- ML chặn `hpp-mal-004`, nhưng cho `de-mal-003` qua (không có app effect)
+- Gate "không miss mới" thất bại → **không promote; v1.4 vẫn là model serve tại thời điểm 09/12**
+- G3/corpus/hash đã ký không đổi
 
-Chi ti?t v? hashes: `results/tables/v1.12-family-candidate-20261209.md`
+Chi tiết và hashes: `results/tables/v1.12-family-candidate-20261209.md`

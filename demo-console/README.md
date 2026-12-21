@@ -33,10 +33,11 @@ Tuỳ chọn môi trường (mặc định đúng lab hiện tại):
 | `DEMO_CRS_PL3_URL` | `http://127.0.0.1:8085` | CRS PL3 cho ma trận |
 | `DEMO_MODEL_DIR` | `waf-ml/artifacts/v1.16` | Artifact cho ML Explainer (read-only) |
 
-Mọi upstream nằm trong allowlist cố định và bắt buộc loopback; API không bao giờ nhận URL
-từ người dùng nên không có SSRF. Console chỉ bind `127.0.0.1`, không có auth/CORS — đừng đổi
-sang `0.0.0.0`. Static asset trả `Cache-Control: no-store` nên không cần bump `?v=` hay hard
-refresh sau khi sửa JS/CSS.
+Upstream được cấu hình cho lab loopback; API không nhận URL trực tiếp từ người dùng.
+Audit trước đây ghi nhận redirect handler chấp nhận cổng loopback tùy ý ở mức handler;
+chưa có phép thử runtime end-to-end để đóng rủi ro này (tracker L-02). Console chỉ
+bind `127.0.0.1`, không có auth/CORS — đừng đổi sang `0.0.0.0`. Static asset trả
+`Cache-Control: no-store` nên không cần bump `?v=` hay hard refresh sau khi sửa JS/CSS.
 
 ## Kịch bản demo 3 phút
 
@@ -45,12 +46,20 @@ refresh sau khi sửa JS/CSS.
 | 1 | Tab **Request Journey**, preset `hpp-ben-001`, mode Hybrid, Gửi | allow, `pass_without_effect`, không app effect |
 | 2 | Preset `hpp-mal-001`, Hybrid, Gửi | `blocked`, CRS rule `942100` (+`949110`) |
 | 3 | Preset `hpp-mal-004`, mode **CRS-only**, Gửi | `true_bypass`: CRS PL1 cho qua, MySQL trả row 2 thay vì reference row 1 |
-| 4 | Vẫn `hpp-mal-004`, mode **Hybrid**, Gửi | `blocked` bởi ML v1.16 (SQLi ~0.75) — minh hoạ phòng thủ nhiều lớp |
+| 4 | Vẫn `hpp-mal-004`, mode **Hybrid**, Gửi | Lần kiểm LIVE 19/12 ghi nhận `blocked` bởi ML v1.16 (SQLi ~0.75); kiểm lại phản hồi hiện tại |
 | 5 | Tab **Parser X-ray**, Chạy | `?id=1+1` và `?id=1+1&id=1` cùng HTTP 200, cùng row 2; nhân đôi không đổi WAF/DB |
 | 6 | Tab **Ma trận so sánh**, `hpp-mal-004`, Chạy | PL1/PL2 CRS allow, PL3 block; ML block ở mọi PL |
 
 Hoặc dùng tab **Presenter** và phím ← → để tự chạy tuần tự 6 bước trên. Mở tab Presenter là
 bước 1 chạy ngay (không cần bấm Tiếp).
+Các kỳ vọng LIVE cần được xác nhận tại lúc demo. Replay RUN-A/B là evidence v1.4 lịch sử;
+hai run v1.16 riêng được ghi 20/12 và được chuẩn bị trình bày có điều kiện, chưa được
+chủ đồ án phê duyệt. Bảng full-corpus ở [báo cáo §13](../report/final-report-t03.md)
+và [review copy](../results/tables/v1.16-37case-review-20261220.md) tách CRS direct,
+ML probe độc lập và hybrid; ML trong hybrid chỉ nhận 19/18/5 request theo PL.
+CRS/hybrid PL3 chặn nhầm 10/15 benign trên corpus. Không dùng một hành trình LIVE
+hoặc tab Replay v1.4 làm bằng chứng cho toàn bộ run v1.16
+([submission readiness](../SUBMISSION-READINESS.md)).
 
 ## Tính năng
 
@@ -89,7 +98,7 @@ bước 1 chạy ngay (không cần bấm Tiếp).
 - Journey `hpp-mal-001` hybrid → `blocked` bởi CRS `942100`/`949110`.
 - Journey `hpp-mal-004` CRS-only → `true_bypass`; Hybrid → `blocked` bởi ML v1.16
   (sqli 0.7548, attack 0.7697). Đây là hành vi của model đang serve, khác bằng chứng v1.4
-  trong report (v1.4 cho qua ML) — điểm cộng cho phòng thủ lớp.
+  trong report (v1.4 cho qua ML). Đây là một quan sát LIVE 19/12, không phải kết quả 37-case v1.16.
 - X-ray: cả hai request `200`, MySQL `WHERE id = 1+1` trả row `2`, reference row `1`,
   `semantic_effect=true`; `duplication_changes_waf=false`, `duplication_changes_db_rows=false`.
 - Replay RUN-A và RUN-B: **111 rows** mỗi run, SHA-256 khớp, PL 37/37/37; true bypass duy

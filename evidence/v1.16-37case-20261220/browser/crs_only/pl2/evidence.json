@@ -1,0 +1,29 @@
+[
+  {
+    "case_id": "xss-de-mal-001",
+    "verification_mode": "waf_path",
+    "configuration": "crs_only",
+    "paranoia_level": 2,
+    "endpoint": "/comment",
+    "test_timestamp": "2026-12-20T13:58:16.948895+00:00",
+    "http_status": 200,
+    "reflected": false,
+    "request_method": "GET",
+    "request_url": "http://127.0.0.1:8081/comment?text=%25253Cscript%25253Edocument.title%25253D%252527DE-XSS%252527%25253C%25252Fscript%25253E",
+    "request_headers": {
+      "Host": "localhost:8081",
+      "X-Lab-Case-ID": "20261220T134434Z-d9079f65-browser-pl2-xss-de-mal-001",
+      "User-Agent": "experiment-runner/1.0",
+      "Accept": "application/json"
+    },
+    "executed": false,
+    "execution_status": "not_executed",
+    "execution_signal": "none",
+    "browser_error": null,
+    "screenshot_path": "xss-de-mal-001-crs_only-pl2.png",
+    "source_screenshot_path": "results/raw/browser/20261220T134434Z-d9079f65/crs_only/pl2/xss-de-mal-001-crs_only-pl2.png",
+    "commit_hash": "e4ccc20206ff9b6c18ce6a4e9054eb86db45e34c",
+    "corpus_sha256": "f725b20de8c35684c98df672824136ff48f0002c6e18e56edaa2363f19fab915",
+    "run_id": "20261220T134434Z-d9079f65"
+  }
+]
