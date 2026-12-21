@@ -36,10 +36,10 @@
 <body>
 <div class="hero">
   <h1>T03 — ML-based WAF &amp; Evasion Techniques</h1>
-  <div class="sub">Local authorized lab only. <strong>Project complete</strong> — served model <code>lr-tfidf-3cls-1.16</code> (owner override 13/12), CRS PL1. v1.16 does not beat v1.4 external by more than 0.01.</div>
+  <div class="sub">Local authorized lab only. <strong>Project primary: v1.16 · submission NOT_READY</strong> — served model <code>lr-tfidf-3cls-1.16</code> (owner override 13/12), CRS PL1. v1.16 does not beat v1.4 external by more than 0.01.</div>
   <div class="badges">
     <a href="https://github.com/Hoang-Minh-Hieu-2806/WAF-ML-Bypass/actions/workflows/ci.yml"><img src="https://github.com/Hoang-Minh-Hieu-2806/WAF-ML-Bypass/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-    <img src="https://img.shields.io/badge/status-completed-brightgreen" alt="status">
+    <img src="https://img.shields.io/badge/status-NOT_READY-orange" alt="status">
     <img src="https://img.shields.io/badge/tag-t03--submission--20261204-blue" alt="tag">
   </div>
 </div>
@@ -47,10 +47,10 @@
 <div class="grid">
   <div class="card"><b>35,256</b> fit rows (33,048 base + 2,208 balanced family rows, 63 families)</div>
   <div class="card"><b>0.9989</b> served v1.16 external macro-F1 (v1.4: 0.9959)</div>
-  <div class="card"><b>1</b> confirmed true bypass in 37-case corpus</div>
-  <div class="card"><b>0</b> WAF-A-MoLE true bypasses at PL1–PL3</div>
+  <div class="card"><b>CRS 1 · Hybrid 0</b> true-bypass cases in recorded v1.16 runs</div>
+  <div class="card"><b>0</b> WAF-A-MoLE true bypasses in the recorded historical run</div>
   <div class="card"><b>10/10</b> accented Vietnamese terms blocked at PL3 vs 0/10 at PL1</div>
-  <div class="card"><b>3/3</b> branches + final tag aligned</div>
+  <div class="card"><b>NOT_READY</b> submission state</div>
 </div>
 
 <section>
@@ -58,15 +58,15 @@
 <ul class="check">
   <li>✅ Frozen 37-case corpus with 4 evasion families; one confirmed <code>hpp-mal-004</code> true bypass with application effect.</li>
   <li>✅ CRS PL1–PL3 measured; PL3 blocks more malicious traffic but over-blocks benign, so PL1 remains the lab default.</li>
-  <li>✅ Three-class ML-WAF served with <code>/score</code> contract; v1.16 passes A1/A2 and is served by owner override (13/12); earlier candidates were evaluated honestly.</li>
-  <li>✅ Dataset rounds v1.8–v1.16 were evaluated without promotion until the owner override; the external gain over v1.4 stayed at +0.0030, below the 0.01 threshold.</li>
-  <li>✅ CI green on GitHub Actions, all test steps passing; final annotated tag points to the same commit as <code>main</code>.</li>
+  <li>✅ Three-class ML-WAF serves v1.16 (owner-selected primary 21/12; serving override 13/12); model and corpus limitations remain documented.</li>
+  <li>✅ v1.16 is the owner-selected project primary. Its external payload-level gain over v1.4 is +0.0030, below the recorded 0.01 threshold.</li>
+  <li>Submission remains NOT_READY: official PDF/PPTX are stale, and the final source/export review is outstanding.</li>
 </ul>
 <div class="note">Honest caveats stay visible: original 33,118 rows are family-disjoint <strong>NOT EVALUATED</strong>; external holdout is payload-level, not family-disjoint. See <a href="waf-ml/MODEL_CARD.md">model card</a> and <a href="report/final-report-t03.md">final report</a>.</div>
 </section>
 
 <section>
-<h2>Confirmed true-bypass rate by technique (hybrid path)</h2>
+<h2>Historical v1.4 true-bypass rate by technique (hybrid path)</h2>
 <div class="row"><span>Case variation + comment</span><div class="track"><div class="fill" style="width:0%"></div></div><span class="value">0%</span></div>
 <div class="row"><span>Double encoding</span><div class="track"><div class="fill" style="width:0%"></div></div><span class="value">0%</span></div>
 <div class="row"><span>HPP — PL1/PL2</span><div class="track"><div class="fill warn" style="width:20%"></div></div><span class="value">20%</span></div>
@@ -87,7 +87,7 @@
 <div class="row"><span>v1.14 balanced OOF</span><div class="track"><div class="fill" style="width:91.67%"></div></div><span class="value">0.917</span></div>
 <div class="row"><span>v1.16 balanced OOF</span><div class="track"><div class="fill" style="width:92.54%"></div></div><span class="value">0.925</span></div>
 <div class="row"><span>v1.16 external (served)</span><div class="track"><div class="fill ok" style="width:99.89%"></div></div><span class="value">0.999</span></div>
-<div class="note">Protocols differ: external rows are payload-level holdout; family OOF rows use <code>StratifiedGroupKFold(5, group=family)</code>. v1.16 is served by owner override; its external gain over v1.4 is +0.0030. Sources: <a href="report/v1.10-analysis-20261204.md">v1.10 analysis</a>, <a href="results/tables/v1.14-large-seclists-20261212.md">v1.14 table</a>, <a href="results/tables/v1.16-balanced-20261213.md">v1.16 table</a>.</div>
+<div class="note">Protocols differ: external rows are payload-level holdout; family OOF rows use <code>StratifiedGroupKFold(5, group=family)</code>. v1.16 is the owner-selected primary; its external gain over v1.4 is +0.0030. Sources: <a href="report/v1.10-analysis-20261204.md">v1.10 analysis</a>, <a href="results/tables/v1.14-large-seclists-20261212.md">v1.14 table</a>, <a href="results/tables/v1.16-balanced-20261213.md">v1.16 table</a>.</div>
 </section>
 
 <section>

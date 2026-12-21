@@ -62,3 +62,7 @@ Marp CLI 4.5.1 rendered the current slide source SHA-256 `b55f48a281b4b9726a2ac1
 - The official-name PDF/PPTX files are stale; M-02 remains open until the approved source is used for final official exports and the owner accepts them. The visual-review work for the separate candidates is complete.
 - Open findings and evidence gaps in `REMEDIATION-TRACKER.md` still require owner disposition. Final-commit tests, CI, live model/version check, browser UI check, and any redirect runtime claim need evidence tied to the actual submission state if those claims are to be made.
 - A final submission revision, artifact list, and decision record do not exist. This task expressly forbids committing or pushing; no Git publication is implied by the candidate package.
+
+## Owner decision update — 2026-12-21
+
+The project owner has now selected v1.16 as the primary version for the entire project (EV-42). This supersedes this report's earlier description of v1.16 as conditional-presentation-only. The path-specific counts and limitations above remain the recorded evidence; the decision changes project version framing, not the measurements. v1.4 remains historical evidence. `NOT_READY` remains because the official-name exports are stale, source corrections/rendering are outstanding, and the owner has not approved every document/conclusion in this package.

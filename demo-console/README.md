@@ -53,8 +53,7 @@ bind `127.0.0.1`, không có auth/CORS — đừng đổi sang `0.0.0.0`. Static
 Hoặc dùng tab **Presenter** và phím ← → để tự chạy tuần tự 6 bước trên. Mở tab Presenter là
 bước 1 chạy ngay (không cần bấm Tiếp).
 Các kỳ vọng LIVE cần được xác nhận tại lúc demo. Replay RUN-A/B là evidence v1.4 lịch sử;
-hai run v1.16 riêng được ghi 20/12 và được chuẩn bị trình bày có điều kiện, chưa được
-chủ đồ án phê duyệt. Bảng full-corpus ở [báo cáo §13](../report/final-report-t03.md)
+hai run v1.16 riêng được ghi 20/12; chủ đồ án đã chọn v1.16 làm phiên bản chính ngày 21/12 (EV-42). Bảng full-corpus ở [báo cáo §13](../report/final-report-t03.md)
 và [review copy](../results/tables/v1.16-37case-review-20261220.md) tách CRS direct,
 ML probe độc lập và hybrid; ML trong hybrid chỉ nhận 19/18/5 request theo PL.
 CRS/hybrid PL3 chặn nhầm 10/15 benign trên corpus. Không dùng một hành trình LIVE

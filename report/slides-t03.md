@@ -14,7 +14,7 @@ Nhóm T03 · 5 thành viên · nội dung gốc 04/12/2026 · cập nhật hồ 
 
 Cấu hình lab hiện tại (owner override 13/12/2026): serve **v1.16** · CRS PL1
 Các bảng lịch sử ở slide 5–10 dùng run khóa **v1.4**; kết quả v1.16 riêng ở slide 11–13 lấy từ run 20/12 (EV-30/31/36)
-`CONDITIONALLY_APPROVED_FOR_PRESENTATION`: chuẩn bị trình bày có giới hạn; **chưa được chủ đồ án/giảng viên duyệt** (EV-40)
+Ngày 21/12/2026, chủ đồ án chọn v1.16 làm phiên bản chính toàn đồ án (EV-42). Kết quả 37-case v1.16 là kết quả hiện hành; v1.4 giữ vai trò lịch sử. Lựa chọn này không thay cho rà soát kết luận và giới hạn còn mở. Hồ sơ vẫn `NOT_READY`.
 
 ---
 
@@ -148,7 +148,7 @@ Flask first-value-wins → MySQL đánh giá `WHERE id = 1+1` → row 2
   external +0.0030 so với v1.4, dưới ngưỡng 0.01.
 
 Các phép đo này khác nhau. Kết quả 37-case v1.16 riêng ở slide 11–14,
-chỉ dùng trong bản trình bày có điều kiện.
+là kết quả đánh giá hiện hành theo quyết định chọn v1.16 làm bản chính; các số liệu lịch sử v1.4 không thay thế kết quả này.
 
 ---
 
@@ -156,7 +156,7 @@ chỉ dùng trong bản trình bày có điều kiện.
 
 RUN-A `20261220T134434Z-d9079f65`: 111 hàng = 37 case × PL1–3;
 mỗi PL có 22 malicious + 15 benign. Số dưới đây là quan sát của runner
-được đếm lại từ evidence (EV-30/36), **chưa được chủ đồ án duyệt**.
+được đếm lại từ evidence (EV-30/36), **được ghi nhận theo EV-42; vẫn cần rà soát nội dung cuối**.
 
 | PL | Malicious bị chặn | True bypass | Qua nhưng không effect | Benign bị chặn |
 |---:|---:|---:|---:|---:|
@@ -253,7 +253,7 @@ Quyết định WAF, app effect và browser oracle là các loại evidence riê
   Hybrid còn 1 `pass_without_effect` ở PL1/2; PL3 có 10/15 benign bị chặn.
 - Corpus nhỏ, giới hạn overlap artifact và browser oracle vẫn mở; không
   ngoại suy thành hiệu quả production hay tuyên bố model không leakage.
-- Các quan sát v1.16 chỉ được chuẩn bị trình bày **có điều kiện**;
+- Chủ đồ án đã chọn v1.16 làm phiên bản chính; các quan sát corpus vẫn phải được đọc cùng giới hạn nêu trên;
   chủ đồ án chưa phê duyệt báo cáo/slide.
 
 ---

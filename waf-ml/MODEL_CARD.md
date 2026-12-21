@@ -9,7 +9,7 @@ detector.
 
 ## Served model
 
-The lab serves `lr-tfidf-3cls-1.16` with CRS at PL1, by owner override on 13/12/2026. v1.16 is a balanced candidate: 35,256 fit rows, 2,208 family rows across 63 families (736 per class), family-disjoint OOF macro-F1 0.9254, and external payload-level macro-F1 0.9989 versus 0.9959 for v1.4 (+0.0030, below the 0.01 significance threshold). v1.4 remains the stronger model on the 2,082-row family set when predicting directly (0.9128 vs 0.8403 for v1.10). Candidates v1.5 through v1.15 were not promoted.
+The lab serves `lr-tfidf-3cls-1.16` with CRS at PL1. On 21/12/2026 the project owner selected v1.16 as the primary version for the whole project (EV-42); the serving override was first applied on 13/12/2026. v1.16 has 35,256 fit rows, 2,208 family rows across 63 families (736 per class), family-disjoint OOF macro-F1 0.9254, and external payload-level macro-F1 0.9989 versus 0.9959 for v1.4 (+0.0030, below the 0.01 significance threshold). v1.4 remains the stronger model on the 2,082-row family set when predicting directly (0.9128 vs 0.8403 for v1.10). The owner's version choice establishes project scope; it does not establish that v1.16 beats v1.4 on every metric.
 
 ## Training data and method
 
@@ -56,7 +56,7 @@ The lab serves `lr-tfidf-3cls-1.16` with CRS at PL1, by owner override on 13/12/
 
 ## Promotion decision
 
-The dataset-expansion track closed at v1.11 and no candidate from v1.5 through v1.15 was promoted. On 13/12/2026 the project owner overrode the default and switched the lab to serve v1.16 (CRS PL1) for the demo; this is an owner decision, not new evidence that v1.16 beats v1.4.
+The dataset-expansion track closed at v1.11 and no candidate from v1.5 through v1.15 was promoted. On 21/12/2026 the project owner selected v1.16 as primary for the whole project; the lab serves it with CRS PL1. This is a version-selection decision, not new experimental evidence that v1.16 beats v1.4 on every metric.
 
 ## Evidence
 

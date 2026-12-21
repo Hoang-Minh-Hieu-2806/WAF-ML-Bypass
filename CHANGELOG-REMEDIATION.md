@@ -161,3 +161,7 @@ These source changes improve the stated scope but do not provide a new experimen
 ### Scope and impact
 
 Only the four remediation-management Markdown files listed above were created/rewritten in this pass. No report, slide source, export, code, dataset, model artifact, locked result, or baseline was changed by this pass. The four pre-existing modified documentation files remain modified and unstaged.
+
+## 2026-12-21 — Owner selects v1.16 as the project primary version
+
+Recorded the owner's decision (EV-42) to use v1.16 as the primary version across the project. Updated the README, dashboard, final-report opening, slide opening, model card, demo guidance and readiness/tracker framing. Preserved v1.4 run attribution and historical results. This choice does not change measurements or close remaining limitations; `NOT_READY` remains because official exports are stale and review/correction gates remain open.

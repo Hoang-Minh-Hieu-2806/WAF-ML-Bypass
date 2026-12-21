@@ -38,7 +38,7 @@ Kỳ vọng:
 {"status":"ok","model_version":"lr-tfidf-3cls-1.16"}
 ```
 
-Nói với thầy: "Nếu `/health` thực tế trả v1.16, đây là cấu hình demo theo owner override 13/12. Bảng 37 case lịch sử v1.4 và hai run v1.16 ngày 20/12 là bằng chứng riêng. Kết quả v1.16 trong báo cáo §13 và slide 11–13 chỉ được chuẩn bị trình bày có điều kiện; chủ đồ án chưa phê duyệt."
+Nói với thầy: "Chủ đồ án đã chọn v1.16 làm phiên bản chính toàn đồ án ngày 21/12 (EV-42). Hai run 37-case v1.16 ngày 20/12 là kết quả hiện hành; bảng v1.4 vẫn là bằng chứng lịch sử riêng. Kết quả v1.16 và các giới hạn của nó được trình bày tại báo cáo §13 và slide 11–16."
 
 Trước khi trình bày kết quả 37-case v1.16, đối chiếu [bản review](../results/tables/v1.16-37case-review-20261220.md) và `SUBMISSION-READINESS.md`: nêu riêng CRS direct, ML probe độc lập và hybrid, cùng PL3 chặn nhầm 10/15 benign ở CRS/hybrid. Không gọi một hành trình LIVE đơn lẻ là đánh giá toàn bộ corpus.
 
@@ -85,7 +85,7 @@ Kỳ vọng lần lượt:
 403
 ```
 
-Nói với thầy: "Benign vào được, SQLi/XSS bị CRS chặn ở PL1 — đúng cấu hình lab đang nộp."
+Nói với thầy: "Chủ đồ án đã chọn v1.16 làm phiên bản chính toàn đồ án ngày 21/12 (EV-42). Hai run 37-case v1.16 ngày 20/12 là kết quả hiện hành; bảng v1.4 vẫn là bằng chứng lịch sử riêng. Kết quả v1.16 và các giới hạn của nó được trình bày tại báo cáo §13 và slide 11–16."
 
 ## 4. Chốt bằng evidence repo (20 giây)
 
@@ -103,7 +103,7 @@ Chỉ cần mở dashboard, chỉ vào biểu đồ macro-F1 và nói: v1.11 ful
 
 ## Nếu thầy hỏi vì sao lại serve v1.16
 
-Nói: "v1.16 là bản cân bằng 3 lớp (736 dòng/lớp, 63 family), OOF macro-F1 0.9254; owner override dùng cho lab/demo. External payload-level chỉ hơn v1.4 `0.0030`, dưới ngưỡng `0.01`. Hai run 37-case v1.16 ngày 20/12 được trình bày có điều kiện: CRS direct có một true-bypass case ở PL1/2; ML probe và hybrid ghi 0 true bypass; CRS/hybrid PL3 chặn nhầm 10/15 benign. Đây là corpus lab nhỏ và chưa có phê duyệt của chủ đồ án." Chi tiết: `results/tables/v1.16-balanced-20261213.md` và `results/tables/v1.16-37case-review-20261220.md`.
+Nói: "v1.16 là phiên bản chính do chủ đồ án chọn ngày 21/12; có 736 dòng/lớp, 63 family và OOF macro-F1 0.9254. External payload-level chỉ hơn v1.4 0.0030, dưới ngưỡng 0.01. Hai run 37-case ngày 20/12: CRS direct có một true-bypass case ở PL1/2; ML probe và hybrid ghi 0 true bypass; CRS/hybrid PL3 chặn nhầm 10/15 benign. Đây là corpus lab nhỏ; các giới hạn và blockers hồ sơ vẫn cần được công khai."
 
 ## Evidence liên quan
 

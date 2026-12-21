@@ -17,10 +17,12 @@ owner override cấu hình lab để serve `lr-tfidf-3cls-1.16` với CRS PL1, t
 thái cấu hình/owner decision, không thay đổi lịch sử các phép đo ở trên. Corpus
 37-case RUN-A/RUN-B khóa trong báo cáo là evidence v1.4. Hai run riêng cho v1.16
 được ghi ngày 20/12/2026 (EV-30/EV-31). Chỉ dẫn
-`CONDITIONALLY_APPROVED_FOR_PRESENTATION` cho phép chuẩn bị phần trình bày số liệu
-v1.16 ở §13 với giới hạn công khai; đây không phải phê duyệt của chủ đồ án hoặc
-giảng viên (EV-40). Không suy rộng kết quả v1.4 sang v1.16. Bản review nguồn:
-`results/tables/v1.16-37case-review-20261220.md`. Báo cáo Markdown vẫn chờ duyệt.
+Ngày 21/12/2026, chủ đồ án chọn v1.16 làm phiên bản chính của toàn bộ đồ án
+(EV-42). Vì vậy, các run 37-case v1.16 riêng ở §13 là kết quả đánh giá hiện hành;
+run khóa v1.4 vẫn giữ vai trò bằng chứng lịch sử và không được gán lại cho v1.16.
+Quyết định phiên bản không tự phê duyệt mọi kết luận trong báo cáo. Bản review
+nguồn: `results/tables/v1.16-37case-review-20261220.md`; các giới hạn nêu tại §13
+vẫn áp dụng. Báo cáo Markdown cần được rà soát cuối cùng trước khi nộp.
 
 ---
 
@@ -379,20 +381,20 @@ family, OOF macro-F1 0.9254; external 0.9989 so với 0.9959 của v1.4, tức +
 ngưỡng 0.01). Đây là quyết định vận hành của chủ đồ án, không phải kết luận mới
 của bằng chứng: các kết quả và giới hạn ở trên giữ nguyên, 33,118 dòng gốc vẫn
 **NOT EVALUATED** family-disjoint. Các run riêng 37-case v1.16 được ghi ngày
-20/12/2026; kết quả quan sát của chúng được trình bày có điều kiện ở §13,
+20/12/2026; kết quả quan sát của chúng là kết quả đánh giá hiện hành theo quyết định EV-42, với giới hạn ở §13,
 chưa phải kết luận được chủ đồ án phê duyệt.
 Chi tiết model: `results/tables/v1.16-balanced-20261213.md`; artifact review:
 `results/tables/v1.16-37case-review-20261220.md`.
 
 ---
 
-## 13. Đánh giá 37-case v1.16 để chuẩn bị trình bày (20/12/2026)
+## 13. Đánh giá 37-case v1.16 — kết quả phiên bản chính (20/12/2026)
 
 Phần này tách khỏi bảng v1.4 lịch sử ở §4–§11. RUN-A
 `20261220T134434Z-d9079f65` đo CRS direct và ML probe độc lập; RUN-B
 `20261220T134740Z-6987cfa9` đo hybrid. Mỗi run có 111 hàng = 37 case × PL1–3;
 mỗi PL gồm 22 malicious và 15 benign. Các số là trường aggregate của runner đã
-được đếm lại từ `results.json` (EV-30/31/36), chưa được chủ đồ án phê duyệt.
+được đếm lại từ `results.json` (EV-30/31/36); chủ đồ án đã chọn v1.16 làm phiên bản chính (EV-42), còn giới hạn evidence được nêu ngay dưới đây.
 
 | Đường chạy | PL | Malicious bị chặn | `true_bypass` | `pass_without_effect` | Benign bị chặn nhầm |
 |---|---:|---:|---:|---:|---:|
