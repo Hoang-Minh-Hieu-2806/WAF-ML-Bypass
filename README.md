@@ -1064,7 +1064,7 @@ Khi nộp: lấy source từ git (không copy folder) — `.env` chứa mật kh
 - [x] Analyze results — `results/tables/t03-final-synthesis-20261115.md` (per-technique × PL1–3, CRS/ML/hybrid)
 - [x] CRS hardening — thu hẹp thành khuyến nghị PL; không đổi rule CRS (`report/final-report-t03.md` §7)
 - [x] Final report — `report/final-report-t03.md`
-- [ ] Final presentation export — `report/slides-t03.pptx` / `.pdf` cần xuất lại từ Markdown đã duyệt và kiểm tra từng trang; xem `SUBMISSION-READINESS.md`
+- [x] Final presentation export — refreshed 20-slide PDF/PPTX from the current source and checked (EV-43); content review gates remain in `SUBMISSION-READINESS.md`
 
 ---
 

@@ -165,3 +165,7 @@ Only the four remediation-management Markdown files listed above were created/re
 ## 2026-12-21 — Owner selects v1.16 as the project primary version
 
 Recorded the owner's decision (EV-42) to use v1.16 as the primary version across the project. Updated the README, dashboard, final-report opening, slide opening, model card, demo guidance and readiness/tracker framing. Preserved v1.4 run attribution and historical results. This choice does not change measurements or close remaining limitations; `NOT_READY` remains because official exports are stale and review/correction gates remain open.
+
+## 2026-12-21 — Regenerated primary-version presentation exports
+
+Rendered the current 20-slide source with Marp CLI 4.5.1 to the official-name PDF and PPTX. Verified 20 pages/slides, checked PDF text bounds (zero blocks outside page), visually reviewed the 20-page contact sheet, and recorded source/output hashes in EV-43. The v1.4 evidence and model artifacts were not changed. Full submission readiness remains NOT_READY while content and other project gates remain open.

@@ -1,7 +1,7 @@
 # T03 Submission Readiness
 
 **Updated:** 2026-12-21  
-**Repository:** `HEAD=origin/main=e4ccc20206ff9b6c18ce6a4e9054eb86db45e34c` at inspection. Worktree has pre-existing and current uncommitted documentation edits; evidence package and management documents remain untracked. No commit or push in this preparation pass.  
+**Export base revision:** `2d51c4cd6e5381dc032b8333b604823b610b0417`; the slide source was subsequently revised, hashed in EV-09, and rendered into the current PDF/PPTX in EV-43.
 **Audit evidence baseline:** `AUDIT-FULL-20261220.md` (test and runtime observations refer to the commits/environments stated there, not automatically to the current worktree).
 
 ## Verdict
@@ -10,7 +10,7 @@
 
 ## Final review decision gate — 2026-12-21
 
-**Gate status: OWNER SELECTED v1.16 AS THE PROJECT PRIMARY VERSION (EV-42); TECHNICAL/DOCUMENTATION CLOSURE AND OFFICIAL EXPORTS PENDING.** This supersedes the prior conditional-presentation-only version framing. It does not waive disclosed limitations or close remaining submission blockers.
+**Gate status: OWNER SELECTED v1.16 AS THE PROJECT PRIMARY VERSION (EV-42); TECHNICAL/DOCUMENTATION CLOSURE AND FINAL SUBMISSION REVIEW PENDING.** This supersedes the prior conditional-presentation-only version framing. It does not waive disclosed limitations or close remaining submission blockers.
 
 **Owner decisions:** Option A (2026-12-20; EV-24) required a separate v1.16 evaluation; on 2026-12-21 the owner selected v1.16 as primary for the whole project (EV-42). These are management decisions, not experimental evidence.
 
@@ -19,16 +19,16 @@
 | Option A selected by owner | **Recorded** | Management record in this file (EV-24); not experimental evidence |
 | v1.4 results are historical evidence | **Verified** | Locked 2026-11-14 RUN-A/B JSON (EV-02/EV-03); v1.4 must not be replaced by unconfirmed data |
 | v1.16 37-case evaluation is a required closure condition | **Runs recorded; v1.16 result draft prepared** | Separate direct + ML-probe RUN-A and hybrid RUN-B exist (EV-30/31), each 111 rows; report §13 and slides 11–13 show path-specific counts and limitations under EV-40 |
-| Decision A condition complete | **NOT MET — owner review pending** | EV-33 dispositions `pass_without_effect` (RUN-A: 3/3/0; RUN-B: 1/1/0 by PL), but no owner adoption or final Markdown approval is recorded |
+| Decision A evaluation/version selection | **Recorded** | The v1.16 37-case runs are present and the owner selected v1.16 as project primary (EV-30/31/42); interpretation limits and final document review remain open |
 | Markdown owner approval | **Pending** | Owner has not approved the Markdown; no document is marked APPROVED |
-| Official PDF/PPTX export | **Pending** | 20-page PDF and 20-slide PPTX candidate exported and visually reviewed (EV-41); not official without owner approval |
+| Official-name PDF/PPTX export | **Refreshed** | Current source rendered to 20-page PDF and 20-slide PPTX; hashes and checks in EV-43 |
 | Verdict | **NOT_READY** | Unchanged |
 
 Option B (submit with v1.16 not evaluated on the 37-case corpus) was **not selected**.
 
-Existing exports remain non-official and stale: direct extraction from the existing PDF shows `Serve: v1.4` on page 1 and `v1.4 (đang serve)` on page 10. All 13 old PPTX images were inspected at full resolution (EV-13); they are legible without obvious clipping, but several claims are superseded by the **20-slide** current Markdown source. Tests, CI, live service state, Playwright, and redirect runtime have not been revalidated on a final submission commit. No claim of current test/CI success is made here.
+The old exports contained superseded v1.4 serving wording (EV-12/13). They were replaced on 2026-12-21 with exports from the current source; the refreshed PDF and PPTX each contain 20 pages/slides (EV-43). Tests, CI, live service state, Playwright, and redirect runtime have not been revalidated on a final submission commit. No claim of current test/CI success is made here.
 
-The prior candidate was rendered from source SHA-256 `b55f48a281b4b9726a2ac171b9aba54c48d2d9512bb510c9b41d131e53908a4d`; the current source hash is indexed in EV-09 and requires a new render. Marp CLI 4.5.1 generated `report/slides-t03-v116-candidate.pdf` (20 pages, SHA-256 `23351ae1e9fa463500f8d03c883b0f733c735e359573c9c14a26187b74d4e735`) and `report/slides-t03-v116-candidate.pptx` (20 image-based slides, SHA-256 `0d808773e015e0bf83f3ab270e028d7f9b0be09b80fdbe7de080b031347b1357`). All PDF pages and PPTX slide images were visually inspected; PDF text bounds had no page overflow. An initial slide 7 clipping issue was corrected before both candidates were rebuilt. This review verifies candidate layout, not owner approval or live runtime behavior (EV-41).
+The prior candidate pair remains indexed in EV-41 as historical. The current official-name PDF/PPTX were rendered from source SHA-256 ``ae08b1951394ac0d70da4c050597a6410ea4c4c3110c88174b00198518c6ec9d``. PDF SHA-256 ``facabf22314e706e02bbc18be54c7490714e7bb32ff6591e5b632c8d79020cb7`` (20 pages); PPTX SHA-256 ``645dae028322b2b44ad4dcadc628d011f41493000ddb0f70ac1cc60b1d9c5f40`` (20 slides). PyMuPDF found no text blocks outside the PDF page bounds; all 20 pages were reviewed in a contact sheet (EV-43). This records layout and export integrity, not approval of every report conclusion or a live runtime check.
 
 ## Documentation review — 2026-12-21
 
@@ -43,7 +43,7 @@ The prior candidate was rendered from source SHA-256 `b55f48a281b4b9726a2ac171b9
 | `demo-console/static/app.js` | Speaker notes trong Presenter | LIVE v1.16 phải kiểm phản hồi; Replay v1.4 lịch sử | Demo console record 19/12, EV-27 | Wording/syntax checked; browser **CHƯA KIỂM CHỨNG** |
 | `demo-console/README.md` | Kịch bản và record LIVE 19/12 | v1.16 primary results; v1.4 Replay | EV-30/31/36/40, manual record 19/12 | Wording updated; LIVE mới **CHƯA KIỂM CHỨNG** |
 | `report/final-report-t03.md` | Báo cáo gốc và §13 v1.16 | v1.1 baseline; v1.4 RUN-A/B; v1.16 run riêng, owner-selected primary | EV-30/31/33/36/39/40 | Draft; số liệu mới có giới hạn, owner approval pending |
-| `report/slides-t03.md` | Nguồn Marp 20 slide | v1.4 lịch sử ở slide 5–10; v1.16 primary results ở slide 11–13 | EV-30/31/33/36/39/40/41 | Draft; candidate đã render và xem trực quan; chờ chủ đồ án duyệt |
+| `report/slides-t03.md` | Nguồn Marp 20 slide | v1.4 lịch sử ở slide 5–10; v1.16 primary results ở slide 11–13 | EV-30/31/33/36/39/40/41 | Draft; source rendered to current exports (EV-43); final content review pending |
 | `waf-ml/MODEL_CARD.md` | Phiên bản, dữ liệu, giới hạn model | v1.16 served; v1.4 lịch sử | Artifact metrics và bảng v1.16 | Nguồn hiện có; chưa kiểm runtime mới |
 | `AUDIT-FULL-20261220.md` | Audit tại baseline được ghi trong file | v1.4 evidence; v1.16 cấu hình audit | Audit record, run/artifact hashes | Lịch sử; không coi là test hiện tại |
 | `EVIDENCE-INDEX.md` | Nguồn, hash và mức xác minh | Tách v1.4/v1.16 | EV-01–EV-41 | Draft; chờ duyệt |
@@ -108,7 +108,7 @@ The runner’s aggregate recorded direct-path outcomes (malicious blocked /22; b
 | Historical evidence | v1.4 locked 37-case RUN-A/RUN-B (2026-11-14) | **Preserved**; must not be replaced by unconfirmed data |
 | v1.16 primary-version evidence | v1.16 37-case evaluation | **Runs/recount recorded (EV-30/31/36); path-specific counts and caveats are recorded; version decision EV-42** |
 | Documentation review | Nine EV-40 Markdown documents plus supporting context | **Draft reconciled; owner approval pending** |
-| PDF/PPTX export | `report/slides-t03.pdf`, `report/slides-t03.pptx` | **Old files stale (EV-12/13); 20-slide candidate pair exported/reviewed against the prior source (EV-41); now stale after EV-42 source edits and requires a fresh export/review** |
+| PDF/PPTX export | `report/slides-t03.pdf`, `report/slides-t03.pptx` | **Current 20-page/slide files rendered and checked (EV-43); prior candidates remain historical (EV-41)** |
 
 Owner options (recorded for provenance):
 
@@ -124,8 +124,8 @@ Owner confirmed Option A on 2026-12-20. Neither option by itself changes the sub
 | Final report Markdown | **v1.16 result draft reconciled; owner approval pending** | Historical v1.4 sections remain separate; §13 now states v1.16 CRS direct, full-corpus ML probe and hybrid counts with denominators and PL3 10/15 benign FP (EV-30/31/36). Artifact overlap and browser limits remain explicit (EV-32/39); sqlmap/wafw00f and arithmetic-blind-spot caveats remain scoped. Current hash is in EV-08. | Owner reviews path-specific claims, limitations and full source before final adoption. |
 | Slide-source Markdown | **v1.16 result draft reconciled; owner review pending** | Current 20-slide source keeps v1.4 historical tables at slides 5–10 and puts v1.16 results, FP trade-off and outcome interpretation at slides 11–13; limitations, conclusion and future work follow. Current hash is in EV-09. | Candidate rendered and visually reviewed (EV-41); obtain owner approval before official submission. |
 | README and demo notes | **Partially verified** | Current wording distinguishes submission status and historical results; hashes are indexed in `EVIDENCE-INDEX.md`. `report/DEMO.md` now labels three exact `/score` vectors as illustrative; no matching preserved capture or all-commands 15/12 log was found (EV-11). | Check actual `/score` values and model health during the live demo; do not treat illustrative probabilities as measured evidence. |
-| PDF export | **20-page candidate visually reviewed; old export stale** | Old PDF has superseded v1.4 serving wording (EV-12). Candidate PDF hash `23351ae1e9fa463500f8d03c883b0f733c735e359573c9c14a26187b74d4e735`; every page inspected and text bounds checked (EV-41). | Owner approves source and candidate before official export or submission. |
-| PPTX export | **20-slide candidate visually reviewed; old export stale** | Old 13-slide PPTX has superseded wording (EV-13). Candidate PPTX hash `0d808773e015e0bf83f3ab270e028d7f9b0be09b80fdbe7de080b031347b1357`; every slide image inspected (EV-41). | Owner approves source and candidate before official export or submission. |
+| PDF export | **20-page current export rendered and visually reviewed** | Refreshed PDF SHA-256 ``facabf22314e706e02bbc18be54c7490714e7bb32ff6591e5b632c8d79020cb7``; 20 pages and no out-of-page text blocks (EV-43). | Final owner review of slide/report content remains pending. |
+| PPTX export | **20-slide current export rendered and visually reviewed** | Refreshed PPTX SHA-256 ``645dae028322b2b44ad4dcadc628d011f41493000ddb0f70ac1cc60b1d9c5f40``; 20 slides (EV-43). | Final owner review of slide/report content remains pending. |
 | Model/version statements | **Partially verified** | `MODEL_CARD.md`, v1.16 table, Compose default, README, and current Markdown source describe v1.16 owner override; locked RUN-A/B evidence is labeled v1.4. | Verify actual model version from the lab at presentation time. Do not infer live state from Compose defaults or historical owner notes. |
 | 37-case evaluation | **v1.16 primary-version evidence; owner adoption pending** | Locked runs remain v1.4. New v1.16 direct/probe and hybrid runs each contain 111 rows across 37 cases × 3 PL (EV-30/31); counts and `pass_without_effect` rows were recounted/dispositioned (EV-33/36). | Owner reviews full JSON, browser limits and wording under Decision A before final claims. |
 | Dataset independence | **Historical limitation verified; current v1.16 recipe reconstructed** | Audit and v1.5.1 table report 22/37 exact historical v1.4 lab-data overlaps. Current v1.16 data-only reconstruction matches artifact row counts and has 0 normalized lab-key matches (EV-39); the artifact has no original fit-sample manifest. | Keep 22/37 scoped to v1.4. Report the reconstructed 0 normalized matches with its artifact-level limit; exact original artifact-fit overlap remains **CHƯA KIỂM CHỨNG**. |
@@ -177,7 +177,7 @@ Mechanism wording check: final-result sections now identify the `1+1` case as an
 5. Tag name date differs from target commit date; preserve the tag and explain it.
 6. Historical v1.4 lab data have 22/37 exact input overlaps; the current v1.16 recipe reconstruction has 0 normalized lab-key matches, while original artifact-fit exact overlap is not directly established (EV-39).
 7. v1.16 37-case runs are recorded (EV-30/31), and `pass_without_effect` rows are dispositioned in EV-33; the v1.16 primary-version decision is recorded; the evidence limitations remain. Browser oracle covers only `xss-de-mal-001` at CRS PL1/2 (EV-32).
-8. Existing official-name PDF/PPTX remain stale; candidate PDF/PPTX were visually reviewed (EV-41). PPTX slide text is rasterized into images.
+8. Official-name PDF/PPTX were refreshed from the current slide source and checked (EV-43). Prior candidate exports remain historical (EV-41).
 
 ## Conditions to change verdict
 
@@ -188,7 +188,7 @@ Mechanism wording check: final-result sections now identify the `1+1` case as an
 3. Extract readable text where available and inspect every rendered page/slide visually for fonts, clipping, layout, images and tables. PPTX image slides require visual review even if text extraction returns nothing.
 4. Compare every report/slide number and version label with the cited run or table; specifically check v1.4 historical versus v1.16 primary results, PL3 benign FP, overlap and browser limits. Record reviewer, date, source/export hashes and corrections. Owner approval is required before any export is called official.
 
-Candidate PDF/PPTX were produced and visually reviewed on 2026-12-21 (EV-41); neither is owner-approved or an official submission export.
+Current PDF/PPTX were regenerated on 2026-12-21 from the current source (EV-43); final review of all submission claims remains open.
 
 Change from `NOT_READY` only after the recorded v1.16 observations and their inconclusive rows are accepted under Decision A, the owner approves the Markdown, candidate exports agree with the source, every slide/page is visually checked, and every reported number points to evidence. Test/CI/browser/runtime claims must be tied to the exact final commit. Any unresolved caveat remains visible in the report and presentation.
 

@@ -147,8 +147,7 @@ Flask first-value-wins → MySQL đánh giá `WHERE id = 1+1` → row 2
 - **v1.16:** owner override cấu hình serve 13/12, CRS PL1;
   external +0.0030 so với v1.4, dưới ngưỡng 0.01.
 
-Các phép đo này khác nhau. Kết quả 37-case v1.16 riêng ở slide 11–14,
-là kết quả đánh giá hiện hành theo quyết định chọn v1.16 làm bản chính; các số liệu lịch sử v1.4 không thay thế kết quả này.
+Các phép đo này khác nhau. Kết quả 37-case v1.16 là kết quả hiện hành; các bảng v1.4 vẫn là lịch sử riêng.
 
 ---
 
