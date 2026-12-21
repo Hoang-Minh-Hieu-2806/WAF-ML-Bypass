@@ -81,7 +81,7 @@ def check_endpoint_effect(payload, port, reference_id=1):
 def fuzz_seed(seed, ml_port, app_port, crs_port, rounds, size, threshold, rng_seed):
     random.seed(rng_seed)
     seen = {}
-    best_score, _ = ml_attack_score(seed, ml_port)
+    best_score, initial_response = ml_attack_score(seed, ml_port)
     best_payload = seed
     seen[seed] = {"payload": seed, "attack_score": best_score, "round": 0}
     history = [{"round": 0, "best_score": round(best_score, 6), "best_payload": best_payload}]
@@ -133,6 +133,7 @@ def fuzz_seed(seed, ml_port, app_port, crs_port, rounds, size, threshold, rng_se
     true_hybrid_bypasses = [c for c in verified_candidates if c["true_bypass_hybrid_pl1"]]
     return {
         "seed": seed,
+        "ml_model_version": initial_response.get("model_version"),
         "initial_score": seen[seed]["attack_score"],
         "payloads_scored": len(seen),
         "best_score": best_score,
@@ -178,6 +179,7 @@ def main():
     output = {
         "run_id": run_id,
         "tool": "WAF-A-MoLE SqlFuzzer (confidence-guided vs waf-ml)",
+        "ml_model_version": next((s.get("ml_model_version") for s in seed_results if s.get("ml_model_version")), None),
         "ml_port": args.ml_port,
         "app_port": args.app_port,
         "crs_port": args.crs_port,
@@ -185,13 +187,14 @@ def main():
         "size": args.size,
         "threshold": args.threshold,
         "seeds": seed_results,
-        "note": "Adversarial ML corroboration against served waf-ml (v1.4). Not merged into frozen 37-case corpus.",
+        "note": f"Adversarial ML corroboration against served waf-ml ({next((s.get('ml_model_version') for s in seed_results if s.get('ml_model_version')), 'unknown')}). Not merged into frozen 37-case corpus.",
     }
     res_path = out_dir / "results.json"
     res_path.write_text(json.dumps(output, indent=2, ensure_ascii=False), encoding="utf-8")
     sha = hashlib.sha256(res_path.read_bytes()).hexdigest()
     summary = {
         "run_id": run_id,
+        "ml_model_version": output["ml_model_version"],
         "sha256_results_json": sha,
         "seeds": [
             {

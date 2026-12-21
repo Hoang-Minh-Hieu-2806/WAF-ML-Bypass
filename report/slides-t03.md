@@ -111,8 +111,8 @@ Cùng payload, **không nhân đôi tham số**:
 
 | Request | CRS PL2 | CRS PL3 | ML score |
 |---|---|---|---|
-| `?id=1%2B1` (đơn) | 200, row 2 | 403 | benign 0.778 / attack **0.210** |
-| `?id=1%2B1&id=1` (case gốc) | 200, bypass | 403 | benign 0.724 / attack **0.266** |
+| `?id=1%2B1` (đơn) | 200, row 2 | 403 | benign 0.778 / SQLi **0.210** |
+| `?id=1%2B1&id=1` (case gốc) | 200, bypass | 403 | benign 0.724 / SQLi **0.266** — attack tổng **0.276** < 0.5 |
 
 **Kết luận:** nhân đôi HPP **không đổi quyết định WAF nào** →
 cơ chế thật = **CRS arithmetic-tautology blind spot trên `1+1`**
@@ -126,12 +126,13 @@ Flask first-value-wins → MySQL đánh giá `WHERE id = 1+1` → row 2
 | PL | Bypass CRS-only | sqlmap | Benign blocked | Khuyến nghị |
 |---|---|---|---|---|
 | PL1 | **Có** | Qua | 0/15 | Không dùng đơn lẻ |
-| PL2 | **Có** (tautology) | Không qua | 1/15 | **Cân bằng: PL2 + hybrid ML** |
+| PL2 | **Có** (tautology) | Không qua | 1/15 | Không tốt hơn PL1 khi ghép hybrid |
 | PL3 | Không (403) | Không qua | 10/15 | Ưu tiên chặn; bắt buộc tune FP |
 
 - FP PL3 do rule `932350` match **tên tham số** `id` → exception hẹp theo endpoint
-- **Khuyến nghị theo các run v1.4: PL2 + hybrid**, vẫn bỏ lọt `hpp-mal-004`
-  (21/22 malicious bị chặn, 1/15 benign bị chặn); đây là v1.4, không phải v1.16
+- **Theo các run v1.4:** hybrid PL1 và PL2 chặn cùng 21/22 malicious case,
+  cùng bỏ lọt `hpp-mal-004`; PL1 0/15 benign bị chặn vs PL2 1/15 → dữ liệu không
+  ủng hộ "PL2 + hybrid" là cân bằng hơn (đây là v1.4, không phải v1.16)
 
 ---
 
@@ -235,11 +236,13 @@ Quyết định WAF, app effect và browser oracle là các loại evidence riê
 # 16. Validity threats của các phép đo khác
 
 - A1–A5 family-disjoint thật **NOT EVALUATED**; pseudo-family OOF 0.9975 (03/12)
-- WAF-A-MoLE PL1–3: 0 bypass; parsing mở rộng: 0 true bypass
+- WAF-A-MoLE: 03/12 nhắm CRS PL1–3: 0 bypass; 08/12 nhắm ML `:8082`: báo 3
+  ML-only bypass nhưng raw JSON không còn; 21/12 chạy lại trên v1.16: vẫn 3
+  ML-only bypass (CRS PL1 chặn hết); parsing mở rộng: 0 true bypass
   (phép đo riêng trước v1.16, không gộp với EV-30/31)
 - Holdout XSS chỉ payload-level, safety-neutralized — chưa chứng minh executable
 - sqlmap/wafw00f: 1 lần chạy mỗi cell — đối chiếu, không vét cạn
-- Test, CI, browser và runtime trên commit nộp cuối chưa được xác minh
+- Test, CI, browser và runtime đã kiểm ở audit 21/12 trên `feee45d`; commit nộp cuối hiện tại chưa được kiểm lại toàn bộ
 
 ---
 

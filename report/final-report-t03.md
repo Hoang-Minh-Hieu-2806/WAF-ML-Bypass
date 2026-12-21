@@ -112,8 +112,8 @@ parsing-discrepancy 4 (tổng 22/PL).
 - **Double encoding: bypass rate 0%** — CRS cho qua 3/5 case malicious ở PL1–2,
   nhưng không case nào có app effect; ở PL3 CRS chặn 5/5 case malicious.
 - **Parsing discrepancy: bypass rate 0%** — CRS bắt được (2–3/4 detected, blocked),
-  không có case nào qua; 2 case benign của nhóm này thậm chí bị chặn 1 case ở
-  PL2–PL3 (FP).
+  không có case nào qua. Nhóm này có 5 benign case mỗi PL: PL1 0/5, PL2 1/5
+  (`xss-pd-ben-001`), PL3 2/5 (`pd-ben-002`, `xss-pd-ben-001`) bị chặn nhầm (FP).
 - **XSS: không có bypass được xác nhận trong corpus v1.4** — case
   `xss-de-mal-001` PL1 đi qua CRS ở HTTP 200; app không ghi nhận effect và
   browser oracle ghi `not_executed` trong lượt kiểm R7
@@ -126,7 +126,7 @@ parsing-discrepancy 4 (tổng 22/PL).
 | Khía cạnh | CRS (signature) | ML (TF-IDF + LR) |
 |---|---|---|
 | Bypass `hpp-mal-004` | Cho qua ở PL1–2, chặn ở PL3 (403; `921180`, `932350`, `949110`) | Cho qua ở mọi PL — attack score 0.276 (v1.1) / 0.250 (v1.4) < threshold 0.5 |
-| Benign FP trong corpus | PL1: 0/15; PL2: 1/15 (rule `932350` match **tên tham số** `id`, trùng tên lệnh Unix); PL3: 10/15 | 0/15 trên corpus |
+| Benign FP trong corpus | PL1: 0/15; PL2: 1/15 (`xss-pd-ben-001`, rules `932200`/`941320` trên tham số `text`); PL3: 10/15 (có `932350` match **tên tham số** `id` ở một số case) | 0/15 trên corpus |
 | Điểm mạnh | Chặn chắc các family trong rule set | Chặn tốt family đã học trong tập train |
 | Điểm yếu | Blind spot ngữ nghĩa trên `1+1` trong cấu hình đã đo | v1.4 bỏ lọt `hpp-mal-004` trong corpus; chưa có đánh giá family-disjoint cho dữ liệu gốc |
 | Giá trị kết hợp | Lớp chặn trước (hybrid PL3: CRS chặn, ML không bị hỏi) | Lớp chặn sau cho payload signature bỏ lọt |
@@ -186,6 +186,11 @@ confidence score liên tục (`tools/wafa-mole/http_ml_driver.py`, run
 `0.0869` sau 2 vòng (31 payload), tạo **3 true bypass trên standalone ML** (ví dụ
 `1 OR 7173 NOT LIKE 7174 OR 7315!=7315` trả cả 5 row), nhưng bị **CRS PL1 chặn
 403** (`0` true bypass trên hybrid) — xem `results/tables/wafamole-ml-adversarial-20261208.md`.
+Bổ sung 21/12 (chạy lại cùng cấu hình nhắm `waf-ml` v1.16, run
+`20261221T095117Z-f8854fe5`, artifact ghi `lr-tfidf-3cls-1.16`): seed `1 OR 1=1`
+vẫn tạo **3 true bypass ML-only** (best `0.0428`, cả 3 trả 5 row) và bị CRS PL1
+chặn 403 toàn bộ; seed `admin' OR 1=1#` best `0.5313` (không dưới ngưỡng) so với
+`0.4774` trên v1.4 — xem `results/tables/wafamole-ml-adversarial-v116-20261221.md`.
 
 <a id="crs-vietnamese-false-positive"></a>
 
@@ -198,16 +203,17 @@ matrix (mẫu benign lab nhỏ: 15 dòng corpus — cần đọc như chỉ báo
 | PL | Bypass CRS-only | sqlmap | Benign blocked (corpus) | Khuyến nghị |
 |---|---|---|---|---|
 | PL1 | **Có** — `hpp-mal-004` (và boolean-blind sqlmap) | Qua | 0/15 | Không dùng làm lớp phòng thủ duy nhất |
-| PL2 | **Có** — tautology vẫn qua CRS-only | Không qua | 1/15 (FP do tên param `id`) | **Cân bằng cho lab: PL2 + hybrid ML** |
+| PL2 | **Có** — tautology vẫn qua CRS-only | Không qua | 1/15 (`xss-pd-ben-001`) | Không tốt hơn PL1 khi ghép hybrid (xem dưới) |
 | PL3 | Không — tautology bị chặn 403 | Không qua | 10/15 (66.7% corpus benign) | Môi trường ưu tiên chặn; bắt buộc tune FP theo endpoint/param |
 
 Khuyến nghị cụ thể cho FPR PL3: rule `932350` match **tên tham số** `id` (trùng
 tên lệnh Unix) — exception hẹp theo endpoint/param, không mở rộng giá trị
-(`report/midterm-giao-an.md`, evidence PL3 FPR). Đề xuất cân bằng theo run v1.4:
-**PL2 + hybrid** — PL2 giữ benign FP thấp, lớp ML chặn thêm một số case CRS cho qua.
-Trong RUN-B v1.4, hybrid PL2 vẫn bỏ lọt `hpp-mal-004` (21/22 malicious bị chặn,
-1/15 benign bị chặn); đây là trade-off trong lab, không phải cấu hình chặn hết
-hay khuyến nghị đã được kiểm chứng cho v1.16.
+(`report/midterm-giao-an.md`, evidence PL3 FPR). Theo bảng run v1.4, hybrid PL1
+và PL2 chặn cùng một tập 21/22 malicious case và cùng bỏ lọt `hpp-mal-004`;
+PL1 có 0/15 benign bị chặn so với 1/15 ở PL2 (`xss-pd-ben-001`). Vì vậy dữ liệu
+này không ủng hộ "PL2 + hybrid" là cân bằng hơn PL1 + hybrid. Đây là trade-off
+trên corpus lab nhỏ, không phải cấu hình chặn hết hay khuyến nghị đã được kiểm
+chứng cho v1.16.
 
 Phép đo bổ sung trên 10 cặp từ khóa tìm kiếm tiếng Việt xác nhận giới hạn này
 cũng xuất hiện với nội dung có dấu: tại PL3, 10/10 từ khóa có dấu bị chặn; tại

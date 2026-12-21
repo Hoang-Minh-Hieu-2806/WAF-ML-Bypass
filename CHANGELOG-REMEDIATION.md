@@ -1,5 +1,13 @@
 # T03 Remediation Changelog
 
+## 2026-12-21 — Owner-requested correction pass from audit v2
+
+Applied the source corrections listed in `AUDIT-FULL-20261221-v2.md` after the project owner asked for them: `report/final-report-t03.md` A-11 (PL2 benign FP is `xss-pd-ben-001` with `932200`/`941320`, not `932350`/`id`) and A-14 (parsing-discrepancy benign denominators 0/5, 1/5, 2/5 by PL, recounted from both locked v1.4 JSON files); `report/final-report-t03.md` §7 and `report/slides-t03.md` slide 9 A-12 (the measured hybrid PL1 and PL2 outcomes are identical with 0/15 vs 1/15 benign blocks, so the data does not support "PL2 + hybrid" as the balanced choice); `report/slides-t03.md` A-07 (0.210/0.266 relabeled as SQLi probabilities; documented total attack score 0.276), A-08 (test/CI line now dated to the audited commit) and A-16 (WAF-A-MoLE CRS-only 03/12 vs ML-target 08/12 scope, with the missing raw JSON caveat). Added a dated correction note under the historical recommendation in `results/tables/t03-final-synthesis-20261115.md` instead of rewriting it. Updated EV-08/EV-09 hashes and marked the official-name PDF/PPTX stale relative to the new source (EV-43, readiness). No run, model, locked result, tag or Git history was changed.
+
+## 2026-12-21 — WAF-A-MoLE rerun against v1.16
+
+`http_ml_driver.py` now records the served `ml_model_version` in its output/summary instead of a hardcoded v1.4 note. Reran WAF-A-MoLE `SqlFuzzer` against the v1.16 `waf-ml` service with the same budget and seeds as the 08/12 v1.4 run (rounds 40, size 15): run `20261221T095117Z-f8854fe5`, model `lr-tfidf-3cls-1.16`, `results.json` SHA-256 `566760ef5e3892b1324a58e5641ffc5786c5fadab91380c0f7c77efa2a8f14a8`. Seed `1 OR 1=1` again produced three ML-only true bypasses (best score 0.0428, all returning five rows) and all were blocked by CRS PL1; the `admin' OR 1=1#` seed reached best 0.5313 (no payload below threshold) versus 0.4774 on v1.4. Recorded in `results/tables/wafamole-ml-adversarial-v116-20261221.md` and cited in the report and slide 16. Raw artifacts remain under the gitignored `results/raw/wafamole-ml/`.
+
 ## 2026-12-21 — Candidate export and owner-review package
 
 Rendered the conditional 20-slide Marp source with Marp CLI 4.5.1 into separate candidate PDF/PPTX files. Reviewed all 20 PDF pages and all 20 PPTX slide images. Corrected an initial slide 7 clipping issue, rebuilt both candidates, checked final PDF text bounds and PPTX ZIP/media structure, and recorded exact source/export hashes in EV-41. The old official-name exports were preserved.
