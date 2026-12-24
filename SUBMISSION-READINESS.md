@@ -26,6 +26,8 @@
 
 Option B (submit with v1.16 not evaluated on the 37-case corpus) was **not selected**.
 
+**Headline change (2026-12-24, EV-50):** the owner chose the extended 204-case corpus (r2+r3, plus EV-44 for CRS direct) as the headline result, after the raw recount in EV-49 was available. This choice was made after seeing results and must be disclosed as such. The locked 37-case v1.16 evaluation stays a required, fully reported result under Decision A; it is not removed. Overlap limits (EV-49) and the browser `not_executed` limits (EV-47) apply to every headline number. The verdict remains `NOT_READY`.
+
 The old exports contained superseded v1.4 serving wording (EV-12/13). They were replaced and then re-rendered on 2026-12-21 from the current source (EV-43). The refreshed PDF and PPTX each contain 20 pages/slides matching source SHA-256 `67069c0cb0ae68504aed09cde459bdf122a7cbae627a1722602d27b57589699f`. Tests, CI, live service state, Playwright, and redirect runtime have not been revalidated on a final submission commit. No claim of current test/CI success is made here.
 
 The prior candidate pair remains indexed in EV-41 as historical. The current official-name PDF/PPTX were rendered from source SHA-256 ``67069c0cb0ae68504aed09cde459bdf122a7cbae627a1722602d27b57589699f`` (current EV-09). PDF SHA-256 ``9afc577805f5e0edf8b0556ac5b4d6b85d0d06c9010c4a16757c5d36690d27b4`` (20 pages); PPTX SHA-256 ``433faeb6a62db135963b81a27fcbdfd6a3f72a27cf2e293e33e07f41c26833d1`` (20 slides). PyMuPDF found no text blocks outside the PDF page bounds (EV-43). This records layout and export integrity, not approval of every report conclusion or a live runtime check.

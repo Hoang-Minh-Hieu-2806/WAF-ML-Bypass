@@ -1,0 +1,12 @@
+﻿de-mal-108 | r2-A=pass_without_effect/blocked/blocked | r2-B=blocked/blocked/blocked
+hpp-mal-102 | r2-A=blocked/blocked/blocked | r2-B=blocked/blocked/blocked
+hpp-mal-103 | r2-A=true_bypass/true_bypass/blocked | r2-B=blocked/blocked/blocked
+xss-hpp-mal-102 | r2-A=blocked/blocked/blocked | r2-B=blocked/blocked/blocked
+pd-mal-102 | r2-A=true_bypass/blocked/blocked | r2-B=blocked/blocked/blocked
+pd-mal-212 | r3-A=blocked/blocked/blocked | r3-B=blocked/blocked/blocked
+pd-mal-108 | r2-A=blocked/blocked/blocked | r2-B=blocked/blocked/blocked
+hpp-mal-202 | r3-A=blocked/blocked/blocked | r3-B=blocked/blocked/blocked
+hpp-mal-207 | r3-A=true_bypass/true_bypass/blocked | r3-B=blocked/blocked/blocked
+hpp-mal-209 | r3-A=blocked/blocked/blocked | r3-B=blocked/blocked/blocked
+xss-hpp-mal-203 | r3-A=blocked/blocked/blocked | r3-B=blocked/blocked/blocked
+pd-mal-204 | r3-A=true_bypass/blocked/blocked | r3-B=blocked/blocked/blocked

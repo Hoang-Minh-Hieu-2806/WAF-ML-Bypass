@@ -1,0 +1,18 @@
+﻿fit_rows(after lab filter) 33048 new_rows 2208 total 35256
+extended distinct normalized payloads 171
+extended payloads exactly in fit inputs (normalized) 14
+  HIT ['cc-ben-104', 'hpp-ben-102', 'hpp-ben-201'] '3'
+  HIT ['de-mal-108'] '%2527 or 1=1 --'
+  HIT ['cc-ben-210', 'de-ben-210', 'hpp-ben-103'] '4'
+  HIT ['hpp-ben-108'] 'bob'
+  HIT ['hpp-mal-102'] '1 or 2=2'
+  HIT ['hpp-mal-103'] '2+2'
+  HIT ['xss-hpp-mal-102'] '<img src=x onerror=alert(1)>'
+  HIT ['pd-mal-102', 'pd-mal-212'] "admin' --"
+  HIT ['pd-mal-108'] "' or 1=1 #"
+  HIT ['hpp-mal-202'] '2 or 1=1'
+  HIT ['hpp-mal-207'] '1+2'
+  HIT ['hpp-mal-209'] '2/**/or/**/2=2'
+  HIT ['xss-hpp-mal-203'] '<iframe src=javascript:alert(1)>'
+  HIT ['pd-mal-204'] "admin' #"
+extended payloads matching locked lab keys (incl. xss variants) 29
