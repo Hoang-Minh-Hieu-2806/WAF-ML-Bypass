@@ -104,7 +104,10 @@ v1.13 (09/12/2026) bổ sung 8 file SecLists khác (cùng MIT) dưới
 (cap 300 dòng/family để cân bằng lớp), hash trong `waf-ml/artifacts/v1.14/`.
 v1.16 (13/12/2026) thêm 5 file SQLi sqlmap + 2 family benign tự sinh và cân
 bằng đúng 736 dòng/lớp; hash trong `waf-ml/artifacts/v1.16/`.
-Tất cả là candidate, không promote.
+v1.17–v1.19 bổ sung JSON-escape SQLi, XSS evasion và benign counterexamples; artifact/hash
+trong `waf-ml/artifacts/v1.17/`–`v1.19/`. v1.19 được owner promote làm phiên bản chính/đang serve
+ngày 25/12/2026 sau v1.19b (320 case mixed SQLi+XSS, 160 malicious/160 benign) đạt 5 gate
+preregistered; xem `results/v119b/AUDIT-v119b.md`.
 
 ## 7. Hash evidence trong report
 

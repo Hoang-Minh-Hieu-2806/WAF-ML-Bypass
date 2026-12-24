@@ -46,7 +46,7 @@ jobs:
           docker compose -f docker-compose.yml -f docker-compose.demo.yml config --quiet
       - name: Start loopback backend and ML service for contract tests
         env:
-          ML_MODEL_DIR: artifacts/v1.16
+          ML_MODEL_DIR: artifacts/v1.19
           ML_BACKEND: http://127.0.0.1:5002
           ML_EVIDENCE_LOG: /tmp/ci-ml-evidence.jsonl
         run: |
@@ -61,7 +61,7 @@ jobs:
       - name: Test ML service and training helpers
         working-directory: waf-ml
         env:
-          ML_MODEL_DIR: artifacts/v1.16
+          ML_MODEL_DIR: artifacts/v1.19
           ML_BACKEND: http://127.0.0.1:5002
           ML_EVIDENCE_LOG: /tmp/ci-ml-evidence.jsonl
         run: python -m pytest -q

@@ -1,6 +1,6 @@
 # T03 Submission Readiness
 
-**Updated:** 2026-12-21  
+**Updated:** 2026-12-25
 **Export base revision:** `2d51c4cd6e5381dc032b8333b604823b610b0417`; the slide source was subsequently revised, hashed in EV-09, and rendered into the current PDF/PPTX in EV-43.
 **Audit evidence baseline:** `AUDIT-FULL-20261220.md` (test and runtime observations refer to the commits/environments stated there, not automatically to the current worktree).
 

@@ -43,7 +43,7 @@ docker compose up -d --build --wait
 curl.exe -s http://127.0.0.1:8082/health
 ```
 
-Kỳ vọng: `{"status":"ok","model_version":"lr-tfidf-3cls-1.16"}`. Xem thêm `docs/quickstart-lab.md`, `report/DEMO.md` và `dashboard.html`.
+Kỳ vọng: `{"status":"ok","model_version":"lr-tfidf-3cls-1.19"}`. Xem thêm `docs/quickstart-lab.md`, `report/DEMO.md` và `dashboard.html`.
 
 ## Caveat còn lại
 

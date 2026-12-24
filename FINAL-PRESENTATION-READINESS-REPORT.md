@@ -1,4 +1,6 @@
-# T03 v1.16 — final presentation readiness review
+# T03 v1.16 — final presentation readiness review (historical)
+
+> **Cập nhật 25/12/2026:** chủ đồ án đã promote **v1.19** làm phiên bản chính/đang serve sau audit v1.19b 320 case mixed SQLi+XSS đạt 5/5 gate preregistered vs v1.16 (`results/v119b/AUDIT-v119b.md`). Báo cáo này là bản review lịch sử cho v1.16; không sửa lại các số liệu/caveat lịch sử. Hồ sơ vẫn `NOT_READY`.
 
 **Review date:** 2026-12-21. **Submission verdict: `NOT_READY`.** The Markdown and 20-slide PDF/PPTX candidates are prepared for project-owner review under the conditional presentation instruction (EV-40). That instruction is not project-owner or lecturer approval. This report records evidence and open decisions; it does not grant approval.
 

@@ -579,8 +579,8 @@ và [báo cáo baseline](report/waf-crs-baseline.md). Corpus, runner và evidenc
 SQLite được giữ riêng với kết quả của backend Flask/MySQL.
 
 **Lab tích hợp:** 4 service từ `feature/docker`, CRS blocking + JSON audit,
-application evidence có correlation ID. ML `/score` dùng cấu hình serve v1.16 theo
-owner override 13/12/2026; v1.4 (33,118 mẫu; external macro-F1 0.996;
+application evidence có correlation ID. ML `/score` dùng cấu hình serve v1.19 theo
+owner promotion 25/12/2026 (v1.16/v1.4 là lịch sử); v1.4 (33,118 mẫu; external macro-F1 0.996;
 A1–A5 OOF/group **NOT EVALUATED**) là baseline lịch sử được đo trên 37 case
 (`results/tables/v1.4-promotion-20261201.md`). Từ 26/10/2026 các route ứng dụng trên `:8082` là
 **enforcement proxy** (block 403 / forward raw khi `score ≥ ML_THRESHOLD`;
@@ -1058,7 +1058,7 @@ Khi nộp: lấy source từ git (không copy folder) — `.env` chứa mật kh
 
 - [x] Finalize ML enforcement path — proxy block/forward giữ nguyên contract `/score` (26/10/2026, của Hoàng ML trong `feature/ml-enforcement-report-audit`)
 - [x] Prepare ML dataset (25/10/2026: 312 mẫu — 133 mal / 179 ben / 16 family; OOF GroupKFold5 → `results/tables/ml-v0-summary.md`)
-- [x] Implement ML-WAF (tuần 05–06; model hiện tại `lr-tfidf-3cls-1.16` từ 13/12 theo owner override, giữ nguyên contract `/score`)
+- [x] Implement ML-WAF (tuần 05–06; model hiện tại `lr-tfidf-3cls-1.19` từ 25/12 theo owner promotion, giữ nguyên contract `/score`)
 - [x] Bypass experiments HPP / double-encoding / case-comment / parsing-discrepancy (corpus khóa 37 case; kết quả theo kỹ thuật tại `results/tables/t03-final-synthesis-20261115.md`)
 - [x] Build automated testing pipeline (`scripts/run_experiment.py` — corpus khóa 37 case trong RUN-A/B v1.4, matrix PL1–3)
 - [x] Analyze results — `results/tables/t03-final-synthesis-20261115.md` (per-technique × PL1–3, CRS/ML/hybrid)

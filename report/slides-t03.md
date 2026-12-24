@@ -10,11 +10,20 @@ size: 16:9
 # T03 — WAF học máy và kỹ thuật né tránh
 ## Tái lập tấn công đối kháng
 
-Nhóm T03 · 5 thành viên · nội dung gốc 04/12/2026 · cập nhật hồ sơ 20/12/2026
+Nhóm T03 · 5 thành viên · nội dung gốc 04/12/2026 · cập nhật hồ sơ 25/12/2026
 
-Cấu hình lab hiện tại (owner override 13/12/2026): serve **v1.16** · CRS PL1
-Các bảng lịch sử ở slide 5–10 dùng run khóa **v1.4**; kết quả v1.16 riêng ở slide 11–13 lấy từ run 20/12 (EV-30/31/36)
-Ngày 21/12/2026, chủ đồ án chọn v1.16 làm phiên bản chính toàn đồ án (EV-42). Kết quả 37-case v1.16 là kết quả hiện hành; v1.4 giữ vai trò lịch sử. Lựa chọn này không thay cho rà soát kết luận và giới hạn còn mở. Hồ sơ vẫn `NOT_READY`.
+Cấu hình lab hiện tại: serve **v1.19** · CRS PL1 (owner promotion 25/12/2026)
+Các bảng lịch sử ở slide 5–10 dùng run khóa **v1.4**; kết quả v1.16 ở slide 11–13 là **lịch sử** (run 20/12; EV-30/31/36).
+v1.19b 320 case mixed SQLi+XSS đạt 5/5 gate preregistered vs v1.16; caveat ML probe SQLi regression và diễn giải v1.17 cần reviewer. Hồ sơ vẫn `NOT_READY`.
+
+---
+
+# 1b. Cập nhật v1.19 (25/12/2026)
+
+- Model đang serve: **v1.19** (`lr-tfidf-3cls-1.19`, SHA-256 `04c8b7500500cdf37b42946ad5c0b02e7f47b12428c8bcfe291ba694a23c1838`), CRS PL1.
+- Corpus **v1.19b 320 case** mixed SQLi+XSS: 4 kỹ thuật × 80; 160 malicious / 160 benign (SQLi 80/80, XSS 80/80); 320/320 direct/browser controls valid; Playwright + `playwright-cli` spot-check XSS pass.
+- Paired v1.16 → v1.19: Hybrid true bypass PL1–3 `[0,0,0] → [0,0,0]`; Hybrid benign-blocked `[8,55,114] → [7,54,114]`; locked 37 `[0,0,0]`/`[0,1,10]` unchanged; **5/5 gate PASS** (`results/v119b/AUDIT-v119b.md`).
+- Caveat công khai: standalone ML probe SQLi regression (`79→49/80` blocked, `1→12` bypass); caveat diễn giải v1.17; 60/160 malicious non-executing. Hồ sơ vẫn `NOT_READY`.
 
 ---
 
@@ -148,11 +157,11 @@ Flask first-value-wins → MySQL đánh giá `WHERE id = 1+1` → row 2
 - **v1.16:** owner override cấu hình serve 13/12, CRS PL1;
   external +0.0030 so với v1.4, dưới ngưỡng 0.01.
 
-Các phép đo này khác nhau. Kết quả 37-case v1.16 là kết quả hiện hành; các bảng v1.4 vẫn là lịch sử riêng.
+Các phép đo này khác nhau. Kết quả v1.19 (v1.19b 320 case) là hiện hành; kết quả 37-case v1.16 và các bảng v1.4 là lịch sử riêng.
 
 ---
 
-# 11. Kết quả v1.16: CRS direct
+# 11. Kết quả v1.16 (lịch sử): CRS direct
 
 RUN-A `20261220T134434Z-d9079f65`: 111 hàng = 37 case × PL1–3;
 mỗi PL có 22 malicious + 15 benign. Số dưới đây là quan sát của runner
@@ -169,7 +178,7 @@ payload độc lập. PL3 chặn 22/22 malicious **và** 10/15 benign.
 
 ---
 
-# 12. Kết quả v1.16: ML probe độc lập
+# 12. Kết quả v1.16 (lịch sử): ML probe độc lập
 
 Trường `ml_enforcement` của RUN-A đo **toàn bộ 37 case ở mỗi PL**
 (22 malicious + 15 benign), tách khỏi CRS direct (EV-30/36).
@@ -186,7 +195,7 @@ Không suy ra outcome ML từ `pass_without_effect` của CRS direct.
 
 ---
 
-# 13. Kết quả v1.16: Hybrid và false positive
+# 13. Kết quả v1.16 (lịch sử): Hybrid và false positive
 
 RUN-B `20261220T134740Z-6987cfa9`: 111 hàng = cùng 37 case × PL1–3
 (EV-31/36). Benign bị chặn là false positive **trong corpus lab**.
@@ -255,7 +264,7 @@ Quyết định WAF, app effect và browser oracle là các loại evidence riê
   Hybrid còn 1 `pass_without_effect` ở PL1/2; PL3 có 10/15 benign bị chặn.
 - Corpus nhỏ, giới hạn overlap artifact và browser oracle vẫn mở; không
   ngoại suy thành hiệu quả production hay tuyên bố model không leakage.
-- Chủ đồ án đã chọn v1.16 làm phiên bản chính; các quan sát corpus vẫn phải được đọc cùng giới hạn nêu trên;
+- Chủ đồ án đã chọn v1.19 làm phiên bản chính/đang serve ngày 25/12/2026 sau audit v1.19b; các quan sát v1.16/v1.4 là lịch sử và vẫn phải được đọc cùng giới hạn nêu trên;
   chủ đồ án chưa phê duyệt báo cáo/slide.
 
 ---

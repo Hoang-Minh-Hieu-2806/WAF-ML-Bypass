@@ -1,5 +1,7 @@
 # Demo Console — T03 WAF-ML-Bypass
 
+> **Cập nhật 25/12/2026:** model đang serve là **v1.19** (owner promotion sau audit v1.19b); các phần Replay `V1.16 RUN-A/B` và quan sát LIVE v1.16 ngày 19/12 trong tài liệu này là **bằng chứng lịch sử**. Xem `results/v119b/AUDIT-v119b.md`.
+
 Giao diện web tương tác để trình diễn đồ án trước giảng viên. Chạy thật trên lab local
 (LIVE) hoặc đọc evidence đã khóa (REPLAY). Không sửa model serve, corpus, hash, hay bất kỳ
 file trong `results/tables/`, `results/raw/`, `results/gates/`, `dataset/bypass/`,
@@ -31,7 +33,7 @@ Tuỳ chọn môi trường (mặc định đúng lab hiện tại):
 | `DEMO_APP_URL` | thử `8080` rồi `8083` | App trực tiếp (không WAF) |
 | `DEMO_CRS_PL2_URL` | `http://127.0.0.1:8084` | CRS PL2 cho ma trận |
 | `DEMO_CRS_PL3_URL` | `http://127.0.0.1:8085` | CRS PL3 cho ma trận |
-| `DEMO_MODEL_DIR` | `waf-ml/artifacts/v1.16` | Artifact cho ML Explainer (read-only) |
+| `DEMO_MODEL_DIR` | `waf-ml/artifacts/v1.19` | Artifact cho ML Explainer (read-only); v1.16 chỉ còn là lịch sử |
 
 Upstream được cấu hình cho lab loopback; API không nhận URL trực tiếp từ người dùng.
 Audit trước đây ghi nhận redirect handler chấp nhận cổng loopback tùy ý ở mức handler;
@@ -45,7 +47,7 @@ bind `127.0.0.1`, không có auth/CORS — đừng đổi sang `0.0.0.0`. Static
 |---:|---|---|
 | 1 | Tab **Presenter**, bước benign baseline | Cho thấy request hợp lệ qua Hybrid; đọc app effect riêng với HTTP 200 |
 | 2 | Preset `hpp-mal-004`, **CRS-only** | HPP case qua CRS PL1 và app ghi nhận row khác reference |
-| 3 | Cùng `hpp-mal-004`, **Hybrid** | ML v1.16 chặn; evidence ghi attack score khoảng 0,77 |
+| 3 | Cùng `hpp-mal-004`, **Hybrid** | ML v1.19 chặn (evidence/attack score khoảng 0,77 của v1.16 là lịch sử) |
 | 4 | Preset `de-mal-001`, **Hybrid** | CRS chặn request (rule `942100`) trước khi tới app; đây không phải bypass |
 | 5 | Preset `cc-mal-001`, **Hybrid** | Case variation + SQL comment; quan sát lớp chặn thực tế |
 | 6 | **Replay**, `V1.16 RUN-B`, kỹ thuật `parsing-discrepancy` | Xem các ca PD và kết quả đã ghi ở đủ PL; không giả lập replay thành request live |
@@ -67,7 +69,7 @@ làm bằng chứng thay cho toàn corpus ([submission readiness](../SUBMISSION-
 
 ## Tính năng
 
-- **Overview and projector UI:** four C4 groups are explicit; HPP, DE, and CC have live presets, while PD opens verified v1.16 replay evidence. The UI also has a shared Presenter runner, themes, responsive layouts, loading states, and a visual request pipeline.
+- **Overview and projector UI:** four C4 groups are explicit; HPP, DE, and CC have live presets, while PD opens historical v1.16 replay evidence (current live model v1.19). The UI also has a shared Presenter runner, themes, responsive layouts, loading states, and a visual request pipeline.
 - **Glossary and Compare:** keyboard accessible evidence glossary; sequential CRS-only/Hybrid comparison, with explicit inconclusive state.
 - **Presenter notes:** nine speaker notes and jump-to-step dots covering the four C4 groups, controls, X-ray, and PL matrix.
 - **Request Journey (P0-1):** chạy request thật qua Client → CRS → ML → App, hiện quyết định,
@@ -75,7 +77,7 @@ làm bằng chứng thay cho toàn corpus ([submission readiness](../SUBMISSION-
   4 khái niệm `detected` / `blocked` / `true_bypass` / `pass_without_effect`.
 - **Parser X-ray (P0-2):** 3 cột WAF thấy / Flask thấy (first-value-wins) / MySQL thực thi,
   so single-parameter control với bản nhân đôi.
-- **Replay (P0-3):** nạp v1.16 RUN-A/RUN-B từ `evidence/v1.16-37case-20261220/` hoặc historical v1.4 RUN-A/RUN-B từ `results/raw/locked/`; bảng 37 case × PL1–3, lọc theo kỹ thuật và kiểm tra SHA-256.
+- **Replay (P0-3):** nạp lịch sử v1.16 RUN-A/RUN-B từ `evidence/v1.16-37case-20261220/` hoặc historical v1.4 RUN-A/RUN-B từ `results/raw/locked/`; bảng 37 case × PL1–3, lọc theo kỹ thuật và kiểm tra SHA-256.
 - **Ma trận so sánh (P1-1):** 3 đường × PL1–3. Cần `docker-compose.demo.yml`:
   `docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --wait`.
   Không có thì báo rõ và gợi ý chuyển Replay.
@@ -89,7 +91,7 @@ làm bằng chứng thay cho toàn corpus ([submission readiness](../SUBMISSION-
   HPP/protocol `921180`, anomaly `949110` và quyết định `blocked` **không** tự động là
   `detected`; UI hiện thêm `attack_category`/`rule_categories` để đọc đúng ngữ cảnh (F-17).
 
-## Latest manual verification (2026-12-19, LIVE v1.16 + CRS PL1)
+## Latest manual verification (historical 2026-12-19, LIVE v1.16 + CRS PL1; current live v1.19 promoted 25/12/2026)
 
 - `pytest demo-console`: **68 passed** (58 server tests + 10 browser smoke tests Playwright, tự skip
   browser test nếu máy không có Chromium).
@@ -107,7 +109,7 @@ làm bằng chứng thay cho toàn corpus ([submission readiness](../SUBMISSION-
 - Replay RUN-A và RUN-B: **111 rows** mỗi run, SHA-256 khớp, PL 37/37/37; true bypass duy
   nhất là `hpp-mal-004` ở PL1–2.
 - Matrix `hpp-mal-004`: PL1/PL2 CRS allow, PL3 CRS block; ML block ở cả 3.
-- Explainer: nạp được v1.16; n-gram đóng góp SQLi cao nhất `+`, `+1`, `1+`.
+- Explainer: nạp được v1.19; n-gram đóng góp SQLi cao nhất `+`, `+1`, `1+`.
 - FP Explorer: 10 cặp, 60 quan sát, bị chặn PL1=0 / PL2=1 / PL3=11.
 - Adversarial: nạp được run, 3 seed, hybrid PL1 chặn tất cả mutant vượt ML.
 

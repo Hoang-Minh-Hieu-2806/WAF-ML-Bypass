@@ -2,6 +2,8 @@
 
 **Chương:** C4 (WAF bypass) · C5 · **Ngày nội dung gốc:** 15/11/2026 · **Trạng thái G3:** đã ký (owner decision 15/11, `results/gates/G3-readiness-20261113.md`)
 
+> **CẬP NHẬT 25/12/2026 — v1.19 LÀ PHIÊN BẢN CHÍNH/ĐANG SERVE:** chủ đồ án promote **v1.19** sau khi corpus frozen **v1.19b 320 case mixed SQLi+XSS** (4 kỹ thuật × 80; 160 malicious / 160 benign) + locked 37 đạt **5/5 gate preregistered** so với v1.16. Kết quả chính: Hybrid true bypass PL1–3 `[0,0,0] → [0,0,0]`; Hybrid benign-blocked `[8,55,114] → [7,54,114]`; locked 37 `bypass [0,0,0]`, `benign-blocked [0,1,10]` không đổi; 0 invalid/incomplete/pending; hash/model/artifact reproducible. Model v1.19: 40,287 fit rows, OOF macro-F1 0.9607, external payload-level macro-F1 0.9980. Caveat công khai: standalone ML probe SQLi regression (`79→49/80` blocked, `1→12` bypass), caveat diễn giải augmentation v1.17, và 60/160 malicious là non-executing attempts. Audit: `results/v119b/AUDIT-v119b.md`; promotion: `results/v119b/PROMOTION-20261225.md`. Các mục v1.16/v1.4 bên dưới là **lịch sử riêng**, không đổi nhãn; hồ sơ vẫn `NOT_READY`.
+
 Mọi số liệu trong báo cáo này đều dẫn về run ID / bảng trong repo. Các số liệu T03
 và RUN-A/B 37-case được đo trên baseline `lr-tfidf-3cls-1.1` và model `lr-tfidf-3cls-1.4`
 trong các đợt chạy đã ghi nguồn; chúng **không phải** kết quả của v1.16. Từ
@@ -11,18 +13,7 @@ trong các đợt chạy đã ghi nguồn; chúng **không phải** kết quả 
 vẫn **NOT EVALUATED**; phép đo pseudo-family bổ sung 03/12 tại
 `results/tables/v1.4-oof-group-disjoint-20261203.md` (xem §10 về giới hạn).
 
-**Trạng thái vận hành được ghi nhận sau khi báo cáo gốc chốt:** từ 13/12/2026,
-owner override cấu hình lab để serve `lr-tfidf-3cls-1.16` với CRS PL1, theo
-`waf-ml/MODEL_CARD.md` và `results/tables/v1.16-balanced-20261213.md`. Đây là trạng
-thái cấu hình/owner decision, không thay đổi lịch sử các phép đo ở trên. Corpus
-37-case RUN-A/RUN-B khóa trong báo cáo là evidence v1.4. Hai run riêng cho v1.16
-được ghi ngày 20/12/2026 (EV-30/EV-31). Chỉ dẫn
-Ngày 21/12/2026, chủ đồ án chọn v1.16 làm phiên bản chính của toàn bộ đồ án
-(EV-42). Vì vậy, các run 37-case v1.16 riêng ở §13 là kết quả đánh giá hiện hành;
-run khóa v1.4 vẫn giữ vai trò bằng chứng lịch sử và không được gán lại cho v1.16.
-Quyết định phiên bản không tự phê duyệt mọi kết luận trong báo cáo. Bản review
-nguồn: `results/tables/v1.16-37case-review-20261220.md`; các giới hạn nêu tại §13
-vẫn áp dụng. Báo cáo Markdown cần được rà soát cuối cùng trước khi nộp.
+**Trạng thái vận hành lịch sử (trước 25/12/2026):** từ 13/12/2026 owner override cấu hình lab để serve `lr-tfidf-3cls-1.16` với CRS PL1; ngày 21/12/2026 chủ đồ án chọn v1.16 làm phiên bản chính (EV-42) và hai run 37-case v1.16 được ghi ngày 20/12/2026 (EV-30/EV-31). Các số liệu/giới hạn tại §13 và `results/tables/v1.16-37case-review-20261220.md` là lịch sử. Ngày 25/12/2026 chủ đồ án promote **v1.19** làm phiên bản chính/đang serve sau audit v1.19b (xem cập nhật đầu báo cáo); không gán lại kết quả v1.16/v1.4 cho v1.19. Báo cáo Markdown cần được rà soát cuối cùng trước khi nộp.
 
 ---
 
@@ -394,7 +385,7 @@ Chi tiết model: `results/tables/v1.16-balanced-20261213.md`; artifact review:
 
 ---
 
-## 13. Đánh giá 37-case v1.16 — kết quả phiên bản chính (20/12/2026)
+## 13. Đánh giá 37-case v1.16 — kết quả lịch sử (20/12/2026; thay bằng v1.19 ngày 25/12/2026)
 
 Phần này tách khỏi bảng v1.4 lịch sử ở §4–§11. RUN-A
 `20261220T134434Z-d9079f65` đo CRS direct và ML probe độc lập; RUN-B
