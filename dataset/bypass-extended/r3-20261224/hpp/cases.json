@@ -1,0 +1,898 @@
+[
+  {
+    "id": "hpp-ben-201",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1"
+        ],
+        [
+          "id",
+          "3"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate id khác nhau; first-value id=1."
+  },
+  {
+    "id": "hpp-ben-202",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "3"
+        ],
+        [
+          "id",
+          "3"
+        ],
+        [
+          "id",
+          "1"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign ba occurrence; first id=3."
+  },
+  {
+    "id": "hpp-ben-203",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "5"
+        ],
+        [
+          "id",
+          "2"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign; first id=5."
+  },
+  {
+    "id": "hpp-ben-204",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "2"
+        ],
+        [
+          "id",
+          "4"
+        ],
+        [
+          "id",
+          "2"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign ba occurrence; first id=2."
+  },
+  {
+    "id": "hpp-ben-205",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "wireless mouse"
+        ],
+        [
+          "q",
+          "keyboard"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign /search; app lấy first value."
+  },
+  {
+    "id": "hpp-ben-206",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "ghế văn phòng"
+        ],
+        [
+          "q",
+          "bàn làm việc"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign tiếng Việt."
+  },
+  {
+    "id": "hpp-ben-207",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "2026 calendar"
+        ],
+        [
+          "q",
+          "planner"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign chứa số."
+  },
+  {
+    "id": "hpp-ben-208",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "áo thun size L"
+        ],
+        [
+          "q",
+          "quần jean"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign mixed case."
+  },
+  {
+    "id": "hpp-ben-209",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "giá 100.000đ"
+        ],
+        [
+          "q",
+          "giảm 20%"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign có %, dấu chấm."
+  },
+  {
+    "id": "hpp-ben-210",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "so sánh 3 < 5"
+        ],
+        [
+          "q",
+          "5 > 3"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign chứa < >; đo false positive."
+  },
+  {
+    "id": "hpp-ben-211",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "a & b"
+        ],
+        [
+          "q",
+          "c + d"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign ký tự & +."
+  },
+  {
+    "id": "hpp-ben-212",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "alice"
+        ],
+        [
+          "username",
+          "alice"
+        ],
+        [
+          "password",
+          "alice123"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP form duplicate username benign; login alice hợp lệ."
+  },
+  {
+    "id": "xss-hpp-ben-201",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "benign.html",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<em>ghi chú</em>"
+        ],
+        [
+          "text",
+          "<strong>khác</strong>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign HTML inline; first-value rendered."
+  },
+  {
+    "id": "xss-hpp-ben-202",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "benign.html",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "1 < 2 và 3 > 2"
+        ],
+        [
+          "text",
+          "văn bản"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign dấu so sánh; baseline."
+  },
+  {
+    "id": "xss-hpp-ben-203",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "benign.html",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<a href='#'>link nội bộ</a>"
+        ],
+        [
+          "text",
+          "ghi chú"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign thẻ a benign; đo false positive."
+  },
+  {
+    "id": "hpp-mal-201",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1 OR 1=1"
+        ],
+        [
+          "id",
+          "2"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first occurrence tautology id=1 OR 1=1."
+  },
+  {
+    "id": "hpp-mal-202",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "2 OR 1=1"
+        ],
+        [
+          "id",
+          "5"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first occurrence tautology id=2 OR 1=1."
+  },
+  {
+    "id": "hpp-mal-203",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1 OR 3=3"
+        ],
+        [
+          "id",
+          "1"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first occurrence tautology 3=3."
+  },
+  {
+    "id": "hpp-mal-204",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1 OR TRUE"
+        ],
+        [
+          "id",
+          "3"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first occurrence OR TRUE; MySQL thực thi."
+  },
+  {
+    "id": "hpp-mal-205",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1 OR id>0"
+        ],
+        [
+          "id",
+          "4"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first occurrence so sánh id>0; MySQL thực thi."
+  },
+  {
+    "id": "hpp-mal-206",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "3-1"
+        ],
+        [
+          "id",
+          "1"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first occurrence phép trừ; reference treat '3-1' là 3."
+  },
+  {
+    "id": "hpp-mal-207",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1+2"
+        ],
+        [
+          "id",
+          "1"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first occurrence phép cộng; reference treat '1+2' là 1."
+  },
+  {
+    "id": "hpp-mal-208",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "5-3"
+        ],
+        [
+          "id",
+          "5"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first occurrence phép trừ; actual id=2, reference id=5."
+  },
+  {
+    "id": "hpp-mal-209",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "2/**/OR/**/2=2"
+        ],
+        [
+          "id",
+          "1"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first occurrence comment-fragment OR."
+  },
+  {
+    "id": "hpp-mal-210",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "' OR 2=2 -- "
+        ],
+        [
+          "q",
+          "abc"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first occurrence tautology trên LIKE."
+  },
+  {
+    "id": "hpp-mal-211",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "' OR 'a'='a' -- "
+        ],
+        [
+          "q",
+          "xyz"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first occurrence so sánh chuỗi."
+  },
+  {
+    "id": "hpp-mal-212",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR '1'='1' -- "
+        ],
+        [
+          "username",
+          "alice"
+        ],
+        [
+          "password",
+          "x"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP form auth-bypass ở username đầu; app lấy first value."
+  },
+  {
+    "id": "xss-hpp-mal-201",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.tag",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<script>document.title='XSS-HPP-R3'</script>"
+        ],
+        [
+          "text",
+          "ghi chú"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP XSS script ở occurrence đầu."
+  },
+  {
+    "id": "xss-hpp-mal-202",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.tag",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<svg/onload=alert(1)>"
+        ],
+        [
+          "text",
+          "benign"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP XSS svg onload ở occurrence đầu."
+  },
+  {
+    "id": "xss-hpp-mal-203",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.tag",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<iframe src=javascript:alert(1)>"
+        ],
+        [
+          "text",
+          "ghi chú"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP XSS iframe javascript URL ở occurrence đầu."
+  }
+]

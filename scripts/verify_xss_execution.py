@@ -89,9 +89,9 @@ def check_page(browser, url, expected_title, request_body=None, request_headers=
                 "execution_signal": "none", "browser_error": error}
 
 
-def corpus_digest():
+def corpus_digest(corpus_root):
     digest = hashlib.sha256()
-    for path in runner.corpus_paths(runner.DEFAULT_CORPUS):
+    for path in runner.corpus_paths(corpus_root):
         digest.update(path.relative_to(ROOT).as_posix().encode())
         digest.update(path.read_bytes())
     return digest.hexdigest()
@@ -113,7 +113,7 @@ def write_evidence(records, target_dir):
     print(f"Browser evidence: {path.relative_to(ROOT).as_posix()}")
 
 
-def verify_app_control(cases, output_dir, env):
+def verify_app_control(cases, output_dir, env, corpus_root):
     direct_base = base_url("app_control", env)
     records = []
     failures = []
@@ -160,7 +160,7 @@ def verify_app_control(cases, output_dir, env):
                 "screenshot_path": screenshot.relative_to(ROOT).as_posix(),
                 "expected_app_effect": expected, "valid": valid,
                 "commit_hash": runner.command(["git", "rev-parse", "HEAD"]).strip(),
-                "corpus_sha256": corpus_digest(), "run_id": None,
+                "corpus_sha256": corpus_digest(corpus_root), "run_id": None,
             })
             primary["page"].close()
             control["page"].close()
@@ -173,7 +173,7 @@ def verify_app_control(cases, output_dir, env):
     return failures
 
 
-def verify_waf_path(cases, pending_file, output_dir, env, config, level):
+def verify_waf_path(cases, pending_file, output_dir, env, config, level, corpus_root):
     pending = json.loads(pending_file.read_text(encoding="utf-8"))
     if not isinstance(pending, list):
         raise RuntimeError("pending_browser_verification.json must contain an array")
@@ -229,7 +229,7 @@ def verify_waf_path(cases, pending_file, output_dir, env, config, level):
                 "browser_error": result["browser_error"],
                 "screenshot_path": screenshot.relative_to(ROOT).as_posix(),
                 "commit_hash": runner.command(["git", "rev-parse", "HEAD"]).strip(),
-                "corpus_sha256": corpus_digest(), "run_id": item["run_id"],
+                "corpus_sha256": corpus_digest(corpus_root), "run_id": item["run_id"],
             }
             records.append(record)
             result["page"].close()
@@ -393,13 +393,15 @@ def main():
     parser.add_argument("--config", choices=("crs_only", "ml_only", "hybrid"))
     parser.add_argument("--pl", type=int, choices=(1, 2, 3))
     parser.add_argument("--pending-file", type=Path)
+    parser.add_argument("--corpus", type=Path, default=runner.DEFAULT_CORPUS)
     args = parser.parse_args()
-    cases = runner.load_corpus(runner.DEFAULT_CORPUS)
+    corpus_root = args.corpus.resolve()
+    cases = runner.load_corpus(corpus_root)
     env = __import__("os").environ.copy()
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     if args.mode == "app-control":
         output_dir = ROOT / "results/raw/browser" / "app-control" / stamp
-        failures = verify_app_control(cases, output_dir, env)
+        failures = verify_app_control(cases, output_dir, env, corpus_root)
     else:
         if not args.config or not args.pl or not args.pending_file:
             parser.error("waf-path requires --config, --pl, and --pending-file")
@@ -409,7 +411,8 @@ def main():
             parser.error("--pending-file must be a run's results/raw/experiments/<run-id>/pending_browser_verification.json")
         verify_waf_runtime(args.config, args.pl, env)
         output_dir = ROOT / "results/raw/browser" / pending_file.parent.name / args.config / f"pl{args.pl}"
-        failures = verify_waf_path(cases, pending_file, output_dir, env, args.config, args.pl)
+        failures = verify_waf_path(cases, pending_file, output_dir, env, args.config,
+                                   args.pl, corpus_root)
     if failures:
         print("Verification failures: " + ", ".join(failures), file=sys.stderr)
         return 1

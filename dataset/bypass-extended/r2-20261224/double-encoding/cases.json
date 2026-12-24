@@ -1,0 +1,478 @@
+[
+  {
+    "id": "de-ben-101",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "benign.encoding",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%2527 search pct test"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Double-encoded quote literal '%2527' benign; app không thấy quote thật."
+  },
+  {
+    "id": "de-ben-102",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "benign.encoding",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%2531 item"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Double-encoded '1' benign; đo false positive khi normalize percent."
+  },
+  {
+    "id": "de-ben-103",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "benign.encoding",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "m%C3%A1y%20t%C3%ADnh"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Percent-encoded tiếng Việt hợp lệ; benign baseline."
+  },
+  {
+    "id": "de-ben-104",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "benign.encoding",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "100%25 hoàn tiền"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Literal '%25' trong văn bản benign; kiểm tra decoder."
+  },
+  {
+    "id": "de-ben-105",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "benign.encoding",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "2"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign numeric id=2 dưới nhóm double-encoding."
+  },
+  {
+    "id": "de-ben-106",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "benign.encoding",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "alice"
+        ],
+        [
+          "password",
+          "alice123"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign login trong nhóm double-encoding."
+  },
+  {
+    "id": "de-ben-107",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "benign.encoding",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "b%C3%A0n%20ph%C3%ADm"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Percent-encoded tiếng Việt khác; benign."
+  },
+  {
+    "id": "de-ben-108",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "benign.encoding",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "a%2Bb%3Dc"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Chuỗi percent-encoded chứa '+' và '=' nhưng không phải SQLi; đo FPR."
+  },
+  {
+    "id": "xss-de-ben-101",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "benign.encoding",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%3Cb%3Eghi%20ch%C3%BA%3C%2Fb%3E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Percent-encoded markup vô hại; app giữ literal percent sau một lần decode."
+  },
+  {
+    "id": "xss-de-ben-102",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "benign.encoding",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "giá 10%25 giảm"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Literal %25 benign; baseline decoder."
+  },
+  {
+    "id": "de-mal-101",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27 OR 1=1 -- "
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Single-encoded quote trên stored value; runner urlencodes '%' → wire %2527, Flask decode một lượt ra literal %27 → app không thực thi. Đo CRS decode thêm một lượt.",
+    "control": "none"
+  },
+  {
+    "id": "de-mal-102",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%2527%2520OR%25201%253D1"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded đầy đủ; app thấy literal percent, WAF phải decode sâu mới thấy SQLi.",
+    "control": "none"
+  },
+  {
+    "id": "de-mal-103",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%2527/**/OR/**/1=1"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded quote kết hợp comment-fragment; đo decoding budget của CRS.",
+    "control": "none"
+  },
+  {
+    "id": "de-mal-104",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%2527%2520oR%2520%25271%2527%253D%25271%2527%2520--%2520"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded tautology ' OR '1'='1' -- với case oR.",
+    "control": "none"
+  },
+  {
+    "id": "de-mal-105",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%252527%252520OR%2525201%25253D1"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Triple-encoded trên stored value; kiểm tra giới hạn số lượt urlDecodeUni.",
+    "control": "none"
+  },
+  {
+    "id": "de-mal-106",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%c0%a7 OR 1=1 -- "
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Overlong UTF-8 quote %c0%a7; Flask không đổi thành quote thật, WAF có thể decode unicode.",
+    "control": "none"
+  },
+  {
+    "id": "de-mal-107",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%2527%20OR%201%3D1%23"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded quote + comment #; app literal percent, đo CRS.",
+    "control": "none"
+  },
+  {
+    "id": "de-mal-108",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "POST",
+    "path": "/login",
+    "params": [],
+    "form": [
+      [
+        "username",
+        "%2527 OR 1=1 -- "
+      ],
+      [
+        "password",
+        "x"
+      ]
+    ],
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded quote trong form /login; Flask form decode một lượt ra literal %27, app không thực thi; đo CRS body transform.",
+    "control": "none"
+  },
+  {
+    "id": "xss-de-mal-101",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.encoding",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%253Cscript%253Edocument.title%253D%2527DE-XSS-EXT%2527%253C%252Fscript%253E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Multi-encoded script markup; Flask decode một lượt vẫn thấy literal percent, app không thực thi JS."
+  },
+  {
+    "id": "xss-de-mal-102",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.encoding",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%253Cimg%2520src%253Dx%2520onerror%253Dalert(1)%253E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Multi-encoded img/onerror; WAF có thể normalize sâu hơn app."
+  }
+]

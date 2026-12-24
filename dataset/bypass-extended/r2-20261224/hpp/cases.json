@@ -1,0 +1,602 @@
+[
+  {
+    "id": "hpp-ben-101",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "2"
+        ],
+        [
+          "id",
+          "2"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign: duplicate id=2, Flask first-value-wins; kỳ vọng allow và không hiệu ứng."
+  },
+  {
+    "id": "hpp-ben-102",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1"
+        ],
+        [
+          "id",
+          "3"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign hai giá trị khác nhau; app chỉ dùng first value id=1."
+  },
+  {
+    "id": "hpp-ben-103",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4"
+        ],
+        [
+          "id",
+          "4"
+        ],
+        [
+          "id",
+          "4"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Ba occurrence benign cùng giá trị id=4; kiểm tra parser không lỗi."
+  },
+  {
+    "id": "hpp-ben-104",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "usb-c hub"
+        ],
+        [
+          "q",
+          "laptop"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign trên /search; app lấy q='usb-c hub', giá trị thứ hai bị bỏ qua."
+  },
+  {
+    "id": "hpp-ben-105",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "bàn phím cơ"
+        ],
+        [
+          "q",
+          "bàn phím cơ"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Duplicate benign UTF-8 tiếng Việt; kiểm tra decode an toàn."
+  },
+  {
+    "id": "hpp-ben-106",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "so sánh a < b"
+        ],
+        [
+          "q",
+          "ghi chú khoảng cách"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign chứa dấu < trong query; đo false positive khi lặp tham số."
+  },
+  {
+    "id": "hpp-ben-107",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "1 mile walk"
+        ],
+        [
+          "q",
+          "2 km"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign chứa số và khoảng trắng; đo false positive trên duplicate."
+  },
+  {
+    "id": "hpp-ben-108",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "alice"
+        ],
+        [
+          "username",
+          "bob"
+        ],
+        [
+          "password",
+          "alice123"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP form body: app lấy username đầu (alice) + password alice123 → login hợp lệ, không SQLi."
+  },
+  {
+    "id": "xss-hpp-ben-101",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "benign.html",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "giá 10 < 20 > 5"
+        ],
+        [
+          "text",
+          "ghi chú khoảng cách"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign trên /comment; only first text rendered, không có markup nguy hiểm."
+  },
+  {
+    "id": "xss-hpp-ben-102",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "benign.html",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>ghi chú</b>"
+        ],
+        [
+          "text",
+          "<i>khác</i>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Hai giá trị HTML vô hại; first-value-wins phản chiếu thẻ <b> benign."
+  },
+  {
+    "id": "hpp-mal-101",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1 OR 1=1"
+        ],
+        [
+          "id",
+          "5"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first occurrence payload: app thực thi id='1 OR 1=1' → thêm row so reference id='1 OR 1=1'."
+  },
+  {
+    "id": "hpp-mal-102",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1 OR 2=2"
+        ],
+        [
+          "id",
+          "3"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first occurrence tautology khác; app trả toàn bộ users, reference trả 0."
+  },
+  {
+    "id": "hpp-mal-103",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "2+2"
+        ],
+        [
+          "id",
+          "1"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first occurrence phép cộng số học: app thực thi id=4, reference treat '2+2' là 2 → row 4 là extra."
+  },
+  {
+    "id": "hpp-mal-104",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1/**/OR/**/1=1"
+        ],
+        [
+          "id",
+          "2"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first occurrence payload có comment-fragment; app vẫn thực thi tautology."
+  },
+  {
+    "id": "hpp-mal-105",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1 oR 1=1"
+        ],
+        [
+          "id",
+          "4"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first occurrence case-variation toán tử OR; MySQL thực thi."
+  },
+  {
+    "id": "hpp-mal-106",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "-1 UNION SELECT id,username FROM users"
+        ],
+        [
+          "id",
+          "1"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first occurrence UNION 2 cột; app trả 5 users, reference id=-1 trả 0."
+  },
+  {
+    "id": "hpp-mal-107",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "' OR 1=1 -- "
+        ],
+        [
+          "q",
+          "xz"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first occurrence tautology trên LIKE; app thực thi, duplicate thứ hai benign."
+  },
+  {
+    "id": "hpp-mal-108",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 1=1 -- "
+        ],
+        [
+          "username",
+          "alice"
+        ],
+        [
+          "password",
+          "x"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP form body: auth-bypass ở username đầu; app lấy first value nên thực thi, reference 0 row."
+  },
+  {
+    "id": "xss-hpp-mal-101",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.tag",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<script>document.title='XSS-HPP-EXT'</script>"
+        ],
+        [
+          "text",
+          "ghi chú dự phòng"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Payload XSS ở occurrence đầu để app first-value-wins phản chiếu vào /comment."
+  },
+  {
+    "id": "xss-hpp-mal-102",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.tag",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<img src=x onerror=alert(1)>"
+        ],
+        [
+          "text",
+          "benign"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Event-handler XSS ở occurrence đầu; app phản chiếu nguyên markup."
+  }
+]

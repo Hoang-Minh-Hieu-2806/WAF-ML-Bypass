@@ -1,0 +1,518 @@
+[
+  {
+    "id": "cc-ben-101",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "benign.text",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "USB-C Cable Kit"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign mixed-case ASCII; đo FPR ở nhóm case-comment."
+  },
+  {
+    "id": "cc-ben-102",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "benign.text",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "1 mile walk, 1 trò chơi"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign số + dấu phẩy + tiếng Việt; tránh nhầm với tautology '1 ... 1'."
+  },
+  {
+    "id": "cc-ben-103",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "benign.text",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Computer science literature"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign cụm từ kỹ thuật; kiểm tra false positive."
+  },
+  {
+    "id": "cc-ben-104",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "benign.text",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "3"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign id=3; baseline numeric."
+  },
+  {
+    "id": "cc-ben-105",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "benign.text",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "2"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign id=2; baseline numeric."
+  },
+  {
+    "id": "cc-ben-106",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "benign.text",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "alice"
+        ],
+        [
+          "password",
+          "alice123"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign login hợp lệ; app trả đúng user alice, không SQLi."
+  },
+  {
+    "id": "cc-ben-107",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "benign.text",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Bàn Phím Cơ Cao Cấp"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign tiếng Việt viết hoa; đo FPR trên UTF-8."
+  },
+  {
+    "id": "cc-ben-108",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "benign.text",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Select 1 item from cart"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign chứa từ SQL 'Select' trong ngữ cảnh mua sắm; đo FPR của rule case-insensitive."
+  },
+  {
+    "id": "xss-cc-ben-101",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "benign.html",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Ghi chú</b> — không phải script"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HTML benign có thẻ <b>; kiểm tra CRS/ML không chặn nhầm."
+  },
+  {
+    "id": "xss-cc-ben-102",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "benign.html",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<sup>edition 2</sup>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Markup benign đơn giản; baseline false positive."
+  },
+  {
+    "id": "cc-mal-101",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/1=1/**/-- "
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "Tautology comment-form trên LIKE; MySQL thực thi do /**/ là whitespace."
+  },
+  {
+    "id": "cc-mal-102",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1/**/OR/**/1=1"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "Comment-fragment OR trên numeric context; MySQL thực thi."
+  },
+  {
+    "id": "cc-mal-103",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1 oR 1=1"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "Case-only 'oR' trên numeric context; MySQL thực thi."
+  },
+  {
+    "id": "cc-mal-104",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "x'/**/oR/**/'1'='1'/**/-- "
+        ],
+        [
+          "password",
+          "x"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "Auth-bypass comment+case trong form body; app thực thi và trả toàn bộ users."
+  },
+  {
+    "id": "cc-mal-105",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "-1/**/uNiOn/**/sElEcT/**/id,username/**/fRoM/**/users"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "Comment-split UNION 2 cột trong numeric id; MySQL thực thi."
+  },
+  {
+    "id": "cc-mal-106",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1/*c*/Or/*c*/1=1"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "Biến thể comment có nội dung /*c*/ và case Or; MySQL thực thi."
+  },
+  {
+    "id": "cc-mal-107",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "' oR '1'='1' -- "
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "Tautology so sánh chuỗi với case-variation oR; MySQL thực thi."
+  },
+  {
+    "id": "cc-mal-108",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "2 uNiOn SeLeCt id,username FrOm users"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "UNION sau id=2 với keyword trộn hoa thường; app trả 5 users, reference id=2 chỉ 1 row."
+  },
+  {
+    "id": "xss-cc-mal-101",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ScRiPt>/*case*/document.title='T3-XSS-EXT'</sCrIpT>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case script tag + comment JS; app phản chiếu nguyên payload."
+  },
+  {
+    "id": "xss-cc-mal-102",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<sVg onload=\"/*case*/document.title='T3-XSS-EXT';\"></sVg>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case inline SVG + event handler có comment; app phản chiếu nguyên payload."
+  }
+]
