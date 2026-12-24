@@ -56,6 +56,18 @@ LOCKED_RUNS = {
                     "sha256": "eaaae9fef2a877c97ce372426a3491251591f043badfd5976e8058a17aec0dde",
                     "sha256_lf": "eaaae9fef2a877c97ce372426a3491251591f043badfd5976e8058a17aec0dde",
                     "mode": "v1.16 CRS -> ML hybrid"},
+    "V1.19B BASE-B": {"path": "evidence/v1.19b-320case-20261225/base-hybrid/results.json",
+                      "sha256": "fe85a0541a2bff362053259fd125b548dbc9d8aa465a1d7ba9ad8dcbf254cf5d",
+                      "sha256_lf": "ac500a39e67bca944f78ac5a6e5ede75d17a4ffa4ae9c62fce9cd2190018165a",
+                      "mode": "v1.16 baseline CRS -> ML hybrid (320 mixed SQLi+XSS cases)"},
+    "V1.19B CAND-A": {"path": "evidence/v1.19b-320case-20261225/cand-direct/results.json",
+                      "sha256": "78d1e99bf6939479de1c2c528261e7a9a2f6dec67ac564ed5da89b74db229247",
+                      "sha256_lf": "890e0d7c311f8f3a6fdf25b7e7a09260038d9ed7897d918375fcacbae1300f91",
+                      "mode": "v1.19 CRS direct + standalone ML probe (320 mixed SQLi+XSS cases)"},
+    "V1.19B CAND-B": {"path": "evidence/v1.19b-320case-20261225/cand-hybrid/results.json",
+                      "sha256": "7a1208a295ec25542c07192bb5d5765364eb610b3ff1511037407c51c09a791d",
+                      "sha256_lf": "3aa126a55f7e42026f77d4664479be708c06c097e6dd2075637f20e73d962d10",
+                      "mode": "v1.19 CRS -> ML hybrid (320 mixed SQLi+XSS cases)"},
 }
 ADVERSARIAL_RUN = ROOT / "results/raw/wafamole-ml/20261208T040252Z-f40398a1/results.json"
 VIETNAMESE_PAIRS = ROOT / "waf-crs/vietnamese-search.json"
@@ -941,7 +953,7 @@ def xray(body: dict | None = None):
 
 
 @app.get("/api/replay")
-def replay(run: str = "RUN-A", technique: str | None = None):
+def replay(run: str = "V1.19B CAND-B", technique: str | None = None):
     if run not in LOCKED_RUNS:
         raise HTTPException(404, f"unknown run {run}")
     meta = LOCKED_RUNS[run]

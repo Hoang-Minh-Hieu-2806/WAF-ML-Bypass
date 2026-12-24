@@ -288,6 +288,15 @@ def test_replay_locked_rows_and_hash():
     assert data["hash_match"] is True
 
 
+def test_replay_v119b_candidate_hybrid_evidence():
+    data = client.get("/api/replay?run=V1.19B%20CAND-B").json()
+    assert data["hash_match"] is True
+    assert data["rows_total"] == 960
+    assert data["per_pl"] == {"1": 320, "2": 320, "3": 320}
+    assert data["outcomes"].get("true_bypass", 0) == 0
+    assert set(data["techniques"]) == {"hpp", "parsing-discrepancy", "case-comment", "double-encoding"}
+
+
 def test_replay_outcome_mapping_matches_summary():
     data = client.get("/api/replay?run=RUN-A").json()
     true_bypass = [row for row in data["rows"] if row["true_bypass"]]

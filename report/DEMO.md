@@ -13,7 +13,7 @@ python -m uvicorn server:app --app-dir demo-console --host 127.0.0.1 --port 8090
 ```
 
 Mở **http://127.0.0.1:8090**, bấm thẻ Overview hoặc dùng tab **Presenter** (phím ← →, speaker notes) để đi qua đủ bốn nhóm C4:
-HPP live → double encoding live → case/comment live → parsing discrepancy từ Replay evidence lịch sử v1.16 (live model hiện tại v1.19).
+HPP live → double encoding live → case/comment SQLi live → XSS live (browser oracle) → parsing discrepancy từ Replay `V1.19B CAND-B` (320-case mixed v1.19); `V1.16 RUN-B`/v1.4 là lịch sử.
 Kịch bản còn có benign baseline, HPP CRS-only/Hybrid, Parser X-ray và ma trận PL. PD được trình bày từ replay
 vì các ca đó phụ thuộc body/transport; không giả lập chúng thành request GET live. Chi tiết: [demo-console/README.md](../demo-console/README.md).
 
@@ -51,6 +51,8 @@ Mở **http://127.0.0.1:8090** và dùng tab **Presenter**. GUI `/demo` cũ đã
 một giao diện demo chính thức. Chi tiết: [demo-console/README.md](../demo-console/README.md).
 
 ## 2. ML phân loại đúng 3 lớp (40 giây)
+
+> Trong Demo Console, bước Presenter 6 đã có **XSS live** (`xss-hpp-mal-001` qua Hybrid v1.19) và bước 7/10 dùng **Replay `V1.19B CAND-B`** (320 case × 3 PL) để đối chiếu kết quả mới. Replay `V1.16 RUN-B` chỉ còn là lịch sử.
 
 ```powershell
 Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8082/score' -ContentType 'application/json' -Body '{"text":"laptop bag"}' | ConvertTo-Json -Compress

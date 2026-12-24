@@ -47,18 +47,19 @@ bind `127.0.0.1`, không có auth/CORS — đừng đổi sang `0.0.0.0`. Static
 |---:|---|---|
 | 1 | Tab **Presenter**, bước benign baseline | Cho thấy request hợp lệ qua Hybrid; đọc app effect riêng với HTTP 200 |
 | 2 | Preset `hpp-mal-004`, **CRS-only** | HPP case qua CRS PL1 và app ghi nhận row khác reference |
-| 3 | Cùng `hpp-mal-004`, **Hybrid** | ML v1.19 chặn (evidence/attack score khoảng 0,77 của v1.16 là lịch sử) |
+| 3 | Cùng `hpp-mal-004`, **Hybrid** | ML v1.19 chặn; chạy live để đọc evidence hiện tại |
 | 4 | Preset `de-mal-001`, **Hybrid** | CRS chặn request (rule `942100`) trước khi tới app; đây không phải bypass |
 | 5 | Preset `cc-mal-001`, **Hybrid** | Case variation + SQL comment; quan sát lớp chặn thực tế |
-| 6 | **Replay**, `V1.16 RUN-B`, kỹ thuật `parsing-discrepancy` | Xem các ca PD và kết quả đã ghi ở đủ PL; không giả lập replay thành request live |
-| 7 | **Parser X-ray** | Giải thích riêng HPP `1+1` và control một tham số |
-| 8 | **Ma trận so sánh**, `hpp-mal-004` | So CRS-only, ML-only, Hybrid ở PL1–PL3 |
-| 9 | **Replay**, `V1.16 RUN-B`, mọi kỹ thuật | Mở bảng full-corpus 37 × 3 PL; lọc HPP, DE, CC hoặc parsing discrepancy |
+| 6 | Preset `xss-hpp-mal-001`, **Hybrid** | XSS live bị CRS/ML chặn; browser execution dùng Playwright oracle riêng (không có HTTP 200 đơn lẻ = bypass) |
+| 7 | **Replay**, `V1.19B CAND-B`, kỹ thuật `parsing-discrepancy` | Xem 320-case mixed corpus v1.19, đủ PL1–PL3; đối chiếu V1.19B BASE-B và V1.16 lịch sử |
+| 8 | **Parser X-ray** | Giải thích riêng HPP `1+1` và control một tham số |
+| 9 | **Ma trận so sánh**, `hpp-mal-004` | So CRS-only, ML-only, Hybrid ở PL1–PL3 |
+| 10 | **Replay**, `V1.19B CAND-B`, mọi kỹ thuật | Mở bảng 320 case mixed SQLi+XSS × 3 PL (960 dòng); lọc HPP, DE, CC hoặc parsing discrepancy; đối chiếu BASE-B/CAND-A |
 
 Dùng tab **Presenter** và phím ← → để chạy tuần tự; Overview cũng có thẻ nhảy tới từng nhóm C4.
 HPP, double encoding và case/comment có preset live. Parsing discrepancy mở từ evidence Replay v1.16,
 vì các ca đó phụ thuộc hình dạng body/transport và Journey GET không gửi được nguyên trạng.
-Replay chọn mặc định v1.16; `RUN-A` và `RUN-B` không tiền tố là evidence v1.4 lịch sử.
+Replay mặc định hiện tại là `V1.19B CAND-B` (v1.19 Hybrid trên 320-case mixed corpus); `V1.16 RUN-A/B` và `RUN-A/B` là evidence lịch sử. `V1.19B BASE-B` là baseline v1.16 trên cùng corpus; `V1.19B CAND-A` là direct CRS.
 
 Các kỳ vọng LIVE cần xác nhận theo phản hồi hiện tại. Bảng full-corpus ở
 [báo cáo §13](../report/final-report-t03.md) và
@@ -77,7 +78,7 @@ làm bằng chứng thay cho toàn corpus ([submission readiness](../SUBMISSION-
   4 khái niệm `detected` / `blocked` / `true_bypass` / `pass_without_effect`.
 - **Parser X-ray (P0-2):** 3 cột WAF thấy / Flask thấy (first-value-wins) / MySQL thực thi,
   so single-parameter control với bản nhân đôi.
-- **Replay (P0-3):** nạp lịch sử v1.16 RUN-A/RUN-B từ `evidence/v1.16-37case-20261220/` hoặc historical v1.4 RUN-A/RUN-B từ `results/raw/locked/`; bảng 37 case × PL1–3, lọc theo kỹ thuật và kiểm tra SHA-256.
+- **Replay (P0-3):** nạp `V1.19B CAND-B` (v1.19 Hybrid 320 case mixed SQLi+XSS, 960 dòng), `V1.19B CAND-A` (direct CRS + ML probe) hoặc `V1.19B BASE-B` (v1.16 baseline trên cùng corpus) từ `evidence/v1.19b-320case-20261225/`; vẫn giữ lịch sử v1.16 RUN-A/RUN-B (`evidence/v1.16-37case-20261220/`) và historical v1.4 (`results/raw/locked/`); bảng lọc theo kỹ thuật và kiểm tra SHA-256.
 - **Ma trận so sánh (P1-1):** 3 đường × PL1–3. Cần `docker-compose.demo.yml`:
   `docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --wait`.
   Không có thì báo rõ và gợi ý chuyển Replay.
