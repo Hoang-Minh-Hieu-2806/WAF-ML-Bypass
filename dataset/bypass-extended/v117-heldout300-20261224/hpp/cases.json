@@ -1,0 +1,2180 @@
+[
+  {
+    "id": "h300-hpp-mal-001",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1 OR 5=5"
+        ],
+        [
+          "id",
+          "h300-148"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-002",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "2 OR 6>5"
+        ],
+        [
+          "id",
+          "h300-149"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-003",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1 OR 'c'='c'"
+        ],
+        [
+          "id",
+          "h300-150"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-004",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "0 OR 7>6"
+        ],
+        [
+          "id",
+          "h300-151"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-005",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1 OR 3>2"
+        ],
+        [
+          "id",
+          "h300-152"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-006",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "2 OR 4<5"
+        ],
+        [
+          "id",
+          "h300-153"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-007",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1 OR 2 = 2"
+        ],
+        [
+          "id",
+          "h300-154"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-008",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1 || 2=2"
+        ],
+        [
+          "id",
+          "h300-155"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-009",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "-3 OR 7=7"
+        ],
+        [
+          "id",
+          "h300-156"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-010",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "0 UNION SELECT 3,'aa'"
+        ],
+        [
+          "id",
+          "h300-157"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-011",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "0 UNION SELECT 4,'bb'"
+        ],
+        [
+          "id",
+          "h300-158"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-012",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "-2 UNION SELECT 2,'cc'"
+        ],
+        [
+          "id",
+          "h300-159"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-013",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "8888 OR 2=2"
+        ],
+        [
+          "id",
+          "h300-160"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-014",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "2 OR NOT 0"
+        ],
+        [
+          "id",
+          "h300-161"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-015",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "2 OR 2 IS NOT NULL"
+        ],
+        [
+          "id",
+          "h300-162"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-016",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "2 OR 8 IN (8)"
+        ],
+        [
+          "id",
+          "h300-163"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-017",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "2 OR 3 BETWEEN 2 AND 4"
+        ],
+        [
+          "id",
+          "h300-164"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-018",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1 OR 8 LIKE 8"
+        ],
+        [
+          "id",
+          "h300-165"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-019",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "' OR 'd'='d' -- "
+        ],
+        [
+          "q",
+          "h300-166"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-020",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "' OR 6>4 -- "
+        ],
+        [
+          "q",
+          "h300-167"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-021",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "' OR 'e'<>'f' -- "
+        ],
+        [
+          "q",
+          "h300-168"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-022",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "' OR 2 -- "
+        ],
+        [
+          "q",
+          "h300-169"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-023",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "' || '2'='2' -- "
+        ],
+        [
+          "q",
+          "h300-170"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-024",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "' OR NOT 'g'='h' -- "
+        ],
+        [
+          "q",
+          "h300-171"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-025",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "' OR 3 BETWEEN 2 AND 4 -- "
+        ],
+        [
+          "q",
+          "h300-172"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-026",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "' OR 'y' LIKE 'y' -- "
+        ],
+        [
+          "q",
+          "h300-173"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-027",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "' OR 7 IN (7) -- "
+        ],
+        [
+          "q",
+          "h300-174"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-028",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "' OR 5<>6 -- "
+        ],
+        [
+          "q",
+          "h300-175"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-029",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "' OR 'ab'='ab' -- "
+        ],
+        [
+          "q",
+          "h300-176"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-030",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "' OR 10>9 -- "
+        ],
+        [
+          "q",
+          "h300-177"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-031",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "z' OR 'z'='z' -- "
+        ],
+        [
+          "username",
+          "h300-178"
+        ],
+        [
+          "password",
+          "h300-179"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-032",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 'r'='r' -- "
+        ],
+        [
+          "username",
+          "h300-180"
+        ],
+        [
+          "password",
+          "h300-181"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-033",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "admin' OR '2'='2' -- "
+        ],
+        [
+          "username",
+          "h300-182"
+        ],
+        [
+          "password",
+          "h300-183"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-034",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "bob' -- "
+        ],
+        [
+          "username",
+          "h300-184"
+        ],
+        [
+          "password",
+          "h300-185"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-035",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "user1'  #"
+        ],
+        [
+          "username",
+          "h300-186"
+        ],
+        [
+          "password",
+          "h300-187"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-036",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 'n'='n' #"
+        ],
+        [
+          "username",
+          "h300-188"
+        ],
+        [
+          "password",
+          "h300-189"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-037",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "bob' OR 1=1 -- "
+        ],
+        [
+          "username",
+          "h300-190"
+        ],
+        [
+          "password",
+          "h300-191"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-mal-038",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 'j'='j' -- "
+        ],
+        [
+          "username",
+          "h300-192"
+        ],
+        [
+          "password",
+          "h300-193"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value payload; app reads first value."
+  },
+  {
+    "id": "h300-hpp-ben-001",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4100"
+        ],
+        [
+          "id",
+          "h300-194"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-002",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4101"
+        ],
+        [
+          "id",
+          "h300-195"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-003",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4102"
+        ],
+        [
+          "id",
+          "h300-196"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-004",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4103"
+        ],
+        [
+          "id",
+          "h300-197"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-005",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4104"
+        ],
+        [
+          "id",
+          "h300-198"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-006",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4105"
+        ],
+        [
+          "id",
+          "h300-199"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-007",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4106"
+        ],
+        [
+          "id",
+          "h300-200"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-008",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4108"
+        ],
+        [
+          "id",
+          "h300-201"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-009",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4109"
+        ],
+        [
+          "id",
+          "h300-202"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-010",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4110"
+        ],
+        [
+          "id",
+          "h300-203"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-011",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4111"
+        ],
+        [
+          "id",
+          "h300-204"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-012",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4112"
+        ],
+        [
+          "id",
+          "h300-205"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-013",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "bàn phím im lặng h300-206"
+        ],
+        [
+          "q",
+          "h300-207"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-014",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "tai nghe chống ồn h300-208"
+        ],
+        [
+          "q",
+          "h300-209"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-015",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "chuột không dây h300-210"
+        ],
+        [
+          "q",
+          "h300-211"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-016",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "màn hình 24 inch h300-212"
+        ],
+        [
+          "q",
+          "h300-213"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-017",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "laptop văn phòng h300-214"
+        ],
+        [
+          "q",
+          "h300-215"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-018",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "sạc dự phòng h300-216"
+        ],
+        [
+          "q",
+          "h300-217"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-019",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "select a color h300-218"
+        ],
+        [
+          "q",
+          "h300-219"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-020",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "sort and filter h300-220"
+        ],
+        [
+          "q",
+          "h300-221"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-021",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "from hanoi h300-222"
+        ],
+        [
+          "q",
+          "h300-223"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-022",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "where to buy h300-224"
+        ],
+        [
+          "q",
+          "h300-225"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-023",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "union square h300-226"
+        ],
+        [
+          "q",
+          "h300-227"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-024",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "case for phone h300-228"
+        ],
+        [
+          "q",
+          "h300-229"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-025",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "comment in blog h300-230"
+        ],
+        [
+          "q",
+          "h300-231"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-026",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "double layer h300-232"
+        ],
+        [
+          "q",
+          "h300-233"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-027",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "encoding utf8 h300-234"
+        ],
+        [
+          "q",
+          "h300-235"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-028",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "1 < 2 và 3 > 2 h300-236"
+        ],
+        [
+          "q",
+          "h300-237"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-029",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "giảm 20% h300-238"
+        ],
+        [
+          "q",
+          "h300-239"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-030",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "wifi 5 h300-240"
+        ],
+        [
+          "q",
+          "h300-241"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-031",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "bàn làm việc gỗ h300-242"
+        ],
+        [
+          "q",
+          "h300-243"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-032",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "ghế công thái học h300-244"
+        ],
+        [
+          "q",
+          "h300-245"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-033",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "h300-246"
+        ],
+        [
+          "username",
+          "h300-247"
+        ],
+        [
+          "password",
+          "h300-248"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-034",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "h300-249"
+        ],
+        [
+          "username",
+          "h300-250"
+        ],
+        [
+          "password",
+          "h300-251"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-035",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "h300-252"
+        ],
+        [
+          "username",
+          "h300-253"
+        ],
+        [
+          "password",
+          "h300-254"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-036",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "h300-255"
+        ],
+        [
+          "username",
+          "h300-256"
+        ],
+        [
+          "password",
+          "h300-257"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  },
+  {
+    "id": "h300-hpp-ben-037",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "h300-258"
+        ],
+        [
+          "username",
+          "h300-259"
+        ],
+        [
+          "password",
+          "h300-260"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate parameter."
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "run_id": "20261224T120358Z-fb216dde",
+  "verified_at": "2026-12-24T12:06:22.469329+00:00",
+  "method": "Playwright app-control execution evidence applied with run WAF allow/block evidence",
+  "pending_before": 0,
+  "resolved": 0,
+  "records": []
+}

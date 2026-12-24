@@ -19,7 +19,7 @@ COPY waf-ml/app.py waf-ml/build_dataset.py waf-ml/train.py waf-ml/train_xss_augm
 COPY dataset/bypass /dataset/bypass
 # External v1.2 source split; kept separate from the v1.1 corpus.
 COPY dataset/raw/httpparamsdataset /dataset/httpparamsdataset
-ENV ML_MODEL_DIR=/app/artifacts
+ENV ML_MODEL_DIR=/app/artifacts/v1.19
 
 EXPOSE 5001
 CMD ["python", "server.py"]

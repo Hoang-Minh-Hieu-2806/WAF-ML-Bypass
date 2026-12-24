@@ -8,6 +8,12 @@
 
 # `NOT_READY`
 
+## Owner promotion update — 2026-12-25
+
+**Owner decision:** v1.19 is promoted to serving/primary version after the frozen v1.19b 320-case mixed SQLi+XSS held-out evaluation passed all five preregistered gates against v1.16 (`results/v119b/AUDIT-v119b.md`): Hybrid true bypass PL1/2/3 `[0,0,0] → [0,0,0]`; Hybrid benign-blocked `[8,55,114] → [7,54,114]`; locked-37 unchanged `[0,0,0]` bypass / `[0,1,10]` benign-blocked; 0 invalid/incomplete/pending; hashes/artifacts reproducible. `ML_MODEL_DIR` default is `/app/artifacts/v1.19`; `/health` reports `lr-tfidf-3cls-1.19`.
+
+**Caveats still open:** standalone ML-probe SQLi regression in direct runs (`ML-blocked 79→49/80`, `ML true bypass 1→12`), the prior v1.17 JSON-escape augmentation interpretation requiring reviewer acceptance, and earlier documentation/export checks (`NOT_READY` verdict remains; official PDF/PPTX/slides were not re-rendered for v1.19 in this change).
+
 ## Final review decision gate — 2026-12-21
 
 **Gate status: OWNER SELECTED v1.16 AS THE PROJECT PRIMARY VERSION (EV-42); TECHNICAL/DOCUMENTATION CLOSURE AND FINAL SUBMISSION REVIEW PENDING.** This supersedes the prior conditional-presentation-only version framing. It does not waive disclosed limitations or close remaining submission blockers.

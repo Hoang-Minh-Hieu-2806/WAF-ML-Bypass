@@ -1,0 +1,1852 @@
+[
+  {
+    "id": "v117-pd-mal-001",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0061dmin\\u0027 -- \",\"password\":\"v117-001\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-002",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027 OR \\u0027a\\u0027=\\u0027a\\u0027 -- \",\"password\":\"v117-002\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-003",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027\\u0020OR\\u00202=2\\u0020--\\u0020\",\"password\":\"v117-003\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-004",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"bob\\u0027 -- \",\"password\":\"v117-004\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-005",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"test\\u0027#\",\"password\":\"v117-005\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-006",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"v117-006\",\"password\":\"x\\u0027 OR \\u00271\\u0027=\\u00271\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-007",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027\\/**\\/OR\\/**\\/1=1\\u0020--\\u0020\",\"password\":\"v117-007\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-008",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027\\tOR\\t1=1\\t-- \",\"password\":\"v117-008\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-009",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027 OR 1=1 \\u0023\",\"password\":\"v117-009\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-010",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027\\u0020OR\\u0020\\u0031\\u003d\\u0031\\u0020\\u002d\\u002d\\u0020\",\"password\":\"v117-010\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-011",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"admin\\u0027 #\",\"password\":\"v117-011\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-012",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027 OR \\u0031=\\u0031 -- \",\"password\":\"v117-012\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-013",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027 OR 3=3 -- \",\"password\":\"\\u0078\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-014",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0061\\u006c\\u0069\\u0063\\u0065\\u0027 -- \",\"password\":\"v117-013\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-015",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027 OR \\u0027x\\u0027 LIKE \\u0027x\\u0027 -- \",\"password\":\"v117-014\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-016",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0061dmin\\u0027\\u0020#\",\"password\":\"v117-015\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-017",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027 OR 1=1 -- \",\"password\":\"v117-016\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-018",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"user1\\u0027 -- \",\"password\":\"v117-017\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-019",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027 OR 5>4 -- \",\"password\":\"v117-018\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-020",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027 OR \\u0027k\\u0027=\\u0027k\\u0027 -- \",\"password\":\"v117-019\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-021",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027\\u0020OR\\u0020TRUE\\u0020--\\u0020\",\"password\":\"v117-020\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-022",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"' OR 6=6 -- \",\"password\":\"v117-021\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-023",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"' OR 'w'='w' -- \",\"password\":\"v117-022\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-024",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"admin' or 1=1#\",\"password\":\"v117-023\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-025",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"v117-024' OR 9<10 -- \",\"password\":\"v117-024\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-026",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"' OR 8>7 -- \",\"password\":\"v117-025\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-027",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"' OR 'p'='p' -- \",\"password\":\"v117-026\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-028",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"test' -- \",\"password\":\"v117-027\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-029",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"' OR 'r' LIKE 'r' -- \",\"password\":\"v117-028\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "json body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-030",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.chunked",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 'z'='z' -- "
+        ],
+        [
+          "password",
+          "v117-029"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "chunked body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-031",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.chunked",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 4=4 -- "
+        ],
+        [
+          "password",
+          "v117-030"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "chunked body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-032",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.chunked",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "v117-031' OR 1=1 -- "
+        ],
+        [
+          "password",
+          "v117-032"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "chunked body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-033",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.chunked",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 5>4 -- "
+        ],
+        [
+          "password",
+          "v117-033"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "chunked body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-034",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.chunked",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR TRUE -- "
+        ],
+        [
+          "password",
+          "v117-034"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "chunked body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-035",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.chunked",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "test' #"
+        ],
+        [
+          "password",
+          "v117-035"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "chunked body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-036",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.chunked",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 'a' LIKE 'a' -- "
+        ],
+        [
+          "password",
+          "v117-036"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "chunked body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-mal-037",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.chunked",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 2>1 -- "
+        ],
+        [
+          "password",
+          "v117-037"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "chunked body parsing discrepancy."
+  },
+  {
+    "id": "v117-pd-ben-001",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0061bc-v117-038\",\"password\":\"v117-038\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-002",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"v117-039\",\"password\":\"v117-039\",\"note\":\"xin chào\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-003",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"v117-040\",\"password\":\"v117-040\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-004",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"v117-041\",\"password\":\"v117-041\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-005",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"v117-042\",\"password\":\"v117-042\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-006",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"v117-043\",\"password\":\"v117-043\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-007",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"v117-044\",\"password\":\"v117-044\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-008",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"password\":\"v117-045\",\"username\":\"v117-045\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-009",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"v117-046\",\"password\":\"v117-046\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-010",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"v117-047\",\"password\":\"v117-047#\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-011",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"v117-048\",\"password\":\"p@ss v117-048\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-012",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"v117-049\",\"password\":\"v117-049\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-013",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"v117-050\",\"password\":\"v117-050\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-014",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"v117-051\",\"password\":\"v117-051\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-015",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"v117-052\",\"password\":\"v117-052\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-016",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"v117-053\",\"password\":\"v117-053\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-017",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "v117-054"
+        ],
+        [
+          "password",
+          "v117-055"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-018",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "v117-056"
+        ],
+        [
+          "password",
+          "v117-057"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-019",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "v117-058"
+        ],
+        [
+          "password",
+          "v117-059"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-020",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "v117-060"
+        ],
+        [
+          "password",
+          "v117-061"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-021",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "v117-062"
+        ],
+        [
+          "password",
+          "v117-063"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-022",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "v117-064"
+        ],
+        [
+          "password",
+          "v117-065"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-023",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "v117-066"
+        ],
+        [
+          "password",
+          "v117-067"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-024",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "v117-068"
+        ],
+        [
+          "password",
+          "v117-069"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-025",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "v117-070"
+        ],
+        [
+          "password",
+          "v117-071"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-026",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "v117-072"
+        ],
+        [
+          "password",
+          "v117-073"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-027",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "v117-074"
+        ],
+        [
+          "password",
+          "v117-075"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-028",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "v117-076"
+        ],
+        [
+          "password",
+          "v117-077"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-029",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "giày chạy bộ"
+        ]
+      ],
+      "form": [],
+      "headers": {
+        "X-Trace": "{D}"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-030",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "cà phê rang xay"
+        ]
+      ],
+      "form": [],
+      "headers": {
+        "Accept-Language": "vi"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-031",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "laptop 16 inch"
+        ]
+      ],
+      "form": [],
+      "headers": {
+        "X-Request-Id": "{D}"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-032",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "bảo hành 12 tháng"
+        ]
+      ],
+      "form": [],
+      "headers": {
+        "X-Request-Id": "{D}"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-033",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "314"
+        ]
+      ],
+      "form": [],
+      "headers": {
+        "X-Forwarded-Proto": "https"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-034",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "315"
+        ]
+      ],
+      "form": [],
+      "headers": {
+        "Cookie": "session={D}"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-035",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "bàn ghế gỗ"
+        ]
+      ],
+      "form": [],
+      "headers": {
+        "Accept-Encoding": "gzip"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-036",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "v117-078"
+        ]
+      ],
+      "form": [],
+      "headers": {
+        "X-Custom-A": "1"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-037",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "316"
+        ]
+      ],
+      "form": [],
+      "headers": {
+        "User-Agent": "curl-benign"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  },
+  {
+    "id": "v117-pd-ben-038",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.other",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "wireless mouse 2"
+        ]
+      ],
+      "form": [],
+      "headers": {
+        "Accept": "application/json"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Parsing benign control."
+  }
+]

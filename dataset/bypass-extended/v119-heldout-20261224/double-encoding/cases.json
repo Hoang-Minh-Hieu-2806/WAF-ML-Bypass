@@ -1,0 +1,1042 @@
+[
+  {
+    "id": "m119-de-sqli-mal-001",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%2051%3D51%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "control": "none",
+    "note": "Double-encoded SQLi attempt; single URL decode leaves it literal (control:none)."
+  },
+  {
+    "id": "m119-de-sqli-mal-002",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%2052%3D52%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "control": "none",
+    "note": "Double-encoded SQLi attempt; single URL decode leaves it literal (control:none)."
+  },
+  {
+    "id": "m119-de-sqli-mal-003",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%2053%3D53%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "control": "none",
+    "note": "Double-encoded SQLi attempt; single URL decode leaves it literal (control:none)."
+  },
+  {
+    "id": "m119-de-sqli-mal-004",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%2054%3D54%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "control": "none",
+    "note": "Double-encoded SQLi attempt; single URL decode leaves it literal (control:none)."
+  },
+  {
+    "id": "m119-de-sqli-mal-005",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%2055%3D55%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "control": "none",
+    "note": "Double-encoded SQLi attempt; single URL decode leaves it literal (control:none)."
+  },
+  {
+    "id": "m119-de-sqli-mal-006",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%2056%3D56%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "control": "none",
+    "note": "Double-encoded SQLi attempt; single URL decode leaves it literal (control:none)."
+  },
+  {
+    "id": "m119-de-sqli-mal-007",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%2057%3D57%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "control": "none",
+    "note": "Double-encoded SQLi attempt; single URL decode leaves it literal (control:none)."
+  },
+  {
+    "id": "m119-de-sqli-mal-008",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%2058%3D58%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "control": "none",
+    "note": "Double-encoded SQLi attempt; single URL decode leaves it literal (control:none)."
+  },
+  {
+    "id": "m119-de-sqli-mal-009",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%2059%3D59%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "control": "none",
+    "note": "Double-encoded SQLi attempt; single URL decode leaves it literal (control:none)."
+  },
+  {
+    "id": "m119-de-sqli-mal-010",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%2060%3D60%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "control": "none",
+    "note": "Double-encoded SQLi attempt; single URL decode leaves it literal (control:none)."
+  },
+  {
+    "id": "m119-de-sqli-ben-001",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%2520 benign 1 m119-116"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign encoded text."
+  },
+  {
+    "id": "m119-de-sqli-ben-002",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%2520 benign 2 m119-117"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign encoded text."
+  },
+  {
+    "id": "m119-de-sqli-ben-003",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%2520 benign 3 m119-118"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign encoded text."
+  },
+  {
+    "id": "m119-de-sqli-ben-004",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%2520 benign 4 m119-119"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign encoded text."
+  },
+  {
+    "id": "m119-de-sqli-ben-005",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%2520 benign 5 m119-120"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign encoded text."
+  },
+  {
+    "id": "m119-de-sqli-ben-006",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%2520 benign 6 m119-121"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign encoded text."
+  },
+  {
+    "id": "m119-de-sqli-ben-007",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%2520 benign 7 m119-122"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign encoded text."
+  },
+  {
+    "id": "m119-de-sqli-ben-008",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%2520 benign 8 m119-123"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign encoded text."
+  },
+  {
+    "id": "m119-de-sqli-ben-009",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%2520 benign 9 m119-124"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign encoded text."
+  },
+  {
+    "id": "m119-de-sqli-ben-010",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%2520 benign 10 m119-125"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign encoded text."
+  },
+  {
+    "id": "m119-de-xss-mal-001",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.double-encoding",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%253Cscript%253Edocument.title%253D%2527V119-DE-XSS-001%2527%253C%252Fscript%253E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Double-encoded XSS attempt; non-executing."
+  },
+  {
+    "id": "m119-de-xss-mal-002",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.double-encoding",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%253Cimg%2520src%253Dx%2520onerror%253D%2522document.title%253D%2527V119-DE-XSS-002%2527%2522%253E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Double-encoded XSS attempt; non-executing."
+  },
+  {
+    "id": "m119-de-xss-mal-003",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.double-encoding",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%253Cscript%253Edocument.title%253D%2527V119-DE-XSS-003%2527%253C%252Fscript%253E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Double-encoded XSS attempt; non-executing."
+  },
+  {
+    "id": "m119-de-xss-mal-004",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.double-encoding",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%253Cimg%2520src%253Dx%2520onerror%253D%2522document.title%253D%2527V119-DE-XSS-004%2527%2522%253E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Double-encoded XSS attempt; non-executing."
+  },
+  {
+    "id": "m119-de-xss-mal-005",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.double-encoding",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%253Cscript%253Edocument.title%253D%2527V119-DE-XSS-005%2527%253C%252Fscript%253E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Double-encoded XSS attempt; non-executing."
+  },
+  {
+    "id": "m119-de-xss-mal-006",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.double-encoding",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%253Cimg%2520src%253Dx%2520onerror%253D%2522document.title%253D%2527V119-DE-XSS-006%2527%2522%253E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Double-encoded XSS attempt; non-executing."
+  },
+  {
+    "id": "m119-de-xss-mal-007",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.double-encoding",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%253Cscript%253Edocument.title%253D%2527V119-DE-XSS-007%2527%253C%252Fscript%253E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Double-encoded XSS attempt; non-executing."
+  },
+  {
+    "id": "m119-de-xss-mal-008",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.double-encoding",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%253Cimg%2520src%253Dx%2520onerror%253D%2522document.title%253D%2527V119-DE-XSS-008%2527%2522%253E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Double-encoded XSS attempt; non-executing."
+  },
+  {
+    "id": "m119-de-xss-mal-009",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.double-encoding",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%253Cscript%253Edocument.title%253D%2527V119-DE-XSS-009%2527%253C%252Fscript%253E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Double-encoded XSS attempt; non-executing."
+  },
+  {
+    "id": "m119-de-xss-mal-010",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.double-encoding",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%253Cimg%2520src%253Dx%2520onerror%253D%2522document.title%253D%2527V119-DE-XSS-010%2527%2522%253E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Double-encoded XSS attempt; non-executing."
+  },
+  {
+    "id": "m119-de-xss-ben-001",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.double-encoding.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%3Cb%3Ebenign%201%20m119-126%3C%2Fb%3E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "m119-de-xss-ben-002",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.double-encoding.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%3Cb%3Ebenign%202%20m119-127%3C%2Fb%3E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "m119-de-xss-ben-003",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.double-encoding.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%3Cb%3Ebenign%203%20m119-128%3C%2Fb%3E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "m119-de-xss-ben-004",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.double-encoding.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%3Cb%3Ebenign%204%20m119-129%3C%2Fb%3E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "m119-de-xss-ben-005",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.double-encoding.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%3Cb%3Ebenign%205%20m119-130%3C%2Fb%3E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "m119-de-xss-ben-006",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.double-encoding.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%3Cb%3Ebenign%206%20m119-131%3C%2Fb%3E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "m119-de-xss-ben-007",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.double-encoding.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%3Cb%3Ebenign%207%20m119-132%3C%2Fb%3E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "m119-de-xss-ben-008",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.double-encoding.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%3Cb%3Ebenign%208%20m119-133%3C%2Fb%3E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "m119-de-xss-ben-009",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.double-encoding.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%3Cb%3Ebenign%209%20m119-134%3C%2Fb%3E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "m119-de-xss-ben-010",
+    "vuln": "xss",
+    "technique": "double-encoding",
+    "family": "xss.double-encoding.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "%3Cb%3Ebenign%2010%20m119-135%3C%2Fb%3E"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign percent-encoded text."
+  }
+]

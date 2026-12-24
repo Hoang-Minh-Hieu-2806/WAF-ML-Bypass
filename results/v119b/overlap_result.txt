@@ -1,0 +1,7 @@
+﻿new 320 corpus distinct normalized values 423
+old_all: 0
+v116_fit: 0
+v117_fit: 0
+v118_fit: 0
+v119_fit: 0
+internal_dupes: 0

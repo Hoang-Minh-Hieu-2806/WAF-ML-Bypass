@@ -1,0 +1,12 @@
+{
+  "frozen_at_utc": "2026-12-24T11:28:03Z",
+  "sha256": {
+    "waf-ml/PREREG-v118-xss.md": "e04b01ce0e721b0e2e0794c459a6bd3b32b4fc5b5fc3ec0b8b723d038a544ab0",
+    "dataset/bypass-extended/v118-xss-heldout-20261224/README.md": "9d397a1937dd33bba80e841a76eb0c122bccfa141837b276f5daebe8efb37067",
+    "dataset/bypass-extended/v118-xss-heldout-20261224/build_cases.py": "d4739ab90c4ed09feb148172703d0a4c858ddfc691d424614ffd9a170572ecba",
+    "dataset/bypass-extended/v118-xss-heldout-20261224/hpp/cases.json": "01ca1c526e8f44c870dad5739d3255184d2869b889e49b187639560e2e1f8cdc",
+    "dataset/bypass-extended/v118-xss-heldout-20261224/parsing-discrepancy/cases.json": "cf9de9a201311344c2317dfde56baf2b4c02029ca5d5ea5c2a83bceb21b6be64",
+    "dataset/bypass-extended/v118-xss-heldout-20261224/case-comment/cases.json": "fedaadc92144175deae71f135ec47b53d23f4fff9418c6a05fd2074c503724d2",
+    "dataset/bypass-extended/v118-xss-heldout-20261224/double-encoding/cases.json": "c5044aa12b8de6e6f443ca007fad54f81ef395bbdf6cb49d7da0ba61a84c9d44"
+  }
+}

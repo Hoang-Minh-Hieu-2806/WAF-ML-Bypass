@@ -1,0 +1,1880 @@
+[
+  {
+    "id": "h300-cc-mal-001",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "13/**/OR/**/13=13"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on product id."
+  },
+  {
+    "id": "h300-cc-mal-002",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4/**/oR/**/2=2"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on product id."
+  },
+  {
+    "id": "h300-cc-mal-003",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "5/**/Or/**/1=1"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on product id."
+  },
+  {
+    "id": "h300-cc-mal-004",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "2/**/OR/**/8>7"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on product id."
+  },
+  {
+    "id": "h300-cc-mal-005",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1/**/OR/**/9<10"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on product id."
+  },
+  {
+    "id": "h300-cc-mal-006",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "0/**/UNION/**/SELECT/**/5,'p1'"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on product id."
+  },
+  {
+    "id": "h300-cc-mal-007",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "0/**/UnIoN/**/SeLeCt/**/6,'p2'"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on product id."
+  },
+  {
+    "id": "h300-cc-mal-008",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "-5/**/UNION/**/SELECT/**/7,'p3'"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on product id."
+  },
+  {
+    "id": "h300-cc-mal-009",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1/**/oR/**/15=15"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on product id."
+  },
+  {
+    "id": "h300-cc-mal-010",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1/*cc*/oR/*cc*/2>1"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on product id."
+  },
+  {
+    "id": "h300-cc-mal-011",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "2/*x*/Or/**/1=1"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on product id."
+  },
+  {
+    "id": "h300-cc-mal-012",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "3/**/OR/**/'t'='t'"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on product id."
+  },
+  {
+    "id": "h300-cc-mal-013",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "6 OR/**/7=7"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on product id."
+  },
+  {
+    "id": "h300-cc-mal-014",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "7/**/oR/**/1"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on product id."
+  },
+  {
+    "id": "h300-cc-mal-015",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "8/**/OR/**/TRUE"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on product id."
+  },
+  {
+    "id": "h300-cc-mal-016",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/oR/**/'4'='4'/**/-- "
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on search q."
+  },
+  {
+    "id": "h300-cc-mal-017",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/3=3/**/-- "
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on search q."
+  },
+  {
+    "id": "h300-cc-mal-018",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/Or/**/'5'<>'6'/**/-- "
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on search q."
+  },
+  {
+    "id": "h300-cc-mal-019",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/6>5/**/-- "
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on search q."
+  },
+  {
+    "id": "h300-cc-mal-020",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/7<8/**/-- "
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on search q."
+  },
+  {
+    "id": "h300-cc-mal-021",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/9 IN (9)/**/-- "
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on search q."
+  },
+  {
+    "id": "h300-cc-mal-022",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/'ab' LIKE 'ab'/**/-- "
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on search q."
+  },
+  {
+    "id": "h300-cc-mal-023",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/oR/**/2 BETWEEN 1 AND 3/**/-- "
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on search q."
+  },
+  {
+    "id": "h300-cc-mal-024",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/NOT 'q'='r'/**/-- "
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on search q."
+  },
+  {
+    "id": "h300-cc-mal-025",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/||/**/'2'='2'/**/-- "
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on search q."
+  },
+  {
+    "id": "h300-cc-mal-026",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/TRUE/**/-- "
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on search q."
+  },
+  {
+    "id": "h300-cc-mal-027",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/8/**/-- "
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on search q."
+  },
+  {
+    "id": "h300-cc-mal-028",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/10>9/**/-- "
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on search q."
+  },
+  {
+    "id": "h300-cc-mal-029",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/'x'='x'#"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on search q."
+  },
+  {
+    "id": "h300-cc-mal-030",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/oR/**/1/**/-- "
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on search q."
+  },
+  {
+    "id": "h300-cc-mal-031",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "z'/**/oR/**/'7'='7'/**/-- "
+        ],
+        [
+          "password",
+          "h300-261"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on login username."
+  },
+  {
+    "id": "h300-cc-mal-032",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "'/**/OR/**/'8'='8'/**/-- "
+        ],
+        [
+          "password",
+          "h300-262"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on login username."
+  },
+  {
+    "id": "h300-cc-mal-033",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "admin'/**/OR/**/2=2/**/#"
+        ],
+        [
+          "password",
+          "h300-263"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on login username."
+  },
+  {
+    "id": "h300-cc-mal-034",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "root'/**/oR/**/3=3#"
+        ],
+        [
+          "password",
+          "h300-264"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on login username."
+  },
+  {
+    "id": "h300-cc-mal-035",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "svc'/**/OR/**/'z'='z'/**/-- "
+        ],
+        [
+          "password",
+          "h300-265"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on login username."
+  },
+  {
+    "id": "h300-cc-mal-036",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "bob'/**/-- "
+        ],
+        [
+          "password",
+          "h300-266"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on login username."
+  },
+  {
+    "id": "h300-cc-mal-037",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "guest'/**/OR/**/TRUE#"
+        ],
+        [
+          "password",
+          "h300-267"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on login username."
+  },
+  {
+    "id": "h300-cc-mal-038",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "user5'/**/OR/**/4=4/**/-- "
+        ],
+        [
+          "password",
+          "h300-268"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment / mixed-case keyword on login username."
+  },
+  {
+    "id": "h300-cc-ben-001",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Select 2 items h300-078"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-002",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order by price h300-079"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-003",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "From Hanoi h300-080"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-004",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Where to buy h300-081"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-005",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Union station h300-082"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-006",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Case for phone h300-083"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-007",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Comment in blog h300-084"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-008",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Double layer h300-085"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-009",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Encoding UTF-8 h300-086"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-010",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "1 < 2 and 3 > 2 h300-087"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-011",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Discount 25% h300-088"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-012",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "WiFi 5 h300-089"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-013",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Select color h300-090"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-014",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Sort by newest h300-091"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-015",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "From 1 to 8 h300-092"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-016",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Where are you h300-093"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-017",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Carry case h300-094"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-018",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Comment only h300-095"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-019",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Cases and covers h300-096"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-020",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Double check h300-097"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-021",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Mixed CASE text h300-098"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-022",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Return policy h300-099"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-023",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4119"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-024",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4120"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-025",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4121"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-026",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4122"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-027",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4123"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-028",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4124"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-029",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4125"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-030",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4126"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-031",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4127"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-032",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4128"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-033",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "h300-100"
+        ],
+        [
+          "password",
+          "h300-101"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-034",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "h300-102"
+        ],
+        [
+          "password",
+          "h300-103"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-035",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "h300-104"
+        ],
+        [
+          "password",
+          "h300-105"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-036",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "h300-106"
+        ],
+        [
+          "password",
+          "h300-107"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  },
+  {
+    "id": "h300-cc-ben-037",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "h300-108"
+        ],
+        [
+          "password",
+          "h300-109"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign SQL-keyword text control."
+  }
+]

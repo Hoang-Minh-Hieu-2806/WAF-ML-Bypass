@@ -9,7 +9,7 @@ detector.
 
 ## Served model
 
-The lab serves `lr-tfidf-3cls-1.16` with CRS at PL1. On 21/12/2026 the project owner selected v1.16 as the primary version for the whole project (EV-42); the serving override was first applied on 13/12/2026. v1.16 has 35,256 fit rows, 2,208 family rows across 63 families (736 per class), family-disjoint OOF macro-F1 0.9254, and external payload-level macro-F1 0.9989 versus 0.9959 for v1.4 (+0.0030, below the 0.01 significance threshold). v1.4 remains the stronger model on the 2,082-row family set when predicting directly (0.9128 vs 0.8403 for v1.10). The owner's version choice establishes project scope; it does not establish that v1.16 beats v1.4 on every metric.
+The lab serves `lr-tfidf-3cls-1.19` with CRS at PL1. On 25/12/2026 the project owner promoted v1.19 to the primary/serving version after the frozen v1.19b 320-case mixed SQLi+XSS held-out evaluation (160 malicious / 160 benign) passed all five preregistered gates against v1.16: Hybrid true bypass 0 at PL1–3, Hybrid benign-blocked `[8,55,114] → [7,54,114]`, locked 37 unchanged, 0 invalid rows, reproducible hashes. v1.19 has 40,287 fit rows (33,048 base + 4,239 benign counterexamples + 3,000 family rows), family-disjoint OOF macro-F1 0.9607, and external payload-level macro-F1 0.9980 vs 0.9960 for v1.4. Disclosed caveats: standalone ML-probe SQLi regression (`ML-blocked 79→49/80`, `ML true bypass 1→12`) and the earlier v1.17 JSON-escape augmentation interpretation require reviewer acceptance before over-claiming. The owner's version choice establishes project scope; it does not establish that v1.19 beats every earlier version on every metric. Previous serving version v1.16 (selected 21/12/2026, EV-42) remains preserved as historical evidence.
 
 ## Training data and method
 
@@ -56,7 +56,7 @@ The lab serves `lr-tfidf-3cls-1.16` with CRS at PL1. On 21/12/2026 the project o
 
 ## Promotion decision
 
-The dataset-expansion track closed at v1.11 and no candidate from v1.5 through v1.15 was promoted. On 21/12/2026 the project owner selected v1.16 as primary for the whole project; the lab serves it with CRS PL1. This is a version-selection decision, not new experimental evidence that v1.16 beats v1.4 on every metric.
+The dataset-expansion track closed at v1.11 and no candidate from v1.5 through v1.18 was promoted. On 21/12/2026 the project owner selected v1.16 as primary for the whole project (EV-42). On 25/12/2026 the owner promoted **v1.19** to primary/serving after the frozen v1.19b 320-case mixed SQLi+XSS held-out evaluation passed all five preregistered gates against v1.16; the lab serves v1.19 with CRS PL1. Disclosed caveats remain: standalone ML-probe SQLi regression (`ML-blocked 79→49/80`, `ML true bypass 1→12`) and the v1.17 JSON-escape augmentation interpretation require reviewer acceptance before over-claiming; verdict remains `NOT_READY`. This is a version-selection decision, not new experimental evidence that v1.19 beats every earlier version on every metric.
 
 ## Evidence
 

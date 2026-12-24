@@ -1,0 +1,8 @@
+﻿new XSS corpus distinct normalized values 200
+internal_dupes: 0
+locked_37: 0
+extended_204: 0
+old_150: 0
+heldout_300: 0
+v116_fit: 0
+v117_fit: 0

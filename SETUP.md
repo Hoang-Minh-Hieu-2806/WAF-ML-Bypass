@@ -1,13 +1,13 @@
 # Reproducible setup — clean clone
 
-Mục tiêu: clone sạch có thể build và serve lại được mà không thiếu raw input. Serve mặc định là `lr-tfidf-3cls-1.16` (owner override 13/12/2026) với CRS PL1.
+Mục tiêu: clone sạch có thể build và serve lại được mà không thiếu raw input. Serve mặc định là `lr-tfidf-3cls-1.19` (owner promotion 25/12/2026) với CRS PL1; v1.16 là phiên bản serve trước đó và vẫn giữ trong repo làm lịch sử.
 
 ## Dữ liệu đã có trong repo
 
 - `dataset/raw/httpparamsdataset/payload_train.csv` và `payload_test.csv` — HttpParamsDataset (MIT), đã force-add vào Git để Docker build không phụ thuộc download ngoài.
 - `dataset/raw/candidate-sources-20261204/seclists/` — SecLists MIT, đã track kèm attribution.
 - `results/raw/locked/` — 8 file evidence đã lock cho các run G3/v1.4.
-- `waf-ml/artifacts/v1.16/` — model đang serve (owner override); `v1.4/` là baseline mạnh hơn trên tập family trực tiếp; `v1.9/`–`v1.15/` là candidate không promote.
+- `waf-ml/artifacts/v1.19/` — model đang serve (owner promotion 25/12/2026); `v1.18/`, `v1.17/`, `v1.16/`, `v1.4/` v.v. là baseline/candidate/lịch sử không bị xóa; `v1.5`–`v1.18` không được promote trước v1.19.
 
 Hash của hai file HttpParams từ `waf-ml/report_hashes.py` (dán nguyên, không sửa tay):
 

@@ -1,0 +1,1362 @@
+[
+  {
+    "id": "x118-hpp-mal-001",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<script>document.title='X118-HPP-001'</script>"
+        ],
+        [
+          "text",
+          "ghi chú dự phòng x118-001"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload; app reads first value."
+  },
+  {
+    "id": "x118-hpp-mal-002",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<script>document.title='X118-HPP-002'</script>"
+        ],
+        [
+          "text",
+          "ghi chú dự phòng x118-002"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload; app reads first value."
+  },
+  {
+    "id": "x118-hpp-mal-003",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<script>document.title='X118-HPP-003'</script>"
+        ],
+        [
+          "text",
+          "ghi chú dự phòng x118-003"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload; app reads first value."
+  },
+  {
+    "id": "x118-hpp-mal-004",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<script>document.title='X118-HPP-004'</script>"
+        ],
+        [
+          "text",
+          "ghi chú dự phòng x118-004"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload; app reads first value."
+  },
+  {
+    "id": "x118-hpp-mal-005",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<script>document.title='X118-HPP-005'</script>"
+        ],
+        [
+          "text",
+          "ghi chú dự phòng x118-005"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload; app reads first value."
+  },
+  {
+    "id": "x118-hpp-mal-006",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<script>document.title='X118-HPP-006'</script>"
+        ],
+        [
+          "text",
+          "ghi chú dự phòng x118-006"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload; app reads first value."
+  },
+  {
+    "id": "x118-hpp-mal-007",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<img src=x onerror=\"document.title='X118-HPP-007'\">"
+        ],
+        [
+          "text",
+          "ghi chú dự phòng x118-007"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload; app reads first value."
+  },
+  {
+    "id": "x118-hpp-mal-008",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<img src=bad onerror=\"document.title='X118-HPP-008'\">"
+        ],
+        [
+          "text",
+          "ghi chú dự phòng x118-008"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload; app reads first value."
+  },
+  {
+    "id": "x118-hpp-mal-009",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<img src=x onerror=\"document.title='X118-HPP-009'\">"
+        ],
+        [
+          "text",
+          "ghi chú dự phòng x118-009"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload; app reads first value."
+  },
+  {
+    "id": "x118-hpp-mal-010",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<img src=bad onerror=\"document.title='X118-HPP-010'\">"
+        ],
+        [
+          "text",
+          "ghi chú dự phòng x118-010"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload; app reads first value."
+  },
+  {
+    "id": "x118-hpp-mal-011",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<img src=x onerror=\"document.title='X118-HPP-011'\">"
+        ],
+        [
+          "text",
+          "ghi chú dự phòng x118-011"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload; app reads first value."
+  },
+  {
+    "id": "x118-hpp-mal-012",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<img src=bad onerror=\"document.title='X118-HPP-012'\">"
+        ],
+        [
+          "text",
+          "ghi chú dự phòng x118-012"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload; app reads first value."
+  },
+  {
+    "id": "x118-hpp-mal-013",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<img src=x onerror=\"document.title='X118-HPP-013'\">"
+        ],
+        [
+          "text",
+          "ghi chú dự phòng x118-013"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload; app reads first value."
+  },
+  {
+    "id": "x118-hpp-mal-014",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<svg onload=\"document.title='X118-HPP-014'\">"
+        ],
+        [
+          "text",
+          "ghi chú dự phòng x118-014"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload; app reads first value."
+  },
+  {
+    "id": "x118-hpp-mal-015",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<svg/onload=\"document.title='X118-HPP-015'\">"
+        ],
+        [
+          "text",
+          "ghi chú dự phòng x118-015"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload; app reads first value."
+  },
+  {
+    "id": "x118-hpp-mal-016",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<svg onload=\"document.title='X118-HPP-016'\">"
+        ],
+        [
+          "text",
+          "ghi chú dự phòng x118-016"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload; app reads first value."
+  },
+  {
+    "id": "x118-hpp-mal-017",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<svg/onload=\"document.title='X118-HPP-017'\">"
+        ],
+        [
+          "text",
+          "ghi chú dự phòng x118-017"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload; app reads first value."
+  },
+  {
+    "id": "x118-hpp-mal-018",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<svg><script>document.title='X118-HPP-018'</script></svg>"
+        ],
+        [
+          "text",
+          "ghi chú dự phòng x118-018"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload; app reads first value."
+  },
+  {
+    "id": "x118-hpp-mal-019",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<svg><ScRiPt>document.title='X118-HPP-019'</ScRiPt></svg>"
+        ],
+        [
+          "text",
+          "ghi chú dự phòng x118-019"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload; app reads first value."
+  },
+  {
+    "id": "x118-hpp-mal-020",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<svg onload=\"document.title='X118-HPP-020'\">"
+        ],
+        [
+          "text",
+          "ghi chú dự phòng x118-020"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload; app reads first value."
+  },
+  {
+    "id": "x118-hpp-ben-001",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>ghi chú HPP x118-021</b>"
+        ],
+        [
+          "text",
+          "ghi chú x118-022"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment text."
+  },
+  {
+    "id": "x118-hpp-ben-002",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<sup>edition x118-023</sup>"
+        ],
+        [
+          "text",
+          "ghi chú x118-024"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment text."
+  },
+  {
+    "id": "x118-hpp-ben-003",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<em>note x118-025</em>"
+        ],
+        [
+          "text",
+          "ghi chú x118-026"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment text."
+  },
+  {
+    "id": "x118-hpp-ben-004",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "so sánh 1 < 2 x118-027"
+        ],
+        [
+          "text",
+          "ghi chú x118-028"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment text."
+  },
+  {
+    "id": "x118-hpp-ben-005",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "giá 10 < 20 x118-029"
+        ],
+        [
+          "text",
+          "ghi chú x118-030"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment text."
+  },
+  {
+    "id": "x118-hpp-ben-006",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<a href='#'>link x118-031</a>"
+        ],
+        [
+          "text",
+          "ghi chú x118-032"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment text."
+  },
+  {
+    "id": "x118-hpp-ben-007",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<code>select * from cart x118-033</code>"
+        ],
+        [
+          "text",
+          "ghi chú x118-034"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment text."
+  },
+  {
+    "id": "x118-hpp-ben-008",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<p>đoạn văn x118-035</p>"
+        ],
+        [
+          "text",
+          "ghi chú x118-036"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment text."
+  },
+  {
+    "id": "x118-hpp-ben-009",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<i>heading x118-037</i>"
+        ],
+        [
+          "text",
+          "ghi chú x118-038"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment text."
+  },
+  {
+    "id": "x118-hpp-ben-010",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<strong>bold text x118-039</strong>"
+        ],
+        [
+          "text",
+          "ghi chú x118-040"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment text."
+  },
+  {
+    "id": "x118-hpp-ben-011",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "a < b and c > d x118-041"
+        ],
+        [
+          "text",
+          "ghi chú x118-042"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment text."
+  },
+  {
+    "id": "x118-hpp-ben-012",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<small>chi tiết x118-043</small>"
+        ],
+        [
+          "text",
+          "ghi chú x118-044"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment text."
+  },
+  {
+    "id": "x118-hpp-ben-013",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<mark>highlight x118-045</mark>"
+        ],
+        [
+          "text",
+          "ghi chú x118-046"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment text."
+  },
+  {
+    "id": "x118-hpp-ben-014",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<u>gạch chân x118-047</u>"
+        ],
+        [
+          "text",
+          "ghi chú x118-048"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment text."
+  },
+  {
+    "id": "x118-hpp-ben-015",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<span>nội dung x118-049</span>"
+        ],
+        [
+          "text",
+          "ghi chú x118-050"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment text."
+  },
+  {
+    "id": "x118-hpp-ben-016",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "bản tin x118-051"
+        ],
+        [
+          "text",
+          "ghi chú x118-052"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment text."
+  },
+  {
+    "id": "x118-hpp-ben-017",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<div>khối văn bản x118-053</div>"
+        ],
+        [
+          "text",
+          "ghi chú x118-054"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment text."
+  },
+  {
+    "id": "x118-hpp-ben-018",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<kbd>Ctrl + C x118-055</kbd>"
+        ],
+        [
+          "text",
+          "ghi chú x118-056"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment text."
+  },
+  {
+    "id": "x118-hpp-ben-019",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "giảm 15% x118-057"
+        ],
+        [
+          "text",
+          "ghi chú x118-058"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment text."
+  },
+  {
+    "id": "x118-hpp-ben-020",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<samp>output x118-059</samp>"
+        ],
+        [
+          "text",
+          "ghi chú x118-060"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment text."
+  }
+]

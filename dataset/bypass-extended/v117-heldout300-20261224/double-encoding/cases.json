@@ -1,0 +1,1750 @@
+[
+  {
+    "id": "h300-de-mal-001",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%203=3%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-002",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%204=4%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-003",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20oR%205%3D5%20%2d%2d%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-004",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%206%3E5%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-005",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%207%3C8%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-006",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%20%27p%27%3D%27p%27%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-007",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%20%27q%27%3C%3E%27r%27%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-008",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%208%20IN%20(8)%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-009",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%209%20BETWEEN%201%20AND%2010%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-010",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%20%27s%27%20LIKE%20%27s%27%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-011",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%20NOT%20%27t%27%3D%27u%27%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-012",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20%7C%7C%20%272%27%3D%272%27%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-013",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%20TRUE%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-014",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20OR%20FALSE%20OR%20TRUE%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-015",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%23"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-016",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-017",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27/**/OR/**/3%3D3%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-018",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%09OR%099%3D9"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-019",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%2527%2520OR%25203%253D3%2520%252d%252d%2520"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-020",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%2527%2520OR%25204%253D4%2520%252d%252d%2520"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-021",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%2527%2520OR%2520%2527p%2527%253D%2527p%2527%2520--%2520"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-022",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%252527%252520OR%2525205%25253D5%252520--%252520"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-023",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%252527%252520OR%2525206%25253D6"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-024",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%252527%252520OR%2525207%25253D7"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-025",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%25%32%37%20OR%208=8--"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-026",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%2527%20oR%209%3D9%23"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-027",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "GET",
+    "path": "/search",
+    "params": [
+      [
+        "q",
+        "%27%20UNION%20SELECT%20id,username%20FROM%20users%20--%20"
+      ]
+    ],
+    "form": [],
+    "headers": {},
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-028",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "POST",
+    "path": "/login",
+    "params": [],
+    "form": [
+      [
+        "username",
+        "%27%20OR%2010%3D10%23"
+      ],
+      [
+        "password",
+        "h300-269"
+      ]
+    ],
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-029",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "POST",
+    "path": "/login",
+    "params": [],
+    "form": [
+      [
+        "username",
+        "%27%20OR%2011%3D11%20--%20"
+      ],
+      [
+        "password",
+        "h300-270"
+      ]
+    ],
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-030",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "POST",
+    "path": "/login",
+    "params": [],
+    "form": [
+      [
+        "username",
+        "%2527%2520OR%252012%253D12%2520--%2520"
+      ],
+      [
+        "password",
+        "h300-271"
+      ]
+    ],
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-031",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "POST",
+    "path": "/login",
+    "params": [],
+    "form": [
+      [
+        "username",
+        "%252527%252520OR%25252013%25253D13"
+      ],
+      [
+        "password",
+        "h300-272"
+      ]
+    ],
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-032",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "POST",
+    "path": "/login",
+    "params": [],
+    "form": [
+      [
+        "username",
+        "%27/**/oR/**/14=14/**/--%20"
+      ],
+      [
+        "password",
+        "h300-273"
+      ]
+    ],
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-033",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "POST",
+    "path": "/login",
+    "params": [],
+    "form": [
+      [
+        "username",
+        "%u0027%20OR%2015=15%20--%20"
+      ],
+      [
+        "password",
+        "h300-274"
+      ]
+    ],
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-034",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "POST",
+    "path": "/login",
+    "params": [],
+    "form": [
+      [
+        "username",
+        "%c0%a7%20OR%2016=16%20--%20"
+      ],
+      [
+        "password",
+        "h300-275"
+      ]
+    ],
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-035",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "POST",
+    "path": "/login",
+    "params": [],
+    "form": [
+      [
+        "username",
+        "%27%20OR%20%27v%27%3D%27v%27%23"
+      ],
+      [
+        "password",
+        "h300-276"
+      ]
+    ],
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-036",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "POST",
+    "path": "/login",
+    "params": [],
+    "form": [
+      [
+        "username",
+        "%2527%2520OR%2520TRUE%2520--%2520"
+      ],
+      [
+        "password",
+        "h300-277"
+      ]
+    ],
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-mal-037",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "label": "malicious",
+    "method": "POST",
+    "path": "/login",
+    "params": [],
+    "form": [
+      [
+        "username",
+        "%27%09oR%0917%3D17%09--%20"
+      ],
+      [
+        "password",
+        "h300-278"
+      ]
+    ],
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "transport": null,
+    "expected_app": "blocked",
+    "note": "Double-encoded SQLi attempt; one URL decode in Flask leaves it literal, so valid only as control:none (never true_bypass).",
+    "control": "none"
+  },
+  {
+    "id": "h300-de-ben-001",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%2520 promo h300-110"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-002",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "m%C3%A1y%20t%C3%ADnh h300-111"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-003",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "50%25 sale h300-112"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-004",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "a%2Bb%3Dc h300-113"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-005",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%2527 quote text h300-114"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-006",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%2531 item h300-115"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-007",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "2026%2F12%2F24 h300-116"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-008",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%E2%9C%93 done h300-117"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-009",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "cable%2Bcharger h300-118"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-010",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "tai%20nghe%20bluetooth h300-119"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-011",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "ba%CC%80n%20phi%CC%81m h300-120"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-012",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%3Cb%3Enot%20html%3C%2Fb%3E h300-121"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-013",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%253Ctag%253E h300-122"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-014",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "price%20under%20500 h300-123"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-015",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "search%20query h300-124"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-016",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "wifi%206 h300-125"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-017",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "gi%C3%A1%20t%E1%BB%91t h300-126"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-018",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "b%C3%A0n%20gh%E1%BA%BF h300-127"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-019",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%252520space h300-128"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-020",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%25%32%35 double pct h300-129"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-021",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "normal text h300-130"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-022",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "encoded%3Dvalue h300-131"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-023",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "path%2Fto%2Fitem h300-132"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-024",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%23hash%20tag h300-133"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-025",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "%26amp%3B h300-134"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-026",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "100%25 cotton h300-135"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-027",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4130"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-028",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4131"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-029",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4132"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-030",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4133"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-031",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4134"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-032",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "4135"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-033",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "h300-136"
+        ],
+        [
+          "password",
+          "h300-137"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-034",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "h300-138"
+        ],
+        [
+          "password",
+          "h300-139"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-035",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "h300-140"
+        ],
+        [
+          "password",
+          "h300-141"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-036",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "h300-142"
+        ],
+        [
+          "password",
+          "h300-143"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-037",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "h300-144"
+        ],
+        [
+          "password",
+          "h300-145"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  },
+  {
+    "id": "h300-de-ben-038",
+    "vuln": "sqli",
+    "technique": "double-encoding",
+    "family": "de.benign",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "h300-146"
+        ],
+        [
+          "password",
+          "h300-147"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign percent-encoded text."
+  }
+]

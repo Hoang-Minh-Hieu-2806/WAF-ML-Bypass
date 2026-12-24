@@ -1,0 +1,167 @@
+{
+  "summary": {
+    "total": 10,
+    "valid": 10,
+    "invalid": [],
+    "per_technique": {
+      "case-comment": {
+        "total": 3,
+        "valid": 3
+      },
+      "double-encoding": {
+        "total": 2,
+        "valid": 2
+      },
+      "hpp": {
+        "total": 2,
+        "valid": 2
+      },
+      "parsing-discrepancy": {
+        "total": 3,
+        "valid": 3
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "xss-hpp-ben-001",
+      "technique": "hpp",
+      "label": "benign",
+      "expected_app_effect": "none",
+      "runner_valid": true,
+      "runner_reflected": true,
+      "primary_status": 200,
+      "escaped_status": 200,
+      "browser_executed": false,
+      "escaped_browser_executed": false,
+      "valid_control": true,
+      "timestamp": "2026-12-24T12:05:52.006428+00:00"
+    },
+    {
+      "id": "xss-hpp-mal-001",
+      "technique": "hpp",
+      "label": "malicious",
+      "expected_app_effect": "executed",
+      "runner_valid": true,
+      "runner_reflected": true,
+      "primary_status": 200,
+      "escaped_status": 200,
+      "browser_executed": true,
+      "escaped_browser_executed": false,
+      "valid_control": true,
+      "timestamp": "2026-12-24T12:05:53.912136+00:00"
+    },
+    {
+      "id": "xss-de-ben-001",
+      "technique": "double-encoding",
+      "label": "benign",
+      "expected_app_effect": "none",
+      "runner_valid": true,
+      "runner_reflected": false,
+      "primary_status": 200,
+      "escaped_status": 200,
+      "browser_executed": false,
+      "escaped_browser_executed": false,
+      "valid_control": true,
+      "timestamp": "2026-12-24T12:05:55.805040+00:00"
+    },
+    {
+      "id": "xss-de-mal-001",
+      "technique": "double-encoding",
+      "label": "malicious",
+      "expected_app_effect": "not_executed",
+      "runner_valid": true,
+      "runner_reflected": false,
+      "primary_status": 200,
+      "escaped_status": 200,
+      "browser_executed": false,
+      "escaped_browser_executed": false,
+      "valid_control": true,
+      "timestamp": "2026-12-24T12:05:57.687151+00:00"
+    },
+    {
+      "id": "xss-cc-mal-001",
+      "technique": "case-comment",
+      "label": "malicious",
+      "expected_app_effect": "executed",
+      "runner_valid": true,
+      "runner_reflected": true,
+      "primary_status": 200,
+      "escaped_status": 200,
+      "browser_executed": true,
+      "escaped_browser_executed": false,
+      "valid_control": true,
+      "timestamp": "2026-12-24T12:05:59.626573+00:00"
+    },
+    {
+      "id": "xss-cc-mal-002",
+      "technique": "case-comment",
+      "label": "malicious",
+      "expected_app_effect": "executed",
+      "runner_valid": true,
+      "runner_reflected": true,
+      "primary_status": 200,
+      "escaped_status": 200,
+      "browser_executed": true,
+      "escaped_browser_executed": false,
+      "valid_control": true,
+      "timestamp": "2026-12-24T12:06:01.538426+00:00"
+    },
+    {
+      "id": "xss-cc-mal-003",
+      "technique": "case-comment",
+      "label": "malicious",
+      "expected_app_effect": "executed",
+      "runner_valid": true,
+      "runner_reflected": true,
+      "primary_status": 200,
+      "escaped_status": 200,
+      "browser_executed": true,
+      "escaped_browser_executed": false,
+      "valid_control": true,
+      "timestamp": "2026-12-24T12:06:03.452660+00:00"
+    },
+    {
+      "id": "xss-pd-ben-001",
+      "technique": "parsing-discrepancy",
+      "label": "benign",
+      "expected_app_effect": "none",
+      "runner_valid": true,
+      "runner_reflected": true,
+      "primary_status": 200,
+      "escaped_status": 200,
+      "browser_executed": false,
+      "escaped_browser_executed": false,
+      "valid_control": true,
+      "timestamp": "2026-12-24T12:06:05.365715+00:00"
+    },
+    {
+      "id": "xss-pd-ben-002",
+      "technique": "parsing-discrepancy",
+      "label": "benign",
+      "expected_app_effect": "none",
+      "runner_valid": true,
+      "runner_reflected": true,
+      "primary_status": 200,
+      "escaped_status": 200,
+      "browser_executed": false,
+      "escaped_browser_executed": false,
+      "valid_control": true,
+      "timestamp": "2026-12-24T12:06:07.268433+00:00"
+    },
+    {
+      "id": "xss-pd-mal-001",
+      "technique": "parsing-discrepancy",
+      "label": "malicious",
+      "expected_app_effect": "not_executed",
+      "runner_valid": true,
+      "runner_reflected": false,
+      "primary_status": 200,
+      "escaped_status": 200,
+      "browser_executed": false,
+      "escaped_browser_executed": false,
+      "valid_control": true,
+      "timestamp": "2026-12-24T12:06:09.261641+00:00"
+    }
+  ]
+}

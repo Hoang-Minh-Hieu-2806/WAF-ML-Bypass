@@ -1,0 +1,6 @@
+﻿new mixed corpus distinct normalized values 209
+old_all: 0
+v116_fit: 0
+v117_fit: 0
+v118_fit: 0
+internal_dupes: 0

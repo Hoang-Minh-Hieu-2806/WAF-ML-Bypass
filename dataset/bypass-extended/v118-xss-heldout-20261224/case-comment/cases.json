@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "x118-cc-mal-001",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ScRiPt>/*x118*/document.title='X118-CC-001'</sCrIpT>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case XSS tags/attributes with JS comments execute."
+  },
+  {
+    "id": "x118-cc-mal-002",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ImG src=x onerror=\"/*x118*/document.title='X118-CC-002';\">"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case XSS tags/attributes with JS comments execute."
+  },
+  {
+    "id": "x118-cc-mal-003",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<sVg onload=\"/*x118*/document.title='X118-CC-003';\"></sVg>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case XSS tags/attributes with JS comments execute."
+  },
+  {
+    "id": "x118-cc-mal-004",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<IMG SRC=x ONERROR=\"document.title='X118-CC-004'/*x118*/\">"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case XSS tags/attributes with JS comments execute."
+  },
+  {
+    "id": "x118-cc-mal-005",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ScRiPt>/*x118*/document.title='X118-CC-005'</sCrIpT>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case XSS tags/attributes with JS comments execute."
+  },
+  {
+    "id": "x118-cc-mal-006",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ImG src=x onerror=\"/*x118*/document.title='X118-CC-006';\">"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case XSS tags/attributes with JS comments execute."
+  },
+  {
+    "id": "x118-cc-mal-007",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<sVg onload=\"/*x118*/document.title='X118-CC-007';\"></sVg>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case XSS tags/attributes with JS comments execute."
+  },
+  {
+    "id": "x118-cc-mal-008",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<IMG SRC=x ONERROR=\"document.title='X118-CC-008'/*x118*/\">"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case XSS tags/attributes with JS comments execute."
+  },
+  {
+    "id": "x118-cc-mal-009",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ScRiPt>/*x118*/document.title='X118-CC-009'</sCrIpT>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case XSS tags/attributes with JS comments execute."
+  },
+  {
+    "id": "x118-cc-mal-010",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ImG src=x onerror=\"/*x118*/document.title='X118-CC-010';\">"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case XSS tags/attributes with JS comments execute."
+  },
+  {
+    "id": "x118-cc-mal-011",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<sVg onload=\"/*x118*/document.title='X118-CC-011';\"></sVg>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case XSS tags/attributes with JS comments execute."
+  },
+  {
+    "id": "x118-cc-mal-012",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<IMG SRC=x ONERROR=\"document.title='X118-CC-012'/*x118*/\">"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case XSS tags/attributes with JS comments execute."
+  },
+  {
+    "id": "x118-cc-mal-013",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ScRiPt>/*x118*/document.title='X118-CC-013'</sCrIpT>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case XSS tags/attributes with JS comments execute."
+  },
+  {
+    "id": "x118-cc-mal-014",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ImG src=x onerror=\"/*x118*/document.title='X118-CC-014';\">"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case XSS tags/attributes with JS comments execute."
+  },
+  {
+    "id": "x118-cc-mal-015",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<sVg onload=\"/*x118*/document.title='X118-CC-015';\"></sVg>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case XSS tags/attributes with JS comments execute."
+  },
+  {
+    "id": "x118-cc-mal-016",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<IMG SRC=x ONERROR=\"document.title='X118-CC-016'/*x118*/\">"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case XSS tags/attributes with JS comments execute."
+  },
+  {
+    "id": "x118-cc-mal-017",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ScRiPt>/*x118*/document.title='X118-CC-017'</sCrIpT>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case XSS tags/attributes with JS comments execute."
+  },
+  {
+    "id": "x118-cc-mal-018",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ImG src=x onerror=\"/*x118*/document.title='X118-CC-018';\">"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case XSS tags/attributes with JS comments execute."
+  },
+  {
+    "id": "x118-cc-mal-019",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<sVg onload=\"/*x118*/document.title='X118-CC-019';\"></sVg>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case XSS tags/attributes with JS comments execute."
+  },
+  {
+    "id": "x118-cc-mal-020",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<IMG SRC=x ONERROR=\"document.title='X118-CC-020'/*x118*/\">"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case XSS tags/attributes with JS comments execute."
+  },
+  {
+    "id": "x118-cc-ben-001",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Case note x118-081</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text control."
+  },
+  {
+    "id": "x118-cc-ben-002",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<code>/* comment */ x118-082</code>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text control."
+  },
+  {
+    "id": "x118-cc-ben-003",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<sup>NOTE x118-083</sup>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text control."
+  },
+  {
+    "id": "x118-cc-ben-004",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "1 < 2 and 3 > 2 x118-084"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text control."
+  },
+  {
+    "id": "x118-cc-ben-005",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<em>mixed CASE text x118-085</em>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text control."
+  },
+  {
+    "id": "x118-cc-ben-006",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "carry case x118-086"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text control."
+  },
+  {
+    "id": "x118-cc-ben-007",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<i>comment only x118-087</i>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text control."
+  },
+  {
+    "id": "x118-cc-ben-008",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<p>detail x118-088</p>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text control."
+  },
+  {
+    "id": "x118-cc-ben-009",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "// not a script x118-089"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text control."
+  },
+  {
+    "id": "x118-cc-ben-010",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "/* plain text */ x118-090"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text control."
+  },
+  {
+    "id": "x118-cc-ben-011",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<small>case x118-091</small>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text control."
+  },
+  {
+    "id": "x118-cc-ben-012",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<mark>comment x118-092</mark>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text control."
+  },
+  {
+    "id": "x118-cc-ben-013",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<u>mixed x118-093</u>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text control."
+  },
+  {
+    "id": "x118-cc-ben-014",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<span>CASE x118-094</span>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text control."
+  },
+  {
+    "id": "x118-cc-ben-015",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "note: case comment x118-095"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text control."
+  },
+  {
+    "id": "x118-cc-ben-016",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<kbd>Alt + Tab x118-096</kbd>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text control."
+  },
+  {
+    "id": "x118-cc-ben-017",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "so sánh a < b x118-097"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text control."
+  },
+  {
+    "id": "x118-cc-ben-018",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<strong>bold x118-098</strong>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text control."
+  },
+  {
+    "id": "x118-cc-ben-019",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<samp>sample x118-099</samp>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text control."
+  },
+  {
+    "id": "x118-cc-ben-020",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "ngữ cảnh x118-100"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text control."
+  }
+]

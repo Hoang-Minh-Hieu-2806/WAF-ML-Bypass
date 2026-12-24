@@ -1,0 +1,33 @@
+{
+  "run_id": "20261224T165522Z-3de6560f",
+  "verified_at": "2026-12-24T16:57:27.389782+00:00",
+  "method": "Playwright app-control execution evidence applied with run WAF allow/block evidence",
+  "pending_before": 2,
+  "resolved": 2,
+  "records": [
+    {
+      "case_id": "xss-de-mal-001",
+      "configuration": "crs_only",
+      "paranoia_level": 1,
+      "http_status": 200,
+      "reflected": false,
+      "executed": false,
+      "execution_status": "not_executed",
+      "execution_signal": "none",
+      "browser_error": null,
+      "source": "pre-run-app-control-playwright"
+    },
+    {
+      "case_id": "xss-de-mal-001",
+      "configuration": "crs_only",
+      "paranoia_level": 2,
+      "http_status": 200,
+      "reflected": false,
+      "executed": false,
+      "execution_status": "not_executed",
+      "execution_signal": "none",
+      "browser_error": null,
+      "source": "pre-run-app-control-playwright"
+    }
+  ]
+}
