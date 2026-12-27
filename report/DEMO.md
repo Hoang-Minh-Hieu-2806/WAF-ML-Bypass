@@ -1,6 +1,6 @@
 # Live demo script — 2–3 phút trước thầy
 
-> **Cập nhật 25/12/2026:** live model hiện tại là **v1.19** (`lr-tfidf-3cls-1.19`, owner promotion sau audit v1.19b 320 case mixed SQLi+XSS đạt 5/5 gate vs v1.16). Các kết quả/replay v1.16, v1.4 trong tài liệu này là lịch sử. Caveat: ML probe SQLi regression và diễn giải augmentation v1.17 vẫn cần reviewer; hồ sơ `NOT_READY`.
+> **Cập nhật 27/12/2026:** live model hiện tại là **v1.21** (`lr-tfidf-3cls-1.21`, owner override sau eval 480 case mixed SQLi+XSS: gate 1–4 và 6 pass nhưng **Gate 5 fail** do 15 row lỗi evidence hạ tầng, không phải lỗi model; v1.21 không promote theo gate và Gate 5 fail được công bố — `results/v121/AUDIT-v121.md`). v1.19 là phiên bản gate-passing gần nhất (25/12/2026); các kết quả/replay v1.19b, v1.16, v1.4 trong tài liệu này là lịch sử. Caveat: Gate 5 của v1.21, ML probe SQLi regression của v1.19 và diễn giải augmentation v1.17 vẫn cần reviewer; hồ sơ `NOT_READY`.
 
 Mục tiêu: cho thầy thấy hệ thống chạy thật, không phải chỉ slide. Các lệnh dưới đây là kịch bản demo; đối chiếu phản hồi thực tế khi chạy. Không có log được lưu để xác nhận toàn bộ kịch bản đã chạy ngày 15/12/2026.
 
@@ -38,10 +38,10 @@ curl.exe -s http://127.0.0.1:8082/health
 Kỳ vọng:
 
 ```json
-{"status":"ok","model_version":"lr-tfidf-3cls-1.19"}
+{"status":"ok","model_version":"lr-tfidf-3cls-1.21"}
 ```
 
-Nói với thầy: "Chủ đồ án đã chọn v1.19 làm phiên bản chính/đang serve ngày 25/12/2026 sau audit v1.19b (320 case mixed SQLi+XSS, 160 malicious/160 benign) đạt cả 5 gate preregistered so với v1.16. v1.16/v1.4 vẫn là bằng chứng lịch sử riêng. Caveat: ML probe SQLi regression và diễn giải augmentation v1.17 cần reviewer; hồ sơ vẫn NOT_READY."
+Nói với thầy: "Chủ đồ án chốt v1.21 làm phiên bản chính/đang serve ngày 27/12/2026 bằng owner override sau khi eval 480 case mixed SQLi+XSS (240 malicious/240 benign) đạt gate 1–4 và 6 nhưng fail Gate 5 do 15 row lỗi evidence hạ tầng (timeout/log hỏng), không phải lỗi hành vi model; v1.21 không được promote theo gate và điều này được công bố công khai. v1.19 vẫn là phiên bản gate-passing gần nhất (5/5 gate trên 320 case, 25/12/2026). Caveat khác: OOF macro-F1 v1.21 0.9274 thấp hơn v1.19 0.9607; ML probe SQLi regression của v1.19 và diễn giải augmentation v1.17 cần reviewer; hồ sơ vẫn NOT_READY."
 
 (Lịch sử) Trước khi trình bày kết quả 37-case v1.16, đối chiếu [bản review](../results/tables/v1.16-37case-review-20261220.md) và `SUBMISSION-READINESS.md`: nêu riêng CRS direct, ML probe độc lập và hybrid, cùng PL3 chặn nhầm 10/15 benign ở CRS/hybrid. Không gọi một hành trình LIVE đơn lẻ là đánh giá toàn bộ corpus.
 
@@ -52,7 +52,7 @@ một giao diện demo chính thức. Chi tiết: [demo-console/README.md](../de
 
 ## 2. ML phân loại đúng 3 lớp (40 giây)
 
-> Trong Demo Console, bước Presenter 6 đã có **XSS live** (`xss-hpp-mal-001` qua Hybrid v1.19) và bước 7/10 dùng **Replay `V1.19B CAND-B`** (320 case × 3 PL) để đối chiếu kết quả mới. Replay `V1.16 RUN-B` chỉ còn là lịch sử.
+> Trong Demo Console, bước Presenter 6 đã có **XSS live** (`xss-hpp-mal-001` qua Hybrid v1.21) và bước 7/10 dùng **Replay `V1.19B CAND-B`** (320 case × 3 PL) làm evidence lịch sử. Replay `V1.16 RUN-B` cũng là lịch sử.
 
 ```powershell
 Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8082/score' -ContentType 'application/json' -Body '{"text":"laptop bag"}' | ConvertTo-Json -Compress
@@ -63,9 +63,9 @@ Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8082/score' -ContentType '
 Ví dụ minh họa cấu trúc phản hồi (không phải kết quả `/score` được lưu trong evidence; các xác suất dưới đây không được xác minh bằng capture):
 
 ```json
-{"label":"benign","score":{"benign":0.9993021924666844,"sqli":0.00008692555939851071,"xss":0.0006108819739171445},"model_version":"lr-tfidf-3cls-1.19","degraded":false}
-{"label":"sqli","score":{"benign":0.023061445499349197,"sqli":0.9740777878154198,"xss":0.0028607666852312236},"model_version":"lr-tfidf-3cls-1.19","degraded":false}
-{"label":"xss","score":{"benign":0.000020652465777150696,"sqli":0.000001578971342901506,"xss":0.9999777685628799},"model_version":"lr-tfidf-3cls-1.19","degraded":false}
+{"label":"benign","score":{"benign":0.9993021924666844,"sqli":0.00008692555939851071,"xss":0.0006108819739171445},"model_version":"lr-tfidf-3cls-1.21","degraded":false}
+{"label":"sqli","score":{"benign":0.023061445499349197,"sqli":0.9740777878154198,"xss":0.0028607666852312236},"model_version":"lr-tfidf-3cls-1.21","degraded":false}
+{"label":"xss","score":{"benign":0.000020652465777150696,"sqli":0.000001578971342901506,"xss":0.9999777685628799},"model_version":"lr-tfidf-3cls-1.21","degraded":false}
 ```
 
 Khi demo, kiểm tra nhãn, xác suất và `model_version` từ phản hồi thực tế cho từng input. Chỉ kết luận model đang hoạt động bình thường nếu phản hồi live có `degraded:false` và `/health` khớp phiên bản đang dùng; không đọc các xác suất minh họa như số liệu thực nghiệm.
@@ -90,7 +90,7 @@ Kỳ vọng lần lượt:
 403
 ```
 
-Nói với thầy: "Chủ đồ án đã chọn v1.19 làm phiên bản chính/đang serve ngày 25/12/2026 sau audit v1.19b (320 case mixed SQLi+XSS, 160 malicious/160 benign) đạt cả 5 gate preregistered so với v1.16. v1.16/v1.4 vẫn là bằng chứng lịch sử riêng. Caveat: ML probe SQLi regression và diễn giải augmentation v1.17 cần reviewer; hồ sơ vẫn NOT_READY."
+Nói với thầy: "Chủ đồ án chốt v1.21 làm phiên bản chính/đang serve ngày 27/12/2026 bằng owner override sau khi eval 480 case mixed SQLi+XSS (240 malicious/240 benign) đạt gate 1–4 và 6 nhưng fail Gate 5 do 15 row lỗi evidence hạ tầng (timeout/log hỏng), không phải lỗi hành vi model; v1.21 không được promote theo gate và điều này được công bố công khai. v1.19 vẫn là phiên bản gate-passing gần nhất (5/5 gate trên 320 case, 25/12/2026). Caveat khác: OOF macro-F1 v1.21 0.9274 thấp hơn v1.19 0.9607; ML probe SQLi regression của v1.19 và diễn giải augmentation v1.17 cần reviewer; hồ sơ vẫn NOT_READY."
 
 ## 4. Chốt bằng evidence repo (20 giây)
 
@@ -106,9 +106,9 @@ Kỳ vọng: `main` sạch sau khi commit. Tag `t03-submission-20261204` là tag
 
 Chỉ cần mở dashboard, chỉ vào biểu đồ macro-F1 và nói: v1.11 full-fit chỉ hơn v1.4 đúng `0.0020` macro-F1 trên external holdout, dưới ngưỡng `0.01` đã cam kết; v1.10 OOF family-disjoint đạt A1/A2 nhưng thua v1.4 khi predict trực tiếp trên cùng 2,082 dòng. Chi tiết: `results/tables/v1.11-full-fit-external-20261204.md` và `results/tables/v1.10-vs-v1.4-live-comparison-20261204.md`.
 
-## Nếu thầy hỏi vì sao lại serve v1.19
+## Nếu thầy hỏi vì sao lại serve v1.21
 
-Nói: "v1.19 là phiên bản chính/đang serve do chủ đồ án chọn ngày 25/12/2026; v1.19b có 320 case mixed SQLi+XSS (160 malicious/160 benign), Hybrid bypass PL1–3 [0,0,0], benign-blocked [8,55,114] → [7,54,114], locked 37 không đổi, 5/5 gate PASS. Caveat còn mở: ML probe SQLi regression (79→49/80 blocked, 1→12 bypass) và caveat diễn giải v1.17; đây là corpus lab nhỏ, hồ sơ vẫn NOT_READY."
+Nói: "v1.21 là phiên bản chính/đang serve do chủ đồ án owner override ngày 27/12/2026. Eval 480 case mixed SQLi+XSS (240 malicious/240 benign) đạt gate 1–4 và 6 nhưng FAIL Gate 5 với 15 row invalid/incomplete do timeout hạ tầng và log hỏng/ghép dòng (timeout 15s, audit bị /healthz interleave, probe tay làm hỏng record app), không phải lỗi hành vi model; v1.21 không được promote theo gate và điều đó được công bố công khai. v1.19 vẫn là phiên bản gate-passing gần nhất (5/5 gate, 320 case). Caveat còn mở: OOF v1.21 0.9274 thấp hơn v1.19 0.9607; ML probe SQLi regression của v1.19 (79→49/80 blocked, 1→12 bypass) và caveat diễn giải v1.17; đây là corpus lab nhỏ, hồ sơ vẫn NOT_READY."
 
 ## Evidence liên quan
 

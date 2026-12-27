@@ -51,11 +51,11 @@ POST http://localhost:8082/score    (từ host)
 Content-Type: application/json
 {"text": "<raw query/payload>"}
 ->
-{"label": "benign|malicious", "score": 0.0-1.0, "model_version": "stub-0.1 | lr-tfidf-1.0"}
+{"label": "benign|malicious", "score": 0.0-1.0, "model_version": "lr-tfidf-3cls-1.21"}
 GET /health -> {"status":"ok","model_version":"..."}
 ```
 
-Model đã triển khai 25/10/2026 là `lr-tfidf-1.0` (`TF-IDF char n-gram + LogisticRegression`, đã bỏ `stub-0.1`); fallback regex chỉ dùng khi artifact không nạp được. JSON keys của `/score` được giữ nguyên.
+Model triển khai lần đầu 25/10/2026 (lịch sử) là `lr-tfidf-1.0` (`TF-IDF char n-gram + LogisticRegression`, đã bỏ `stub-0.1`); model đang serve hiện tại là `lr-tfidf-3cls-1.21` (owner override 27/12/2026; Gate 5 fail của eval 480 case được công bố — `results/v121/AUDIT-v121.md`); `lr-tfidf-3cls-1.19` là phiên bản gate-passing gần nhất (25/12/2026, lịch sử). Fallback regex chỉ dùng khi artifact không nạp được. JSON keys của `/score` được giữ nguyên.
 
 Các route ứng dụng (`/search`, `/product`, `/login`) trên port ML là enforcement
 proxy (merge 26/10/2026, từ `feature/ml-enforcement-report-audit`). Proxy chấm
@@ -106,8 +106,13 @@ v1.16 (13/12/2026) thêm 5 file SQLi sqlmap + 2 family benign tự sinh và cân
 bằng đúng 736 dòng/lớp; hash trong `waf-ml/artifacts/v1.16/`.
 v1.17–v1.19 bổ sung JSON-escape SQLi, XSS evasion và benign counterexamples; artifact/hash
 trong `waf-ml/artifacts/v1.17/`–`v1.19/`. v1.19 được owner promote làm phiên bản chính/đang serve
-ngày 25/12/2026 sau v1.19b (320 case mixed SQLi+XSS, 160 malicious/160 benign) đạt 5 gate
-preregistered; xem `results/v119b/AUDIT-v119b.md`.
+ngày 25/12/2026 (lịch sử) sau v1.19b (320 case mixed SQLi+XSS, 160 malicious/160 benign) đạt 5 gate
+preregistered; đây là phiên bản gate-passing gần nhất và là lịch sử sau owner override v1.21
+(`results/v119b/AUDIT-v119b.md`). v1.20 (400 case) fail Gate 3, không promote.
+v1.21 (480 case mixed, 240 malicious/240 benign) pass gate 1–4 và 6 nhưng **fail Gate 5** (15 row
+invalid/incomplete do timeout hạ tầng/log hỏng, không phải lỗi hành vi model); owner override
+27/12/2026 chốt v1.21 làm phiên bản chính/đang serve với Gate 5 fail được công bố; xem
+`results/v121/AUDIT-v121.md` và `results/v121/PROMOTION-20261227.md`.
 
 ## 7. Hash evidence trong report
 

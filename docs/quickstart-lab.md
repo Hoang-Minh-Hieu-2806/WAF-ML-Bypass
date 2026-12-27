@@ -53,7 +53,8 @@ python scripts/run_experiment.py --crs-backend ml --levels 1 2 3
 ```
 
 Kỳ vọng: CRS health/benign 200 và SQLi 403. `/score` trả score của model thật
-`lr-tfidf-3cls-1.19` (40,287 mẫu; family OOF macro-F1 0.9607; external macro-F1 0.9980;
+`lr-tfidf-3cls-1.21` (owner override 27/12/2026; 36,048 mẫu; family OOF macro-F1 0.9274; external macro-F1 0.9970;
+Gate 5 fail của eval 480 case được công bố; v1.19 là bản gate-passing gần nhất với 40,287 mẫu, OOF 0.9607, external 0.9980;
 family-disjoint cho 33,118 dòng gốc vẫn **NOT EVALUATED**). ML enforcement proxy cho benign qua backend và trả 403 cho SQLi
 có score ≥ `ML_THRESHOLD` (default 0.5). Runner
 `scripts/run_experiment.py` kiểm chứng thêm direct controls,
@@ -90,9 +91,9 @@ Các test app dùng database mock; smoke runner mới kiểm chứng MySQL thậ
 - App JSONL: `logs/application/integrated/app.jsonl`; stdout SQL vẫn có.
 - `.env`, logs và raw results không commit. Không lưu Compose config đầy đủ
   hoặc container environment vào evidence vì có thể chứa mật khẩu `.env`.
-- ML `/score` chạy model `lr-tfidf-3cls-1.19` (35,256 mẫu; family OOF macro-F1 0.9254;
-  external macro-F1 0.9989; family-disjoint cho 33,118 dòng gốc **NOT EVALUATED** —
-  `results/v119b/AUDIT-v119b.md`). Từ 26/10/2026 các route ứng dụng trên
+- ML `/score` chạy model `lr-tfidf-3cls-1.21` (owner override 27/12/2026; 36,048 mẫu; family OOF macro-F1 0.9274;
+  external macro-F1 0.9970; Gate 5 fail của eval 480 case được công bố — `results/v121/AUDIT-v121.md`; v1.19 là bản gate-passing gần nhất,
+  `results/v119b/AUDIT-v119b.md`; family-disjoint cho 33,118 dòng gốc **NOT EVALUATED**). Từ 26/10/2026 các route ứng dụng trên
   `:8082` là **enforcement proxy** (`CRS → ML → web-app` khi chạy hybrid;
   mặc định compose vẫn CRS-only `waf-crs → web-app:5000`).
 

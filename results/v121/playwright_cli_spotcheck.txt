@@ -1,0 +1,4 @@
+xss_executed_hpp | title="V121-HPP-XSS-001"
+xss_executed_cc | title="V121-CC-XSS-001"
+xss_benign | title=""
+xss_escaped_control | title=""

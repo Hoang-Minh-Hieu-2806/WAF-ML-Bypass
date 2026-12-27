@@ -1,0 +1,7 @@
+﻿2026-12-27 13:45:23 waiting for driver PID 13868
+[2026-12-27 15:10:26] driver exited
+[2026-12-27 15:10:26] run_ids count=10
+[2026-12-27 15:10:27] resolve_pending exit=0
+[2026-12-27 15:10:48] compare_v121 exit=0
+[2026-12-27 15:10:54] serving restored v1.19=True
+[2026-12-27 15:10:54] DONE

@@ -1,6 +1,6 @@
 # Demo Console — T03 WAF-ML-Bypass
 
-> **Cập nhật 25/12/2026:** model đang serve là **v1.19** (owner promotion sau audit v1.19b); các phần Replay `V1.16 RUN-A/B` và quan sát LIVE v1.16 ngày 19/12 trong tài liệu này là **bằng chứng lịch sử**. Xem `results/v119b/AUDIT-v119b.md`.
+> **Cập nhật 27/12/2026:** model đang serve là **v1.21** (owner override; Gate 5 fail của eval 480 case do 15 row lỗi evidence hạ tầng được công bố — `results/v121/AUDIT-v121.md`). v1.19 là phiên bản gate-passing gần nhất; các phần Replay `V1.19B`/`V1.16 RUN-A/B` và quan sát LIVE cũ trong tài liệu này là **bằng chứng lịch sử**.
 
 Giao diện web tương tác để trình diễn đồ án trước giảng viên. Chạy thật trên lab local
 (LIVE) hoặc đọc evidence đã khóa (REPLAY). Không sửa model serve, corpus, hash, hay bất kỳ
@@ -33,7 +33,7 @@ Tuỳ chọn môi trường (mặc định đúng lab hiện tại):
 | `DEMO_APP_URL` | thử `8080` rồi `8083` | App trực tiếp (không WAF) |
 | `DEMO_CRS_PL2_URL` | `http://127.0.0.1:8084` | CRS PL2 cho ma trận |
 | `DEMO_CRS_PL3_URL` | `http://127.0.0.1:8085` | CRS PL3 cho ma trận |
-| `DEMO_MODEL_DIR` | `waf-ml/artifacts/v1.19` | Artifact cho ML Explainer (read-only); v1.16 chỉ còn là lịch sử |
+| `DEMO_MODEL_DIR` | `waf-ml/artifacts/v1.21` | Artifact cho ML Explainer (read-only); v1.19/v1.16 là lịch sử |
 
 Upstream được cấu hình cho lab loopback; API không nhận URL trực tiếp từ người dùng.
 Audit trước đây ghi nhận redirect handler chấp nhận cổng loopback tùy ý ở mức handler;
@@ -47,7 +47,7 @@ bind `127.0.0.1`, không có auth/CORS — đừng đổi sang `0.0.0.0`. Static
 |---:|---|---|
 | 1 | Tab **Presenter**, bước benign baseline | Cho thấy request hợp lệ qua Hybrid; đọc app effect riêng với HTTP 200 |
 | 2 | Preset `hpp-mal-004`, **CRS-only** | HPP case qua CRS PL1 và app ghi nhận row khác reference |
-| 3 | Cùng `hpp-mal-004`, **Hybrid** | ML v1.19 chặn; chạy live để đọc evidence hiện tại |
+| 3 | Cùng `hpp-mal-004`, **Hybrid** | ML v1.21 chặn; chạy live để đọc evidence hiện tại |
 | 4 | Preset `de-mal-001`, **Hybrid** | CRS chặn request (rule `942100`) trước khi tới app; đây không phải bypass |
 | 5 | Preset `cc-mal-001`, **Hybrid** | Case variation + SQL comment; quan sát lớp chặn thực tế |
 | 6 | Preset `xss-hpp-mal-001`, **Hybrid** | XSS live bị CRS/ML chặn; browser execution dùng Playwright oracle riêng (không có HTTP 200 đơn lẻ = bypass) |
@@ -70,7 +70,7 @@ làm bằng chứng thay cho toàn corpus ([submission readiness](../SUBMISSION-
 
 ## Tính năng
 
-- **Overview and projector UI:** four C4 groups are explicit; HPP, DE, and CC have live presets, while PD opens historical v1.16 replay evidence (current live model v1.19). The UI also has a shared Presenter runner, themes, responsive layouts, loading states, and a visual request pipeline.
+- **Overview and projector UI:** four C4 groups are explicit; HPP, DE, and CC have live presets, while PD opens historical v1.16 replay evidence (current live model v1.21 by owner override; Gate 5 fail disclosed). The UI also has a shared Presenter runner, themes, responsive layouts, loading states, and a visual request pipeline.
 - **Glossary and Compare:** keyboard accessible evidence glossary; sequential CRS-only/Hybrid comparison, with explicit inconclusive state.
 - **Presenter notes:** nine speaker notes and jump-to-step dots covering the four C4 groups, controls, X-ray, and PL matrix.
 - **Request Journey (P0-1):** chạy request thật qua Client → CRS → ML → App, hiện quyết định,
@@ -92,7 +92,7 @@ làm bằng chứng thay cho toàn corpus ([submission readiness](../SUBMISSION-
   HPP/protocol `921180`, anomaly `949110` và quyết định `blocked` **không** tự động là
   `detected`; UI hiện thêm `attack_category`/`rule_categories` để đọc đúng ngữ cảnh (F-17).
 
-## Latest manual verification (historical 2026-12-19, LIVE v1.16 + CRS PL1; current live v1.19 promoted 25/12/2026)
+## Latest manual verification (historical 2026-12-19, LIVE v1.16 + CRS PL1; current live v1.21 by owner override 27/12/2026, Gate 5 fail disclosed; v1.19 was last gate-passing 25/12/2026)
 
 - `pytest demo-console`: **68 passed** (58 server tests + 10 browser smoke tests Playwright, tự skip
   browser test nếu máy không có Chromium).
@@ -103,14 +103,15 @@ làm bằng chứng thay cho toàn corpus ([submission readiness](../SUBMISSION-
 - Journey `hpp-ben-001` hybrid → `pass_without_effect` (detected=false, blocked=false).
 - Journey `hpp-mal-001` hybrid → `blocked` bởi CRS `942100`/`949110`.
 - Journey `hpp-mal-004` CRS-only → `true_bypass`; Hybrid → `blocked` bởi ML v1.16
-  (sqli 0.7548, attack 0.7697). Đây là hành vi của model đang serve, khác bằng chứng v1.4
-  trong report (v1.4 cho qua ML). Đây là một quan sát LIVE 19/12, không phải kết quả 37-case v1.16.
+  (sqli 0.7548, attack 0.7697). Đây là hành vi model v1.16 tại thời điểm LIVE 19/12/2026
+  (lịch sử), khác bằng chứng v1.4 trong report (v1.4 cho qua ML); không phải hành vi
+  của model đang serve v1.21 và không phải kết quả 37-case v1.16.
 - X-ray: cả hai request `200`, MySQL `WHERE id = 1+1` trả row `2`, reference row `1`,
   `semantic_effect=true`; `duplication_changes_waf=false`, `duplication_changes_db_rows=false`.
 - Replay RUN-A và RUN-B: **111 rows** mỗi run, SHA-256 khớp, PL 37/37/37; true bypass duy
   nhất là `hpp-mal-004` ở PL1–2.
 - Matrix `hpp-mal-004`: PL1/PL2 CRS allow, PL3 CRS block; ML block ở cả 3.
-- Explainer: nạp được v1.19; n-gram đóng góp SQLi cao nhất `+`, `+1`, `1+`.
+- Explainer: tại lần kiểm 19/12/2026 nạp được v1.16/v1.19 (lịch sử); n-gram đóng góp SQLi cao nhất `+`, `+1`, `1+`. Model mặc định hiện tại là v1.21 (`DEMO_MODEL_DIR=waf-ml/artifacts/v1.21`).
 - FP Explorer: 10 cặp, 60 quan sát, bị chặn PL1=0 / PL2=1 / PL3=11.
 - Adversarial: nạp được run, 3 seed, hybrid PL1 chặn tất cả mutant vượt ML.
 

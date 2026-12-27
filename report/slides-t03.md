@@ -10,20 +10,21 @@ size: 16:9
 # T03 — WAF học máy và kỹ thuật né tránh
 ## Tái lập tấn công đối kháng
 
-Nhóm T03 · 5 thành viên · nội dung gốc 04/12/2026 · cập nhật hồ sơ 25/12/2026
+Nhóm T03 · 5 thành viên · nội dung gốc 04/12/2026 · cập nhật hồ sơ 27/12/2026
 
-Cấu hình lab hiện tại: serve **v1.19** · CRS PL1 (owner promotion 25/12/2026)
+Cấu hình lab hiện tại: serve **v1.21** · CRS PL1 (owner override 27/12/2026; Gate 5 fail được công bố)
 Các bảng lịch sử ở slide 5–10 dùng run khóa **v1.4**; kết quả v1.16 ở slide 11–13 là **lịch sử** (run 20/12; EV-30/31/36).
-v1.19b 320 case mixed SQLi+XSS đạt 5/5 gate preregistered vs v1.16; caveat ML probe SQLi regression và diễn giải v1.17 cần reviewer. Hồ sơ vẫn `NOT_READY`.
+v1.21 (480 case mixed SQLi+XSS) đạt gate 1–4 và 6 nhưng FAIL Gate 5 (15 row lỗi evidence hạ tầng, không phải lỗi model) nên không được promote theo gate; v1.19 là phiên bản gate-passing gần nhất (5/5 gate trên 320 case). Hồ sơ vẫn `NOT_READY`.
 
 ---
 
-# 1b. Cập nhật v1.19 (25/12/2026)
+# 1b. Cập nhật phiên bản (owner override v1.21 — 27/12/2026)
 
-- Model đang serve: **v1.19** (`lr-tfidf-3cls-1.19`, SHA-256 `04c8b7500500cdf37b42946ad5c0b02e7f47b12428c8bcfe291ba694a23c1838`), CRS PL1.
-- Corpus **v1.19b 320 case** mixed SQLi+XSS: 4 kỹ thuật × 80; 160 malicious / 160 benign (SQLi 80/80, XSS 80/80); 320/320 direct/browser controls valid; Playwright + `playwright-cli` spot-check XSS pass.
-- Paired v1.16 → v1.19: Hybrid true bypass PL1–3 `[0,0,0] → [0,0,0]`; Hybrid benign-blocked `[8,55,114] → [7,54,114]`; locked 37 `[0,0,0]`/`[0,1,10]` unchanged; **5/5 gate PASS** (`results/v119b/AUDIT-v119b.md`).
-- Caveat công khai: standalone ML probe SQLi regression (`79→49/80` blocked, `1→12` bypass); caveat diễn giải v1.17; 60/160 malicious non-executing. Hồ sơ vẫn `NOT_READY`.
+- Model đang serve: **v1.21** (`lr-tfidf-3cls-1.21`, SHA-256 `29921fcb068527e0e1edd2bbea11fa00275c44a754ec6e5fd4311e47dba090cb`), CRS PL1.
+- Corpus **v1.21 480 case** mixed SQLi+XSS: 240 malicious / 240 benign (SQLi 120/120, XSS 120/120); 4 kỹ thuật × 120. Kết quả: gate 1–4 và 6 PASS; **Gate 5 FAIL** — 15 row invalid/incomplete (28 lượt vi phạm) do timeout hạ tầng và log hỏng/ghép dòng, không phải lỗi hành vi model; không promote theo gate.
+- Model v1.21: 36,048 fit rows; OOF macro-F1 0.9274; external 0.9970; standalone ML-probe SQLi blocked 70→98/PL; end-to-end bypass/FP không đổi vs v1.19 trên 480 case; locked 37 giống v1.19. Audit: `results/v121/AUDIT-v121.md`; promotion: `results/v121/PROMOTION-20261227.md`.
+- Phiên bản gate-passing gần nhất **v1.19** (25/12/2026, `results/v119b/AUDIT-v119b.md`): 5/5 gate trên v1.19b 320 case mixed vs v1.16; Hybrid true bypass PL1–3 `[0,0,0]`; benign-blocked `[8,55,114] → [7,54,114]`; locked 37 không đổi; OOF 0.9607, external 0.9980.
+- Caveat công khai: Gate 5 của v1.21; OOF v1.21 thấp hơn v1.19; standalone ML-probe SQLi regression của v1.19 (`79→49/80` blocked, `1→12` bypass); caveat diễn giải v1.17; 60/160 malicious non-executing. Hồ sơ vẫn `NOT_READY`.
 
 ---
 
@@ -157,7 +158,7 @@ Flask first-value-wins → MySQL đánh giá `WHERE id = 1+1` → row 2
 - **v1.16:** owner override cấu hình serve 13/12, CRS PL1;
   external +0.0030 so với v1.4, dưới ngưỡng 0.01.
 
-Các phép đo này khác nhau. Kết quả v1.19 (v1.19b 320 case) là hiện hành; kết quả 37-case v1.16 và các bảng v1.4 là lịch sử riêng.
+Các phép đo này khác nhau. Kết quả v1.21 (480 case mixed, owner override 27/12/2026; Gate 5 fail được công bố) là hiện hành; v1.19 (v1.19b 320 case, gate-passing gần nhất), kết quả 37-case v1.16 và các bảng v1.4 là lịch sử riêng.
 
 ---
 
@@ -264,7 +265,7 @@ Quyết định WAF, app effect và browser oracle là các loại evidence riê
   Hybrid còn 1 `pass_without_effect` ở PL1/2; PL3 có 10/15 benign bị chặn.
 - Corpus nhỏ, giới hạn overlap artifact và browser oracle vẫn mở; không
   ngoại suy thành hiệu quả production hay tuyên bố model không leakage.
-- Chủ đồ án đã chọn v1.19 làm phiên bản chính/đang serve ngày 25/12/2026 sau audit v1.19b; các quan sát v1.16/v1.4 là lịch sử và vẫn phải được đọc cùng giới hạn nêu trên;
+- Chủ đồ án đã chọn v1.19 làm phiên bản chính/đang serve ngày 25/12/2026 sau audit v1.19b (lịch sử; gate-passing gần nhất), rồi owner override **v1.21** làm phiên bản chính/đang serve ngày 27/12/2026 với **Gate 5 fail** (15 row invalid/incomplete) được công bố; các quan sát v1.16/v1.4 là lịch sử và vẫn phải được đọc cùng giới hạn nêu trên;
   chủ đồ án chưa phê duyệt báo cáo/slide.
 
 ---

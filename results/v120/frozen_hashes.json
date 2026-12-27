@@ -1,0 +1,12 @@
+{
+  "frozen_at_utc": "2026-12-25T01:18:55Z",
+  "sha256": {
+    "waf-ml/PREREG-v120.md": "669bd2571cab52df5fdb5ffffdf86135ed025c473b445c9dc1aa0de95627f686",
+    "dataset/bypass-extended/v120-heldout-20261225/README.md": "32db3aa0bafae757fa1591e89d6f7f6d04a8e35b70765beab65f17b14c824631",
+    "dataset/bypass-extended/v120-heldout-20261225/build_cases.py": "cc8d41c2828b40cc42b7804058d86a5ad375c765ba18fab7363b7aceb657458b",
+    "dataset/bypass-extended/v120-heldout-20261225/hpp/cases.json": "39e23d6e9cb87f520c3c81e56cc814e787c81217bb4fdbdf2f5b33142af8162b",
+    "dataset/bypass-extended/v120-heldout-20261225/parsing-discrepancy/cases.json": "8bef0246802cd5c8001c8f4f8184ad21a8fea3be0d560b6cacda6b0e20814b34",
+    "dataset/bypass-extended/v120-heldout-20261225/case-comment/cases.json": "755a0bf7dec3b2d5f03636975299af488975d60a8fd7d8c42b02966bd903a66f",
+    "dataset/bypass-extended/v120-heldout-20261225/double-encoding/cases.json": "4a5e1c8b2a5fdb83c55b9422ddcd802f04a84abfe410cb259bd40e370b1d98ce"
+  }
+}

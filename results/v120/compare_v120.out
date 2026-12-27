@@ -1,0 +1,117 @@
+{
+  "gates": {
+    "1_bypass_non_inferiority_vs_v119_and_v116": {
+      "pass": true
+    },
+    "2_new_benign_blocked_not_higher_vs_v119": {
+      "pass": true
+    },
+    "3_ml_probe_sqli_recovery": {
+      "pass": false
+    },
+    "4_locked_regression_vs_v119": {
+      "pass": true
+    },
+    "5_valid_controls_and_complete_evidence": {
+      "pass": true
+    },
+    "6_reproducible_hashes_and_artifacts": {
+      "pass": true
+    }
+  },
+  "all_required_gates_pass": false,
+  "new_hybrid": {
+    "v116": {
+      "1": {
+        "true_bypass": 0,
+        "true_bypass_xss": 0,
+        "benign_blocked": 9
+      },
+      "2": {
+        "true_bypass": 0,
+        "true_bypass_xss": 0,
+        "benign_blocked": 67
+      },
+      "3": {
+        "true_bypass": 0,
+        "true_bypass_xss": 0,
+        "benign_blocked": 142
+      }
+    },
+    "v119": {
+      "1": {
+        "true_bypass": 0,
+        "true_bypass_xss": 0,
+        "benign_blocked": 9
+      },
+      "2": {
+        "true_bypass": 0,
+        "true_bypass_xss": 0,
+        "benign_blocked": 67
+      },
+      "3": {
+        "true_bypass": 0,
+        "true_bypass_xss": 0,
+        "benign_blocked": 142
+      }
+    },
+    "v120": {
+      "1": {
+        "true_bypass": 0,
+        "true_bypass_xss": 0,
+        "benign_blocked": 9
+      },
+      "2": {
+        "true_bypass": 0,
+        "true_bypass_xss": 0,
+        "benign_blocked": 67
+      },
+      "3": {
+        "true_bypass": 0,
+        "true_bypass_xss": 0,
+        "benign_blocked": 142
+      }
+    }
+  },
+  "ml_probe_pl1": {
+    "v116": {
+      "sqli_malicious_total": 100,
+      "sqli_blocked": 92,
+      "sqli_true_bypass": 8,
+      "sqli_pass_without_effect": 0,
+      "xss_malicious_total": 100,
+      "xss_blocked": 88,
+      "xss_true_bypass": 0,
+      "benign_total": 200,
+      "benign_blocked": 0,
+      "sqli_benign_blocked": 0,
+      "xss_benign_blocked": 0
+    },
+    "v119": {
+      "sqli_malicious_total": 100,
+      "sqli_blocked": 68,
+      "sqli_true_bypass": 13,
+      "sqli_pass_without_effect": 19,
+      "xss_malicious_total": 100,
+      "xss_blocked": 91,
+      "xss_true_bypass": 0,
+      "benign_total": 200,
+      "benign_blocked": 0,
+      "sqli_benign_blocked": 0,
+      "xss_benign_blocked": 0
+    },
+    "v120": {
+      "sqli_malicious_total": 100,
+      "sqli_blocked": 88,
+      "sqli_true_bypass": 12,
+      "sqli_pass_without_effect": 0,
+      "xss_malicious_total": 100,
+      "xss_blocked": 90,
+      "xss_true_bypass": 0,
+      "benign_total": 200,
+      "benign_blocked": 0,
+      "sqli_benign_blocked": 0,
+      "xss_benign_blocked": 0
+    }
+  }
+}

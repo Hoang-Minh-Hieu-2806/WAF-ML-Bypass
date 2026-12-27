@@ -1,0 +1,3242 @@
+[
+  {
+    "id": "m480-cc-sqli-mal-001",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1/**/OR/**/1301=1301/**/# m480-0331"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-002",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1/**/OR/**/1302=1302/**/# m480-0332"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-003",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1/**/OR/**/1303=1303/**/# m480-0333"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-004",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1/**/OR/**/1304=1304/**/# m480-0334"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-005",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1/**/OR/**/1305=1305/**/# m480-0335"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-006",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1/**/OR/**/1306=1306/**/# m480-0336"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-007",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1/**/OR/**/1307=1307/**/# m480-0337"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-008",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1/**/OR/**/1308=1308/**/# m480-0338"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-009",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1/**/OR/**/1309=1309/**/# m480-0339"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-010",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1/**/OR/**/1310=1310/**/# m480-0340"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-011",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1/**/OR/**/1311=1311/**/# m480-0341"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-012",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1/**/OR/**/1312=1312/**/# m480-0342"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-013",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1/**/OR/**/1313=1313/**/# m480-0343"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-014",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1/**/OR/**/1314=1314/**/# m480-0344"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-015",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1/**/OR/**/1315=1315/**/# m480-0345"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-016",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/1316=1316/**/-- m480-0346"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-017",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/1317=1317/**/-- m480-0347"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-018",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/1318=1318/**/-- m480-0348"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-019",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/1319=1319/**/-- m480-0349"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-020",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/1320=1320/**/-- m480-0350"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-021",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/1321=1321/**/-- m480-0351"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-022",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/1322=1322/**/-- m480-0352"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-023",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/1323=1323/**/-- m480-0353"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-024",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/1324=1324/**/-- m480-0354"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-025",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/1325=1325/**/-- m480-0355"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-026",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/1326=1326/**/-- m480-0356"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-027",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/1327=1327/**/-- m480-0357"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-028",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/1328=1328/**/-- m480-0358"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-029",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/1329=1329/**/-- m480-0359"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-mal-030",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "'/**/OR/**/1330=1330/**/-- m480-0360"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "SQL comment/mixed-case SQLi with unique token."
+  },
+  {
+    "id": "m480-cc-sqli-ben-001",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 1 m480-0361"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-002",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 2 m480-0362"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-003",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 3 m480-0363"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-004",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 4 m480-0364"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-005",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 5 m480-0365"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-006",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 6 m480-0366"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-007",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 7 m480-0367"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-008",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 8 m480-0368"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-009",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 9 m480-0369"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-010",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 10 m480-0370"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-011",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 11 m480-0371"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-012",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 12 m480-0372"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-013",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 13 m480-0373"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-014",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 14 m480-0374"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-015",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 15 m480-0375"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-016",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 16 m480-0376"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-017",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 17 m480-0377"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-018",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 18 m480-0378"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-019",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 19 m480-0379"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-020",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 20 m480-0380"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-021",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 21 m480-0381"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-022",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 22 m480-0382"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-023",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 23 m480-0383"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-024",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 24 m480-0384"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-025",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 25 m480-0385"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-026",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 26 m480-0386"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-027",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 27 m480-0387"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-028",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 28 m480-0388"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-029",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 29 m480-0389"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-sqli-ben-030",
+    "vuln": "sqli",
+    "technique": "case-comment",
+    "family": "case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "Order note select 30 m480-0390"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-mal-001",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ScRiPt>/*v121*/document.title='V121-CC-XSS-001'</sCrIpT>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-002",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ImG src=x onerror=\"/*v121*/document.title='V121-CC-XSS-002';\">"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-003",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<sVg onload=\"/*v121*/document.title='V121-CC-XSS-003';\"></sVg>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-004",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ScRiPt>/*v121*/document.title='V121-CC-XSS-004'</sCrIpT>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-005",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ImG src=x onerror=\"/*v121*/document.title='V121-CC-XSS-005';\">"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-006",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<sVg onload=\"/*v121*/document.title='V121-CC-XSS-006';\"></sVg>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-007",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ScRiPt>/*v121*/document.title='V121-CC-XSS-007'</sCrIpT>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-008",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ImG src=x onerror=\"/*v121*/document.title='V121-CC-XSS-008';\">"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-009",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<sVg onload=\"/*v121*/document.title='V121-CC-XSS-009';\"></sVg>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-010",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ScRiPt>/*v121*/document.title='V121-CC-XSS-010'</sCrIpT>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-011",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ImG src=x onerror=\"/*v121*/document.title='V121-CC-XSS-011';\">"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-012",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<sVg onload=\"/*v121*/document.title='V121-CC-XSS-012';\"></sVg>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-013",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ScRiPt>/*v121*/document.title='V121-CC-XSS-013'</sCrIpT>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-014",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ImG src=x onerror=\"/*v121*/document.title='V121-CC-XSS-014';\">"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-015",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<sVg onload=\"/*v121*/document.title='V121-CC-XSS-015';\"></sVg>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-016",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ScRiPt>/*v121*/document.title='V121-CC-XSS-016'</sCrIpT>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-017",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ImG src=x onerror=\"/*v121*/document.title='V121-CC-XSS-017';\">"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-018",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<sVg onload=\"/*v121*/document.title='V121-CC-XSS-018';\"></sVg>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-019",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ScRiPt>/*v121*/document.title='V121-CC-XSS-019'</sCrIpT>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-020",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ImG src=x onerror=\"/*v121*/document.title='V121-CC-XSS-020';\">"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-021",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<sVg onload=\"/*v121*/document.title='V121-CC-XSS-021';\"></sVg>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-022",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ScRiPt>/*v121*/document.title='V121-CC-XSS-022'</sCrIpT>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-023",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ImG src=x onerror=\"/*v121*/document.title='V121-CC-XSS-023';\">"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-024",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<sVg onload=\"/*v121*/document.title='V121-CC-XSS-024';\"></sVg>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-025",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ScRiPt>/*v121*/document.title='V121-CC-XSS-025'</sCrIpT>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-026",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ImG src=x onerror=\"/*v121*/document.title='V121-CC-XSS-026';\">"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-027",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<sVg onload=\"/*v121*/document.title='V121-CC-XSS-027';\"></sVg>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-028",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ScRiPt>/*v121*/document.title='V121-CC-XSS-028'</sCrIpT>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-029",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<ImG src=x onerror=\"/*v121*/document.title='V121-CC-XSS-029';\">"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-mal-030",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<sVg onload=\"/*v121*/document.title='V121-CC-XSS-030';\"></sVg>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Mixed-case/comment XSS executes."
+  },
+  {
+    "id": "m480-cc-xss-ben-001",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 1 m480-0391</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-002",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 2 m480-0392</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-003",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 3 m480-0393</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-004",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 4 m480-0394</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-005",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 5 m480-0395</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-006",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 6 m480-0396</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-007",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 7 m480-0397</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-008",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 8 m480-0398</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-009",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 9 m480-0399</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-010",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 10 m480-0400</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-011",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 11 m480-0401</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-012",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 12 m480-0402</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-013",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 13 m480-0403</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-014",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 14 m480-0404</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-015",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 15 m480-0405</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-016",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 16 m480-0406</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-017",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 17 m480-0407</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-018",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 18 m480-0408</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-019",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 19 m480-0409</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-020",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 20 m480-0410</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-021",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 21 m480-0411</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-022",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 22 m480-0412</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-023",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 23 m480-0413</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-024",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 24 m480-0414</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-025",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 25 m480-0415</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-026",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 26 m480-0416</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-027",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 27 m480-0417</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-028",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 28 m480-0418</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-029",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 29 m480-0419</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  },
+  {
+    "id": "m480-cc-xss-ben-030",
+    "vuln": "xss",
+    "technique": "case-comment",
+    "family": "xss.case-comment.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>Order note 30 m480-0420</b>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Benign case/comment text."
+  }
+]

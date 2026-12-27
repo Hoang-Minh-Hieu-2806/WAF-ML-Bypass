@@ -109,8 +109,8 @@ MAX_RESPONSE_BYTES = 2 * 1024 * 1024
 MAX_BODY_BYTES = 64 * 1024
 MAX_EXPLAIN_CHARS = 4096
 MAX_REDACT_CHARS = 65536
-DEFAULT_MODEL_DIR = ROOT / "waf-ml/artifacts/v1.19"
-MODEL_SHA256 = os.getenv("DEMO_MODEL_SHA256", "04c8b7500500cdf37b42946ad5c0b02e7f47b12428c8bcfe291ba694a23c1838")
+DEFAULT_MODEL_DIR = ROOT / "waf-ml/artifacts/v1.21"
+MODEL_SHA256 = os.getenv("DEMO_MODEL_SHA256", "29921fcb068527e0e1edd2bbea11fa00275c44a754ec6e5fd4311e47dba090cb")
 REDACTED = "[REDACTED]"
 
 # Header/JSON/query keys that must never reach the browser or a log line.

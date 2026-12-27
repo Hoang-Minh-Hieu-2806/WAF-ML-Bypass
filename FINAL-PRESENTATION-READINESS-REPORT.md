@@ -1,6 +1,8 @@
 # T03 v1.16 — final presentation readiness review (historical)
 
-> **Cập nhật 25/12/2026:** chủ đồ án đã promote **v1.19** làm phiên bản chính/đang serve sau audit v1.19b 320 case mixed SQLi+XSS đạt 5/5 gate preregistered vs v1.16 (`results/v119b/AUDIT-v119b.md`). Báo cáo này là bản review lịch sử cho v1.16; không sửa lại các số liệu/caveat lịch sử. Hồ sơ vẫn `NOT_READY`.
+> **Cập nhật 27/12/2026:** chủ đồ án **owner override v1.21** làm phiên bản chính/đang serve sau eval 480 case mixed SQLi+XSS đạt 5/6 gate preregistered; **Gate 5 FAIL** do 15 row invalid/incomplete (timeout/log hỏng, không phải lỗi hành vi model) nên v1.21 không được promote theo gate (`results/v121/PROMOTION-20261227.md`, `results/v121/AUDIT-v121.md`). **v1.19** vẫn là phiên bản gate-passing gần nhất (25/12/2026, 5/5 gate trên 320 case). Báo cáo này là bản review lịch sử cho v1.16; không sửa lại các số liệu/caveat lịch sử. Hồ sơ vẫn `NOT_READY`.
+
+> **Cập nhật 25/12/2026 (lịch sử):** chủ đồ án đã promote **v1.19** làm phiên bản chính/đang serve sau audit v1.19b 320 case mixed SQLi+XSS đạt 5/5 gate preregistered vs v1.16 (`results/v119b/AUDIT-v119b.md`). Banner này được giữ lại làm mốc lịch sử; báo cáo v1.16 bên dưới không được sửa số liệu/caveat lịch sử.
 
 **Review date:** 2026-12-21. **Submission verdict: `NOT_READY`.** The Markdown and 20-slide PDF/PPTX candidates are prepared for project-owner review under the conditional presentation instruction (EV-40). That instruction is not project-owner or lecturer approval. This report records evidence and open decisions; it does not grant approval.
 

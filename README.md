@@ -2,9 +2,9 @@
 
 - T03 is a local, Docker-based study of signature-based OWASP CRS and a three-class ML web application firewall.
 - We measured four WAF evasion technique families across SQLi/XSS lab cases with request, WAF, and application-effect evidence.
-- **Project primary version: v1.19**, selected by the project owner on 25/12/2026 after the frozen v1.19b 320-case mixed SQLi+XSS held-out evaluation (160 malicious / 160 benign, 4 techniques) passed all five preregistered gates against v1.16 (Hybrid true bypass 0 at PL1–3; Hybrid benign-blocked PL1/2/3 [8,55,114] → [7,54,114]; locked 37 unchanged; 0 invalid rows; hashes reproducible). The locked v1.4 RUN-A/RUN-B and v1.16 results remain historical and are not relabeled. Caveats remain: standalone ML-probe SQLi regression (79→49 blocked of 80) and the v1.17 JSON-escape augmentation interpretation require reviewer acceptance before over-claiming; submission readiness remains NOT_READY pending review/corrections and final exports.
+- **Project primary version: v1.21** by explicit owner override on 27/12/2026. v1.21 was evaluated against v1.16 and v1.19 on the frozen 480-case mixed SQLi+XSS held-out (`v121-heldout-20261225`, 240 malicious / 240 benign, 4 techniques × 120): gates 1–4 and 6 pass, but **Gate 5 (evidence validity) fails** with 15 invalid/incomplete rows caused by runtime timeouts and log corruption, not model-verdict failures; v1.21 was therefore not gate-promoted (`results/v121/AUDIT-v121.md`, `results/v121/PROMOTION-20261227.md`). The last gate-passing version is **v1.19** (25/12/2026, 5/5 gates on the 320-case mixed corpus, preserved as historical/previous serving); locked v1.4 and v1.16 results remain historical and are not relabeled. Caveats remain: v1.21 Gate 5 failure and lower OOF macro-F1 (0.9274 vs v1.19 0.9607), standalone ML-probe SQLi regression of v1.19 (79→49 blocked of 80), and the v1.17 JSON-escape augmentation interpretation; submission readiness remains NOT_READY pending review/corrections and final exports.
 - CRS PL3 blocked all 10 accented Vietnamese search terms in a paired 10-term lab sample; PL1 and PL2 blocked none of the accented terms.
-- The served model is `lr-tfidf-3cls-1.19` by owner promotion override (25/12/2026) and CRS remains at PL1; v1.16 remains available as the previous serving model and historical evidence, and candidates v1.5–v1.18 were not promoted.
+- The served model is `lr-tfidf-3cls-1.21` by owner override (27/12/2026; Gate 5 failed and is disclosed above) and CRS remains at PL1; v1.19 is the previous gate-passing serving version and historical evidence (25/12/2026, EV-51); v1.16 (served by owner override from 13/12/2026 and selected primary on 21/12/2026, EV-42) and v1.4 remain historical; candidates v1.5–v1.20 did not pass a preregistered promotion gate (v1.20 failed Gate 3).
 - Family-disjoint evaluation is still **NOT EVALUATED** for the original 33,118 HttpParams/Mendeley training rows because those sources lack family labels.
 - The dataset expansion track closed at v1.11: its full-fit external macro-F1 gain over v1.4 was 0.0020, below the stated 0.01 practical-significance threshold. A later v1.12 candidate (09/12) gained +0.0010 external macro-F1 and was also not promoted.
 - One-page visual evidence dashboard: [dashboard.html](./dashboard.html).
@@ -579,8 +579,8 @@ và [báo cáo baseline](report/waf-crs-baseline.md). Corpus, runner và evidenc
 SQLite được giữ riêng với kết quả của backend Flask/MySQL.
 
 **Lab tích hợp:** 4 service từ `feature/docker`, CRS blocking + JSON audit,
-application evidence có correlation ID. ML `/score` dùng cấu hình serve v1.19 theo
-owner promotion 25/12/2026 (v1.16/v1.4 là lịch sử); v1.4 (33,118 mẫu; external macro-F1 0.996;
+application evidence có correlation ID. ML `/score` dùng cấu hình serve v1.21 theo
+owner override 27/12/2026 (Gate 5 fail được công bố; v1.19/v1.16/v1.4 là lịch sử); v1.4 (33,118 mẫu; external macro-F1 0.996;
 A1–A5 OOF/group **NOT EVALUATED**) là baseline lịch sử được đo trên 37 case
 (`results/tables/v1.4-promotion-20261201.md`). Từ 26/10/2026 các route ứng dụng trên `:8082` là
 **enforcement proxy** (block 403 / forward raw khi `score ≥ ML_THRESHOLD`;
@@ -1031,11 +1031,11 @@ Repository này thể hiện các kỹ năng phục vụ CV:
 
 ## 🚧 Project Status
 
-**Trạng thái hồ sơ (cập nhật 25/12/2026): chủ đồ án đã chọn v1.19 làm phiên bản chính/đang serve sau khi audit v1.19b (320 case mixed SQLi+XSS, 160 malicious / 160 benign) đạt cả 5 gate preregistered so với v1.16: Hybrid true bypass PL1–3 [0,0,0] → [0,0,0]; Hybrid benign-blocked [8,55,114] → [7,54,114]; locked 37 không đổi; evidence/hash pass. v1.4, v1.16, v1.17, v1.18 vẫn là bằng chứng lịch sử riêng, không đổi nhãn. Caveat còn mở: standalone ML-probe SQLi regression (ML-blocked 79→49/80, ML true bypass 1→12) và cách diễn giải augmentation JSON-escape của v1.17 cần reviewer chấp nhận trước khi over-claim; hồ sơ vẫn `NOT_READY`; xem [submission readiness](./SUBMISSION-READINESS.md) và `results/v119b/AUDIT-v119b.md`.**
+**Trạng thái hồ sơ (cập nhật 27/12/2026): chủ đồ án chốt v1.21 làm phiên bản chính/đang serve theo owner override; đánh giá 480 case mixed SQLi+XSS (240 malicious / 240 benign) đạt gate 1–4 và 6 nhưng FAIL Gate 5 (15 row invalid/incomplete do timeout hạ tầng và log hỏng, không phải lỗi hành vi model), nên v1.21 không được promote theo gate; v1.19 vẫn là phiên bản gate-passing gần nhất (25/12/2026, 5/5 gate trên 320 case mixed) và là bằng chứng lịch sử. v1.20 fail Gate 3, không promote. v1.4, v1.16, v1.17, v1.18, v1.19 vẫn là bằng chứng lịch sử riêng, không đổi nhãn. Caveat còn mở: Gate 5 của v1.21, OOF macro-F1 0.9274 thấp hơn v1.19 0.9607, standalone ML-probe SQLi regression của v1.19 (ML-blocked 79→49/80, ML true bypass 1→12), và cách diễn giải augmentation JSON-escape của v1.17 cần reviewer chấp nhận trước khi over-claim; hồ sơ vẫn `NOT_READY`; xem [submission readiness](./SUBMISSION-READINESS.md), `results/v121/AUDIT-v121.md` và `results/v121/PROMOTION-20261227.md`.**
 
-Model v1.19 có 40,287 fit rows (33,048 base + 4,239 benign counterexamples + 3,000 family rows), family-disjoint OOF macro-F1 0.9607 (benign 0.9533, sqli 0.9443, xss 0.9845), external payload-level macro-F1 0.9980 so với v1.4 0.9960. v1.16 trước đó có 36,048 fit rows, family-disjoint OOF macro-F1 0.9607 (bản v1.17), external 0.9980; các số liệu cũ vẫn là lịch sử.
+Model v1.19 có 40,287 fit rows (33,048 base + 4,239 benign counterexamples + 3,000 family rows), family-disjoint OOF macro-F1 0.9607 (benign 0.9533, sqli 0.9443, xss 0.9845), external payload-level macro-F1 0.9980 so với v1.4 0.9960. v1.16 trước đó có 35,256 fit rows, family-disjoint OOF macro-F1 0.9254, external 0.9989; v1.17 có 36,048 fit rows, OOF macro-F1 0.9460; v1.18 có 36,048 fit rows, OOF macro-F1 0.9607, external 0.9980; các số liệu cũ vẫn là lịch sử. v1.21 (đang serve theo owner override 27/12/2026) có 36,048 fit rows, family-disjoint OOF macro-F1 0.9274, external payload-level macro-F1 0.9970; Gate 5 fail được công bố.
 
-**Quyết định phiên bản chính (25/12/2026):** chủ đồ án chọn v1.19 làm phiên bản chính cho toàn bộ đồ án và cấu hình serve mặc định sau khi hoàn tất paired evaluation v1.16 vs v1.19 trên corpus v119b 320 case và locked 37. Quyết định chọn phiên bản không thay thế các kết luận khoa học, cách diễn giải outcome hay giới hạn còn mở. Hồ sơ vẫn `NOT_READY` cho đến khi hoàn tất các sửa chữa, duyệt tài liệu và cập nhật export; xem `SUBMISSION-READINESS.md`. **Lịch sử quyết định (21/12/2026):** trước đó chủ đồ án chọn v1.16 (EV-42); quyết định mới thay thế phiên bản serve/primary nhưng không sửa lại các run lịch sử.
+**Quyết định phiên bản chính (27/12/2026):** chủ đồ án chốt v1.21 làm phiên bản chính/đang serve cho toàn bộ đồ án bằng owner override sau khi xem kết quả v1.21 (gate 1–4, 6 pass; Gate 5 fail do 15 row lỗi evidence hạ tầng; không rerun). Quyết định không thay thế prereg verdict hay các kết luận khoa học; Gate 5 fail được công bố công khai và v1.19 vẫn là phiên bản gate-passing gần nhất. **Lịch sử quyết định:** 21/12/2026 chọn v1.16 (EV-42); 25/12/2026 promote v1.19 (EV-51) sau v1.19b 5/5 gate; 27/12/2026 owner override v1.21. Các quyết định không sửa lại run lịch sử. Hồ sơ vẫn `NOT_READY` cho đến khi hoàn tất các sửa chữa, duyệt tài liệu và cập nhật export; xem `SUBMISSION-READINESS.md`.
 
 **Cập nhật audit 03–04/12/2026:** WAF-A-MoLE PL1–PL3 có 0 true bypass; pseudo-family OOF v1.4 đạt macro-F1 0.9975 nhưng không thay thế family metadata thật; parsing-discrepancy mở rộng có 0 true bypass. Dataset expansion v1.8–v1.11 đã đóng mà không promote; 33,118 dòng gốc vẫn NOT EVALUATED family-disjoint. Phép đo CRS tiếng Việt ghi nhận 10/10 từ khóa có dấu bị chặn ở PL3 và 0/10 ở PL1–PL2. Xem phần [khuyến nghị CRS theo PL](./report/final-report-t03.md#crs-vietnamese-false-positive) và phần [dataset expansion v1.8–v1.11](./report/final-report-t03.md#dataset-expansion-v1-8-v1-11) trong báo cáo cuối.
 
@@ -1058,13 +1058,13 @@ Khi nộp: lấy source từ git (không copy folder) — `.env` chứa mật kh
 
 - [x] Finalize ML enforcement path — proxy block/forward giữ nguyên contract `/score` (26/10/2026, của Hoàng ML trong `feature/ml-enforcement-report-audit`)
 - [x] Prepare ML dataset (25/10/2026: 312 mẫu — 133 mal / 179 ben / 16 family; OOF GroupKFold5 → `results/tables/ml-v0-summary.md`)
-- [x] Implement ML-WAF (tuần 05–06; model hiện tại `lr-tfidf-3cls-1.19` từ 25/12 theo owner promotion, giữ nguyên contract `/score`)
+- [x] Implement ML-WAF (tuần 05–06; model hiện tại `lr-tfidf-3cls-1.21` từ 27/12 theo owner override, Gate 5 fail được công bố; giữ nguyên contract `/score`)
 - [x] Bypass experiments HPP / double-encoding / case-comment / parsing-discrepancy (corpus khóa 37 case; kết quả theo kỹ thuật tại `results/tables/t03-final-synthesis-20261115.md`)
 - [x] Build automated testing pipeline (`scripts/run_experiment.py` — corpus khóa 37 case trong RUN-A/B v1.4, matrix PL1–3)
 - [x] Analyze results — `results/tables/t03-final-synthesis-20261115.md` (per-technique × PL1–3, CRS/ML/hybrid)
 - [x] CRS hardening — thu hẹp thành khuyến nghị PL; không đổi rule CRS (`report/final-report-t03.md` §7)
 - [x] Final report — `report/final-report-t03.md`
-- [x] Final presentation export — refreshed 20-slide PDF/PPTX from the current source and checked (EV-43); content review gates remain in `SUBMISSION-READINESS.md`
+- [x] Historical export — 20-slide PDF/PPTX refreshed on 21/12/2026 from the then-current v1.16-era source and checked (EV-43); stale after the v1.19 and v1.21 syncs (EV-52/EV-56). Current v1.21 export and content review gates remain open in `SUBMISSION-READINESS.md`
 
 ---
 

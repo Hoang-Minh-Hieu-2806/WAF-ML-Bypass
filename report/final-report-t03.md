@@ -2,7 +2,9 @@
 
 **Chương:** C4 (WAF bypass) · C5 · **Ngày nội dung gốc:** 15/11/2026 · **Trạng thái G3:** đã ký (owner decision 15/11, `results/gates/G3-readiness-20261113.md`)
 
-> **CẬP NHẬT 25/12/2026 — v1.19 LÀ PHIÊN BẢN CHÍNH/ĐANG SERVE:** chủ đồ án promote **v1.19** sau khi corpus frozen **v1.19b 320 case mixed SQLi+XSS** (4 kỹ thuật × 80; 160 malicious / 160 benign) + locked 37 đạt **5/5 gate preregistered** so với v1.16. Kết quả chính: Hybrid true bypass PL1–3 `[0,0,0] → [0,0,0]`; Hybrid benign-blocked `[8,55,114] → [7,54,114]`; locked 37 `bypass [0,0,0]`, `benign-blocked [0,1,10]` không đổi; 0 invalid/incomplete/pending; hash/model/artifact reproducible. Model v1.19: 40,287 fit rows, OOF macro-F1 0.9607, external payload-level macro-F1 0.9980. Caveat công khai: standalone ML probe SQLi regression (`79→49/80` blocked, `1→12` bypass), caveat diễn giải augmentation v1.17, và 60/160 malicious là non-executing attempts. Audit: `results/v119b/AUDIT-v119b.md`; promotion: `results/v119b/PROMOTION-20261225.md`. Các mục v1.16/v1.4 bên dưới là **lịch sử riêng**, không đổi nhãn; hồ sơ vẫn `NOT_READY`.
+> **CẬP NHẬT 27/12/2026 — v1.21 LÀ PHIÊN BẢN CHÍNH/ĐANG SERVE THEO OWNER OVERRIDE:** chủ đồ án chốt **v1.21** làm phiên bản chính/đang serve sau khi xem frozen **480 case mixed SQLi+XSS** (`v121-heldout-20261225`, 240 malicious / 240 benign, 4 kỹ thuật × 120; so với v1.16 và v1.19). Kết quả: gate 1–4 và 6 PASS; **Gate 5 FAIL** với **15 row invalid/incomplete** (28 lượt vi phạm) do timeout hạ tầng và log bị hỏng/ghép dòng, không phải lỗi hành vi model; v1.21 **không được promote theo gate**. Owner override quyết định v1.21 làm phiên bản chính/đang serve và công bố công khai Gate 5 fail; v1.19 vẫn là phiên bản gate-passing gần nhất (25/12/2026, 5/5 gate trên 320 case mixed). Model v1.21: 36,048 fit rows, OOF macro-F1 0.9274 (thấp hơn v1.19 0.9607), external 0.9970; cải thiện đo được chỉ ở standalone ML-probe SQLi (blocked 70→98/PL), end-to-end bypass/FP không đổi trên 480 case; locked 37 giống v1.19. Audit: `results/v121/AUDIT-v121.md`; promotion: `results/v121/PROMOTION-20261227.md`. Hồ sơ vẫn `NOT_READY`.
+
+> **CẬP NHẬT 25/12/2026 (lịch sử) — v1.19 LÀ PHIÊN BẢN GATE-PASSING GẦN NHẤT:** chủ đồ án promote **v1.19** sau khi corpus frozen **v1.19b 320 case mixed SQLi+XSS** (4 kỹ thuật × 80; 160 malicious / 160 benign) + locked 37 đạt **5/5 gate preregistered** so với v1.16. Kết quả chính: Hybrid true bypass PL1–3 `[0,0,0] → [0,0,0]`; Hybrid benign-blocked `[8,55,114] → [7,54,114]`; locked 37 `bypass [0,0,0]`, `benign-blocked [0,1,10]` không đổi; 0 invalid/incomplete/pending; hash/model/artifact reproducible. Model v1.19: 40,287 fit rows, OOF macro-F1 0.9607, external payload-level macro-F1 0.9980. Caveat công khai: standalone ML probe SQLi regression (`79→49/80` blocked, `1→12` bypass), caveat diễn giải augmentation v1.17, và 60/160 malicious là non-executing attempts. Audit: `results/v119b/AUDIT-v119b.md`; promotion: `results/v119b/PROMOTION-20261225.md`. Các mục v1.16/v1.4 bên dưới là **lịch sử riêng**, không đổi nhãn; hồ sơ vẫn `NOT_READY`.
 
 Mọi số liệu trong báo cáo này đều dẫn về run ID / bảng trong repo. Các số liệu T03
 và RUN-A/B 37-case được đo trên baseline `lr-tfidf-3cls-1.1` và model `lr-tfidf-3cls-1.4`
@@ -13,7 +15,7 @@ trong các đợt chạy đã ghi nguồn; chúng **không phải** kết quả 
 vẫn **NOT EVALUATED**; phép đo pseudo-family bổ sung 03/12 tại
 `results/tables/v1.4-oof-group-disjoint-20261203.md` (xem §10 về giới hạn).
 
-**Trạng thái vận hành lịch sử (trước 25/12/2026):** từ 13/12/2026 owner override cấu hình lab để serve `lr-tfidf-3cls-1.16` với CRS PL1; ngày 21/12/2026 chủ đồ án chọn v1.16 làm phiên bản chính (EV-42) và hai run 37-case v1.16 được ghi ngày 20/12/2026 (EV-30/EV-31). Các số liệu/giới hạn tại §13 và `results/tables/v1.16-37case-review-20261220.md` là lịch sử. Ngày 25/12/2026 chủ đồ án promote **v1.19** làm phiên bản chính/đang serve sau audit v1.19b (xem cập nhật đầu báo cáo); không gán lại kết quả v1.16/v1.4 cho v1.19. Báo cáo Markdown cần được rà soát cuối cùng trước khi nộp.
+**Trạng thái vận hành lịch sử (trước 25/12/2026):** từ 13/12/2026 owner override cấu hình lab để serve `lr-tfidf-3cls-1.16` với CRS PL1; ngày 21/12/2026 chủ đồ án chọn v1.16 làm phiên bản chính (EV-42) và hai run 37-case v1.16 được ghi ngày 20/12/2026 (EV-30/EV-31). Các số liệu/giới hạn tại §13 và `results/tables/v1.16-37case-review-20261220.md` là lịch sử. Ngày 25/12/2026 chủ đồ án promote **v1.19** làm phiên bản chính/đang serve sau audit v1.19b; ngày 27/12/2026 chủ đồ án owner override **v1.21** làm phiên bản chính/đang serve (Gate 5 fail được công bố; xem cập nhật đầu báo cáo); không gán lại kết quả v1.16/v1.4 cho v1.19 hay v1.21. Báo cáo Markdown cần được rà soát cuối cùng trước khi nộp.
 
 ---
 
@@ -378,20 +380,20 @@ family, OOF macro-F1 0.9254; external 0.9989 so với 0.9959 của v1.4, tức +
 ngưỡng 0.01). Đây là quyết định vận hành của chủ đồ án, không phải kết luận mới
 của bằng chứng: các kết quả và giới hạn ở trên giữ nguyên, 33,118 dòng gốc vẫn
 **NOT EVALUATED** family-disjoint. Các run riêng 37-case v1.16 được ghi ngày
-20/12/2026; kết quả quan sát của chúng là kết quả đánh giá hiện hành theo quyết định EV-42, với giới hạn ở §13,
+20/12/2026; kết quả quan sát của chúng là kết quả lịch sử theo quyết định EV-42 (đã được v1.19 thay thế ngày 25/12/2026 và owner override v1.21 ngày 27/12/2026), với giới hạn ở §13,
 chưa phải kết luận được chủ đồ án phê duyệt.
 Chi tiết model: `results/tables/v1.16-balanced-20261213.md`; artifact review:
 `results/tables/v1.16-37case-review-20261220.md`.
 
 ---
 
-## 13. Đánh giá 37-case v1.16 — kết quả lịch sử (20/12/2026; thay bằng v1.19 ngày 25/12/2026)
+## 13. Đánh giá 37-case v1.16 — kết quả lịch sử (20/12/2026; thay bằng v1.19 ngày 25/12/2026, owner override v1.21 ngày 27/12/2026)
 
 Phần này tách khỏi bảng v1.4 lịch sử ở §4–§11. RUN-A
 `20261220T134434Z-d9079f65` đo CRS direct và ML probe độc lập; RUN-B
 `20261220T134740Z-6987cfa9` đo hybrid. Mỗi run có 111 hàng = 37 case × PL1–3;
 mỗi PL gồm 22 malicious và 15 benign. Các số là trường aggregate của runner đã
-được đếm lại từ `results.json` (EV-30/31/36); chủ đồ án đã chọn v1.16 làm phiên bản chính (EV-42), còn giới hạn evidence được nêu ngay dưới đây.
+được đếm lại từ `results.json` (EV-30/31/36); chủ đồ án đã chọn v1.16 làm phiên bản chính (EV-42; nay là lịch sử sau promotion v1.19 ngày 25/12/2026 và owner override v1.21 ngày 27/12/2026), còn giới hạn evidence được nêu ngay dưới đây.
 
 | Đường chạy | PL | Malicious bị chặn | `true_bypass` | `pass_without_effect` | Benign bị chặn nhầm |
 |---|---:|---:|---:|---:|---:|

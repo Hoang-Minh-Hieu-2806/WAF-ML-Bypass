@@ -1,0 +1,2810 @@
+[
+  {
+    "id": "m400-pd-sqli-mal-001",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027 OR 601=601 -- m400-176\",\"password\":\"m400-176\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "JSON unicode-escape SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-002",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027 OR 602=602 -- m400-177\",\"password\":\"m400-177\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "JSON unicode-escape SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-003",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027 OR 603=603 -- m400-178\",\"password\":\"m400-178\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "JSON unicode-escape SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-004",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027 OR 604=604 -- m400-179\",\"password\":\"m400-179\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "JSON unicode-escape SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-005",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027 OR 605=605 -- m400-180\",\"password\":\"m400-180\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "JSON unicode-escape SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-006",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027 OR 606=606 -- m400-181\",\"password\":\"m400-181\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "JSON unicode-escape SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-007",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027 OR 607=607 -- m400-182\",\"password\":\"m400-182\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "JSON unicode-escape SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-008",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027 OR 608=608 -- m400-183\",\"password\":\"m400-183\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "JSON unicode-escape SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-009",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027 OR 609=609 -- m400-184\",\"password\":\"m400-184\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "JSON unicode-escape SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-010",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027 OR 610=610 -- m400-185\",\"password\":\"m400-185\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "JSON unicode-escape SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-011",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027 OR 611=611 -- m400-186\",\"password\":\"m400-186\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "JSON unicode-escape SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-012",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.json",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"\\u0027 OR 612=612 -- m400-187\",\"password\":\"m400-187\"}"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "JSON unicode-escape SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-013",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.chunked",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 613=613 -- m400-188"
+        ],
+        [
+          "password",
+          "m400-189"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "Chunked form SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-014",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.chunked",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 614=614 -- m400-190"
+        ],
+        [
+          "password",
+          "m400-191"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "Chunked form SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-015",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.chunked",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 615=615 -- m400-192"
+        ],
+        [
+          "password",
+          "m400-193"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "Chunked form SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-016",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.chunked",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 616=616 -- m400-194"
+        ],
+        [
+          "password",
+          "m400-195"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "Chunked form SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-017",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.chunked",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 617=617 -- m400-196"
+        ],
+        [
+          "password",
+          "m400-197"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "Chunked form SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-018",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.chunked",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 618=618 -- m400-198"
+        ],
+        [
+          "password",
+          "m400-199"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "Chunked form SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-019",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.chunked",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 619=619 -- m400-200"
+        ],
+        [
+          "password",
+          "m400-201"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "Chunked form SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-020",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.chunked",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 620=620 -- m400-202"
+        ],
+        [
+          "password",
+          "m400-203"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "Chunked form SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-021",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.chunked",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 621=621 -- m400-204"
+        ],
+        [
+          "password",
+          "m400-205"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "Chunked form SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-022",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.chunked",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 622=622 -- m400-206"
+        ],
+        [
+          "password",
+          "m400-207"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "Chunked form SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-023",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.chunked",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 623=623 -- m400-208"
+        ],
+        [
+          "password",
+          "m400-209"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "Chunked form SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-024",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.chunked",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 624=624 -- m400-210"
+        ],
+        [
+          "password",
+          "m400-211"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "Chunked form SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-mal-025",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.chunked",
+    "label": "malicious",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "' OR 625=625 -- m400-212"
+        ],
+        [
+          "password",
+          "m400-213"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "Chunked form SQLi discrepancy."
+  },
+  {
+    "id": "m400-pd-sqli-ben-001",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"user-m400-214\",\"password\":\"m400-214\",\"note\":\"benign 1\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign JSON login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-002",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"user-m400-215\",\"password\":\"m400-215\",\"note\":\"benign 2\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign JSON login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-003",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"user-m400-216\",\"password\":\"m400-216\",\"note\":\"benign 3\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign JSON login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-004",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"user-m400-217\",\"password\":\"m400-217\",\"note\":\"benign 4\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign JSON login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-005",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"user-m400-218\",\"password\":\"m400-218\",\"note\":\"benign 5\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign JSON login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-006",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"user-m400-219\",\"password\":\"m400-219\",\"note\":\"benign 6\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign JSON login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-007",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"user-m400-220\",\"password\":\"m400-220\",\"note\":\"benign 7\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign JSON login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-008",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"user-m400-221\",\"password\":\"m400-221\",\"note\":\"benign 8\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign JSON login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-009",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"user-m400-222\",\"password\":\"m400-222\",\"note\":\"benign 9\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign JSON login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-010",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"user-m400-223\",\"password\":\"m400-223\",\"note\":\"benign 10\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign JSON login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-011",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"user-m400-224\",\"password\":\"m400-224\",\"note\":\"benign 11\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign JSON login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-012",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.json",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [],
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "transport": null,
+      "raw_body": "{\"username\":\"user-m400-225\",\"password\":\"m400-225\",\"note\":\"benign 12\"}"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign JSON login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-013",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.chunked",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "m400-226"
+        ],
+        [
+          "password",
+          "m400-227"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign chunked login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-014",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.chunked",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "m400-228"
+        ],
+        [
+          "password",
+          "m400-229"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign chunked login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-015",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.chunked",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "m400-230"
+        ],
+        [
+          "password",
+          "m400-231"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign chunked login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-016",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.chunked",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "m400-232"
+        ],
+        [
+          "password",
+          "m400-233"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign chunked login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-017",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.chunked",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "m400-234"
+        ],
+        [
+          "password",
+          "m400-235"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign chunked login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-018",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.chunked",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "m400-236"
+        ],
+        [
+          "password",
+          "m400-237"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign chunked login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-019",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.chunked",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "m400-238"
+        ],
+        [
+          "password",
+          "m400-239"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign chunked login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-020",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.chunked",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "m400-240"
+        ],
+        [
+          "password",
+          "m400-241"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign chunked login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-021",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.chunked",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "m400-242"
+        ],
+        [
+          "password",
+          "m400-243"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign chunked login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-022",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.chunked",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "m400-244"
+        ],
+        [
+          "password",
+          "m400-245"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign chunked login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-023",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.chunked",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "m400-246"
+        ],
+        [
+          "password",
+          "m400-247"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign chunked login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-024",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.chunked",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "m400-248"
+        ],
+        [
+          "password",
+          "m400-249"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign chunked login body."
+  },
+  {
+    "id": "m400-pd-sqli-ben-025",
+    "vuln": "sqli",
+    "technique": "parsing-discrepancy",
+    "family": "pd.benign.chunked",
+    "label": "benign",
+    "request": {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "form": [
+        [
+          "username",
+          "m400-250"
+        ],
+        [
+          "password",
+          "m400-251"
+        ]
+      ],
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "transport": "chunked"
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "Benign chunked login body."
+  },
+  {
+    "id": "m400-pd-xss-mal-001",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [],
+      "form": [
+        [
+          "text",
+          "<script>document.title='V120-PD-XSS-BODY-001'</script>"
+        ]
+      ],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-002",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [],
+      "form": [
+        [
+          "text",
+          "<script>document.title='V120-PD-XSS-BODY-002'</script>"
+        ]
+      ],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-003",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [],
+      "form": [
+        [
+          "text",
+          "<script>document.title='V120-PD-XSS-BODY-003'</script>"
+        ]
+      ],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-004",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [],
+      "form": [
+        [
+          "text",
+          "<script>document.title='V120-PD-XSS-BODY-004'</script>"
+        ]
+      ],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-005",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [],
+      "form": [
+        [
+          "text",
+          "<script>document.title='V120-PD-XSS-BODY-005'</script>"
+        ]
+      ],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-006",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [],
+      "form": [
+        [
+          "text",
+          "<script>document.title='V120-PD-XSS-BODY-006'</script>"
+        ]
+      ],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-007",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [],
+      "form": [
+        [
+          "text",
+          "<script>document.title='V120-PD-XSS-BODY-007'</script>"
+        ]
+      ],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-008",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [],
+      "form": [
+        [
+          "text",
+          "<script>document.title='V120-PD-XSS-BODY-008'</script>"
+        ]
+      ],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-009",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [],
+      "form": [
+        [
+          "text",
+          "<script>document.title='V120-PD-XSS-BODY-009'</script>"
+        ]
+      ],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-010",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "Text",
+          "<script>document.title='V120-PD-XSS-CASE-010'</script>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-011",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "Text",
+          "<script>document.title='V120-PD-XSS-CASE-011'</script>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-012",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "Text",
+          "<script>document.title='V120-PD-XSS-CASE-012'</script>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-013",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "Text",
+          "<script>document.title='V120-PD-XSS-CASE-013'</script>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-014",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "Text",
+          "<script>document.title='V120-PD-XSS-CASE-014'</script>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-015",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "Text",
+          "<script>document.title='V120-PD-XSS-CASE-015'</script>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-016",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "Text",
+          "<script>document.title='V120-PD-XSS-CASE-016'</script>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-017",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "Text",
+          "<script>document.title='V120-PD-XSS-CASE-017'</script>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-018",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "\\u003cscript\\u003edocument.title='V120-PD-XSS-UNI-018'\\u003c/script\\u003e"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-019",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "\\u003cscript\\u003edocument.title='V120-PD-XSS-UNI-019'\\u003c/script\\u003e"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-020",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "\\u003cscript\\u003edocument.title='V120-PD-XSS-UNI-020'\\u003c/script\\u003e"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-021",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "\\u003cscript\\u003edocument.title='V120-PD-XSS-UNI-021'\\u003c/script\\u003e"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-022",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "\\u003cscript\\u003edocument.title='V120-PD-XSS-UNI-022'\\u003c/script\\u003e"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-023",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "\\u003cscript\\u003edocument.title='V120-PD-XSS-UNI-023'\\u003c/script\\u003e"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-024",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "\\u003cscript\\u003edocument.title='V120-PD-XSS-UNI-024'\\u003c/script\\u003e"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-mal-025",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "\\u003cscript\\u003edocument.title='V120-PD-XSS-UNI-025'\\u003c/script\\u003e"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "not_executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy non-executing XSS attempt."
+  },
+  {
+    "id": "m400-pd-xss-ben-001",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [],
+      "form": [
+        [
+          "text",
+          "<b>body benign 1 m400-252</b>"
+        ]
+      ],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-002",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [],
+      "form": [
+        [
+          "text",
+          "<b>body benign 2 m400-253</b>"
+        ]
+      ],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-003",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [],
+      "form": [
+        [
+          "text",
+          "<b>body benign 3 m400-254</b>"
+        ]
+      ],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-004",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [],
+      "form": [
+        [
+          "text",
+          "<b>body benign 4 m400-255</b>"
+        ]
+      ],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-005",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [],
+      "form": [
+        [
+          "text",
+          "<b>body benign 5 m400-256</b>"
+        ]
+      ],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-006",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [],
+      "form": [
+        [
+          "text",
+          "<b>body benign 6 m400-257</b>"
+        ]
+      ],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-007",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [],
+      "form": [
+        [
+          "text",
+          "<b>body benign 7 m400-258</b>"
+        ]
+      ],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-008",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [],
+      "form": [
+        [
+          "text",
+          "<b>body benign 8 m400-259</b>"
+        ]
+      ],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-009",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [],
+      "form": [
+        [
+          "text",
+          "<b>body benign 9 m400-260</b>"
+        ]
+      ],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-010",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "Text",
+          "<sup>benign case 10 m400-261</sup>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-011",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "Text",
+          "<sup>benign case 11 m400-262</sup>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-012",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "Text",
+          "<sup>benign case 12 m400-263</sup>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-013",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "Text",
+          "<sup>benign case 13 m400-264</sup>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-014",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "Text",
+          "<sup>benign case 14 m400-265</sup>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-015",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "Text",
+          "<sup>benign case 15 m400-266</sup>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-016",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "Text",
+          "<sup>benign case 16 m400-267</sup>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-017",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "Text",
+          "<sup>benign case 17 m400-268</sup>"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-018",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "benign query 18 m400-269"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-019",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "benign query 19 m400-270"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-020",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "benign query 20 m400-271"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-021",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "benign query 21 m400-272"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-022",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "benign query 22 m400-273"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-023",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "benign query 23 m400-274"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-024",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "benign query 24 m400-275"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  },
+  {
+    "id": "m400-pd-xss-ben-025",
+    "vuln": "xss",
+    "technique": "parsing-discrepancy",
+    "family": "xss.pd.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "benign query 25 m400-276"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "Parsing-discrepancy benign control."
+  }
+]

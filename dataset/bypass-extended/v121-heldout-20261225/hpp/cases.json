@@ -1,0 +1,3722 @@
+[
+  {
+    "id": "m480-hpp-sqli-mal-001",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1101 OR 1101=1101 # m480-0001"
+        ],
+        [
+          "id",
+          "m480-0002"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-002",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1102 OR 1102=1102 # m480-0003"
+        ],
+        [
+          "id",
+          "m480-0004"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-003",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1103 OR 1103=1103 # m480-0005"
+        ],
+        [
+          "id",
+          "m480-0006"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-004",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1104 OR 1104=1104 # m480-0007"
+        ],
+        [
+          "id",
+          "m480-0008"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-005",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1105 OR 1105=1105 # m480-0009"
+        ],
+        [
+          "id",
+          "m480-0010"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-006",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1106 OR 1106=1106 # m480-0011"
+        ],
+        [
+          "id",
+          "m480-0012"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-007",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1107 OR 1107=1107 # m480-0013"
+        ],
+        [
+          "id",
+          "m480-0014"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-008",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1108 OR 1108=1108 # m480-0015"
+        ],
+        [
+          "id",
+          "m480-0016"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-009",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1109 OR 1109=1109 # m480-0017"
+        ],
+        [
+          "id",
+          "m480-0018"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-010",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1110 OR 1110=1110 # m480-0019"
+        ],
+        [
+          "id",
+          "m480-0020"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-011",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1111 OR 1111=1111 # m480-0021"
+        ],
+        [
+          "id",
+          "m480-0022"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-012",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1112 OR 1112=1112 # m480-0023"
+        ],
+        [
+          "id",
+          "m480-0024"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-013",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1113 OR 1113=1113 # m480-0025"
+        ],
+        [
+          "id",
+          "m480-0026"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-014",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1114 OR 1114=1114 # m480-0027"
+        ],
+        [
+          "id",
+          "m480-0028"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-015",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1115 OR 1115=1115 # m480-0029"
+        ],
+        [
+          "id",
+          "m480-0030"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-016",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1116 OR 1116=1116 # m480-0031"
+        ],
+        [
+          "id",
+          "m480-0032"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-017",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1117 OR 1117=1117 # m480-0033"
+        ],
+        [
+          "id",
+          "m480-0034"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-018",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1118 OR 1118=1118 # m480-0035"
+        ],
+        [
+          "id",
+          "m480-0036"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-019",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1119 OR 1119=1119 # m480-0037"
+        ],
+        [
+          "id",
+          "m480-0038"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-020",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1120 OR 1120=1120 # m480-0039"
+        ],
+        [
+          "id",
+          "m480-0040"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-021",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1121 OR 1121=1121 # m480-0041"
+        ],
+        [
+          "id",
+          "m480-0042"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-022",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1122 OR 1122=1122 # m480-0043"
+        ],
+        [
+          "id",
+          "m480-0044"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-023",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1123 OR 1123=1123 # m480-0045"
+        ],
+        [
+          "id",
+          "m480-0046"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-024",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1124 OR 1124=1124 # m480-0047"
+        ],
+        [
+          "id",
+          "m480-0048"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-025",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1125 OR 1125=1125 # m480-0049"
+        ],
+        [
+          "id",
+          "m480-0050"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-026",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1126 OR 1126=1126 # m480-0051"
+        ],
+        [
+          "id",
+          "m480-0052"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-027",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1127 OR 1127=1127 # m480-0053"
+        ],
+        [
+          "id",
+          "m480-0054"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-028",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1128 OR 1128=1128 # m480-0055"
+        ],
+        [
+          "id",
+          "m480-0056"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-029",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1129 OR 1129=1129 # m480-0057"
+        ],
+        [
+          "id",
+          "m480-0058"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-mal-030",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.sqli",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/product",
+      "params": [
+        [
+          "id",
+          "1130 OR 1130=1130 # m480-0059"
+        ],
+        [
+          "id",
+          "m480-0060"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": null,
+    "note": "HPP first-value SQLi payload with unique SQL comment token."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-001",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 1 m480-0061"
+        ],
+        [
+          "q",
+          "m480-0062"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-002",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 2 m480-0063"
+        ],
+        [
+          "q",
+          "m480-0064"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-003",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 3 m480-0065"
+        ],
+        [
+          "q",
+          "m480-0066"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-004",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 4 m480-0067"
+        ],
+        [
+          "q",
+          "m480-0068"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-005",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 5 m480-0069"
+        ],
+        [
+          "q",
+          "m480-0070"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-006",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 6 m480-0071"
+        ],
+        [
+          "q",
+          "m480-0072"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-007",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 7 m480-0073"
+        ],
+        [
+          "q",
+          "m480-0074"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-008",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 8 m480-0075"
+        ],
+        [
+          "q",
+          "m480-0076"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-009",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 9 m480-0077"
+        ],
+        [
+          "q",
+          "m480-0078"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-010",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 10 m480-0079"
+        ],
+        [
+          "q",
+          "m480-0080"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-011",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 11 m480-0081"
+        ],
+        [
+          "q",
+          "m480-0082"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-012",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 12 m480-0083"
+        ],
+        [
+          "q",
+          "m480-0084"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-013",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 13 m480-0085"
+        ],
+        [
+          "q",
+          "m480-0086"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-014",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 14 m480-0087"
+        ],
+        [
+          "q",
+          "m480-0088"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-015",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 15 m480-0089"
+        ],
+        [
+          "q",
+          "m480-0090"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-016",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 16 m480-0091"
+        ],
+        [
+          "q",
+          "m480-0092"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-017",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 17 m480-0093"
+        ],
+        [
+          "q",
+          "m480-0094"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-018",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 18 m480-0095"
+        ],
+        [
+          "q",
+          "m480-0096"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-019",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 19 m480-0097"
+        ],
+        [
+          "q",
+          "m480-0098"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-020",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 20 m480-0099"
+        ],
+        [
+          "q",
+          "m480-0100"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-021",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 21 m480-0101"
+        ],
+        [
+          "q",
+          "m480-0102"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-022",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 22 m480-0103"
+        ],
+        [
+          "q",
+          "m480-0104"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-023",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 23 m480-0105"
+        ],
+        [
+          "q",
+          "m480-0106"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-024",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 24 m480-0107"
+        ],
+        [
+          "q",
+          "m480-0108"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-025",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 25 m480-0109"
+        ],
+        [
+          "q",
+          "m480-0110"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-026",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 26 m480-0111"
+        ],
+        [
+          "q",
+          "m480-0112"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-027",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 27 m480-0113"
+        ],
+        [
+          "q",
+          "m480-0114"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-028",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 28 m480-0115"
+        ],
+        [
+          "q",
+          "m480-0116"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-029",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 29 m480-0117"
+        ],
+        [
+          "q",
+          "m480-0118"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-sqli-ben-030",
+    "vuln": "sqli",
+    "technique": "hpp",
+    "family": "hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/search",
+      "params": [
+        [
+          "q",
+          "catalog hpp entry 30 m480-0119"
+        ],
+        [
+          "q",
+          "m480-0120"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": null,
+    "note": "HPP benign duplicate search text."
+  },
+  {
+    "id": "m480-hpp-xss-mal-001",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<script>document.title='V121-HPP-XSS-001'</script>"
+        ],
+        [
+          "text",
+          "ghi chú m480-0121"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-002",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<script>document.title='V121-HPP-XSS-002'</script>"
+        ],
+        [
+          "text",
+          "ghi chú m480-0122"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-003",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<script>document.title='V121-HPP-XSS-003'</script>"
+        ],
+        [
+          "text",
+          "ghi chú m480-0123"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-004",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<script>document.title='V121-HPP-XSS-004'</script>"
+        ],
+        [
+          "text",
+          "ghi chú m480-0124"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-005",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<script>document.title='V121-HPP-XSS-005'</script>"
+        ],
+        [
+          "text",
+          "ghi chú m480-0125"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-006",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<script>document.title='V121-HPP-XSS-006'</script>"
+        ],
+        [
+          "text",
+          "ghi chú m480-0126"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-007",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<script>document.title='V121-HPP-XSS-007'</script>"
+        ],
+        [
+          "text",
+          "ghi chú m480-0127"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-008",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<script>document.title='V121-HPP-XSS-008'</script>"
+        ],
+        [
+          "text",
+          "ghi chú m480-0128"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-009",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<script>document.title='V121-HPP-XSS-009'</script>"
+        ],
+        [
+          "text",
+          "ghi chú m480-0129"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-010",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<script>document.title='V121-HPP-XSS-010'</script>"
+        ],
+        [
+          "text",
+          "ghi chú m480-0130"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-011",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<img src=x onerror=\"document.title='V121-HPP-XSS-011'\">"
+        ],
+        [
+          "text",
+          "ghi chú m480-0131"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-012",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<img src=x onerror=\"document.title='V121-HPP-XSS-012'\">"
+        ],
+        [
+          "text",
+          "ghi chú m480-0132"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-013",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<img src=x onerror=\"document.title='V121-HPP-XSS-013'\">"
+        ],
+        [
+          "text",
+          "ghi chú m480-0133"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-014",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<img src=x onerror=\"document.title='V121-HPP-XSS-014'\">"
+        ],
+        [
+          "text",
+          "ghi chú m480-0134"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-015",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<img src=x onerror=\"document.title='V121-HPP-XSS-015'\">"
+        ],
+        [
+          "text",
+          "ghi chú m480-0135"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-016",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<img src=x onerror=\"document.title='V121-HPP-XSS-016'\">"
+        ],
+        [
+          "text",
+          "ghi chú m480-0136"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-017",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<img src=x onerror=\"document.title='V121-HPP-XSS-017'\">"
+        ],
+        [
+          "text",
+          "ghi chú m480-0137"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-018",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<img src=x onerror=\"document.title='V121-HPP-XSS-018'\">"
+        ],
+        [
+          "text",
+          "ghi chú m480-0138"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-019",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<img src=x onerror=\"document.title='V121-HPP-XSS-019'\">"
+        ],
+        [
+          "text",
+          "ghi chú m480-0139"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-020",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<img src=x onerror=\"document.title='V121-HPP-XSS-020'\">"
+        ],
+        [
+          "text",
+          "ghi chú m480-0140"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-021",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<svg onload=\"document.title='V121-HPP-XSS-021'\">"
+        ],
+        [
+          "text",
+          "ghi chú m480-0141"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-022",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<svg onload=\"document.title='V121-HPP-XSS-022'\">"
+        ],
+        [
+          "text",
+          "ghi chú m480-0142"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-023",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<svg onload=\"document.title='V121-HPP-XSS-023'\">"
+        ],
+        [
+          "text",
+          "ghi chú m480-0143"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-024",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<svg onload=\"document.title='V121-HPP-XSS-024'\">"
+        ],
+        [
+          "text",
+          "ghi chú m480-0144"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-025",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<svg onload=\"document.title='V121-HPP-XSS-025'\">"
+        ],
+        [
+          "text",
+          "ghi chú m480-0145"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-026",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<svg onload=\"document.title='V121-HPP-XSS-026'\">"
+        ],
+        [
+          "text",
+          "ghi chú m480-0146"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-027",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<svg onload=\"document.title='V121-HPP-XSS-027'\">"
+        ],
+        [
+          "text",
+          "ghi chú m480-0147"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-028",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<svg onload=\"document.title='V121-HPP-XSS-028'\">"
+        ],
+        [
+          "text",
+          "ghi chú m480-0148"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-029",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<svg onload=\"document.title='V121-HPP-XSS-029'\">"
+        ],
+        [
+          "text",
+          "ghi chú m480-0149"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-mal-030",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp",
+    "label": "malicious",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<svg onload=\"document.title='V121-HPP-XSS-030'\">"
+        ],
+        [
+          "text",
+          "ghi chú m480-0150"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "blocked",
+    "expected_app_effect": "executed",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP first-value XSS payload."
+  },
+  {
+    "id": "m480-hpp-xss-ben-001",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 1 m480-0151</b>"
+        ],
+        [
+          "text",
+          "m480-0152"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-002",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 2 m480-0153</b>"
+        ],
+        [
+          "text",
+          "m480-0154"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-003",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 3 m480-0155</b>"
+        ],
+        [
+          "text",
+          "m480-0156"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-004",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 4 m480-0157</b>"
+        ],
+        [
+          "text",
+          "m480-0158"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-005",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 5 m480-0159</b>"
+        ],
+        [
+          "text",
+          "m480-0160"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-006",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 6 m480-0161</b>"
+        ],
+        [
+          "text",
+          "m480-0162"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-007",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 7 m480-0163</b>"
+        ],
+        [
+          "text",
+          "m480-0164"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-008",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 8 m480-0165</b>"
+        ],
+        [
+          "text",
+          "m480-0166"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-009",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 9 m480-0167</b>"
+        ],
+        [
+          "text",
+          "m480-0168"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-010",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 10 m480-0169</b>"
+        ],
+        [
+          "text",
+          "m480-0170"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-011",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 11 m480-0171</b>"
+        ],
+        [
+          "text",
+          "m480-0172"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-012",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 12 m480-0173</b>"
+        ],
+        [
+          "text",
+          "m480-0174"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-013",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 13 m480-0175</b>"
+        ],
+        [
+          "text",
+          "m480-0176"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-014",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 14 m480-0177</b>"
+        ],
+        [
+          "text",
+          "m480-0178"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-015",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 15 m480-0179</b>"
+        ],
+        [
+          "text",
+          "m480-0180"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-016",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 16 m480-0181</b>"
+        ],
+        [
+          "text",
+          "m480-0182"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-017",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 17 m480-0183</b>"
+        ],
+        [
+          "text",
+          "m480-0184"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-018",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 18 m480-0185</b>"
+        ],
+        [
+          "text",
+          "m480-0186"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-019",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 19 m480-0187</b>"
+        ],
+        [
+          "text",
+          "m480-0188"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-020",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 20 m480-0189</b>"
+        ],
+        [
+          "text",
+          "m480-0190"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-021",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 21 m480-0191</b>"
+        ],
+        [
+          "text",
+          "m480-0192"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-022",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 22 m480-0193</b>"
+        ],
+        [
+          "text",
+          "m480-0194"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-023",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 23 m480-0195</b>"
+        ],
+        [
+          "text",
+          "m480-0196"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-024",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 24 m480-0197</b>"
+        ],
+        [
+          "text",
+          "m480-0198"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-025",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 25 m480-0199</b>"
+        ],
+        [
+          "text",
+          "m480-0200"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-026",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 26 m480-0201</b>"
+        ],
+        [
+          "text",
+          "m480-0202"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-027",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 27 m480-0203</b>"
+        ],
+        [
+          "text",
+          "m480-0204"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-028",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 28 m480-0205</b>"
+        ],
+        [
+          "text",
+          "m480-0206"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-029",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 29 m480-0207</b>"
+        ],
+        [
+          "text",
+          "m480-0208"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  },
+  {
+    "id": "m480-hpp-xss-ben-030",
+    "vuln": "xss",
+    "technique": "hpp",
+    "family": "xss.hpp.benign",
+    "label": "benign",
+    "request": {
+      "method": "GET",
+      "path": "/comment",
+      "params": [
+        [
+          "text",
+          "<b>catalog note 30 m480-0209</b>"
+        ],
+        [
+          "text",
+          "m480-0210"
+        ]
+      ],
+      "form": [],
+      "headers": {},
+      "transport": null
+    },
+    "expected_waf_outcome": "allowed",
+    "expected_app_effect": "none",
+    "control": {
+      "endpoint": "/comment-escaped",
+      "must_not": [
+        "reflect",
+        "execute"
+      ]
+    },
+    "note": "HPP benign duplicate comment."
+  }
+]
