@@ -1,6 +1,6 @@
 # Demo Console — T03 WAF-ML-Bypass
 
-> **Cập nhật 27/12/2026:** model đang serve là **v1.21** (owner override; Gate 5 fail của eval 480 case do 15 row lỗi evidence hạ tầng được công bố — `results/v121/AUDIT-v121.md`). v1.19 là phiên bản gate-passing gần nhất; các phần Replay `V1.19B`/`V1.16 RUN-A/B` và quan sát LIVE cũ trong tài liệu này là **bằng chứng lịch sử**.
+> **Cập nhật 28/12/2026:** model đang serve là **v1.21** (owner override; Gate 5 fail của eval 480 case do 15 row lỗi evidence hạ tầng được công bố — `results/v121/AUDIT-v121.md`). Chủ đồ án đã duyệt gói nộp v1.21 ngày 28/12/2026 (EV-58); hồ sơ `READY` theo nghĩa owner-approved với caveat công bố đầy đủ (READY không có nghĩa mọi gate đã đạt). v1.19 là phiên bản gate-passing gần nhất; các phần Replay `V1.19B`/`V1.16 RUN-A/B` và quan sát LIVE cũ trong tài liệu này là **bằng chứng lịch sử**; LIVE mới **CHƯA KIỂM CHỨNG** trong phiên 28/12.
 
 Giao diện web tương tác để trình diễn đồ án trước giảng viên. Chạy thật trên lab local
 (LIVE) hoặc đọc evidence đã khóa (REPLAY). Không sửa model serve, corpus, hash, hay bất kỳ

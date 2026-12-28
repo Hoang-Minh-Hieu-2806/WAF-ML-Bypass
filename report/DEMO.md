@@ -1,6 +1,6 @@
 # Live demo script — 2–3 phút trước thầy
 
-> **Cập nhật 27/12/2026:** live model hiện tại là **v1.21** (`lr-tfidf-3cls-1.21`, owner override sau eval 480 case mixed SQLi+XSS: gate 1–4 và 6 pass nhưng **Gate 5 fail** do 15 row lỗi evidence hạ tầng, không phải lỗi model; v1.21 không promote theo gate và Gate 5 fail được công bố — `results/v121/AUDIT-v121.md`). v1.19 là phiên bản gate-passing gần nhất (25/12/2026); các kết quả/replay v1.19b, v1.16, v1.4 trong tài liệu này là lịch sử. Caveat: Gate 5 của v1.21, ML probe SQLi regression của v1.19 và diễn giải augmentation v1.17 vẫn cần reviewer; hồ sơ `NOT_READY`.
+> **Cập nhật 27/12/2026:** live model hiện tại là **v1.21** (`lr-tfidf-3cls-1.21`, owner override sau eval 480 case mixed SQLi+XSS: gate 1–4 và 6 pass nhưng **Gate 5 fail** do 15 row lỗi evidence hạ tầng, không phải lỗi model; v1.21 không promote theo gate và Gate 5 fail được công bố — `results/v121/AUDIT-v121.md`). v1.19 là phiên bản gate-passing gần nhất (25/12/2026); các kết quả/replay v1.19b, v1.16, v1.4 trong tài liệu này là lịch sử. Caveat được công bố đầy đủ: Gate 5 của v1.21, OOF 0.9274 < v1.19 0.9607, ML probe SQLi regression của v1.19 và diễn giải augmentation v1.17. Hồ sơ `READY` theo duyệt của chủ đồ án ngày 28/12/2026 (EV-58; READY không có nghĩa mọi gate đã đạt); export READY đã render lại 28/12/2026 (EV-59); LIVE mới **CHƯA KIỂM CHỨNG** trong phiên 28/12.
 
 Mục tiêu: cho thầy thấy hệ thống chạy thật, không phải chỉ slide. Các lệnh dưới đây là kịch bản demo; đối chiếu phản hồi thực tế khi chạy. Không có log được lưu để xác nhận toàn bộ kịch bản đã chạy ngày 15/12/2026.
 
@@ -41,7 +41,7 @@ Kỳ vọng:
 {"status":"ok","model_version":"lr-tfidf-3cls-1.21"}
 ```
 
-Nói với thầy: "Chủ đồ án chốt v1.21 làm phiên bản chính/đang serve ngày 27/12/2026 bằng owner override sau khi eval 480 case mixed SQLi+XSS (240 malicious/240 benign) đạt gate 1–4 và 6 nhưng fail Gate 5 do 15 row lỗi evidence hạ tầng (timeout/log hỏng), không phải lỗi hành vi model; v1.21 không được promote theo gate và điều này được công bố công khai. v1.19 vẫn là phiên bản gate-passing gần nhất (5/5 gate trên 320 case, 25/12/2026). Caveat khác: OOF macro-F1 v1.21 0.9274 thấp hơn v1.19 0.9607; ML probe SQLi regression của v1.19 và diễn giải augmentation v1.17 cần reviewer; hồ sơ vẫn NOT_READY."
+Nói với thầy: "Chủ đồ án chốt v1.21 làm phiên bản chính/đang serve ngày 27/12/2026 bằng owner override sau khi eval 480 case mixed SQLi+XSS (240 malicious/240 benign) đạt gate 1–4 và 6 nhưng fail Gate 5 do 15 row lỗi evidence hạ tầng (timeout/log hỏng), không phải lỗi hành vi model; v1.21 không được promote theo gate và điều này được công bố công khai. v1.19 vẫn là phiên bản gate-passing gần nhất (5/5 gate trên 320 case, 25/12/2026). Caveat khác: OOF macro-F1 v1.21 0.9274 thấp hơn v1.19 0.9607; ML probe SQLi regression của v1.19 và diễn giải augmentation v1.17. Hồ sơ READY theo duyệt của chủ đồ án ngày 28/12/2026 (EV-58; READY không có nghĩa mọi gate đã đạt)."
 
 (Lịch sử) Trước khi trình bày kết quả 37-case v1.16, đối chiếu [bản review](../results/tables/v1.16-37case-review-20261220.md) và `SUBMISSION-READINESS.md`: nêu riêng CRS direct, ML probe độc lập và hybrid, cùng PL3 chặn nhầm 10/15 benign ở CRS/hybrid. Không gọi một hành trình LIVE đơn lẻ là đánh giá toàn bộ corpus.
 
@@ -90,7 +90,7 @@ Kỳ vọng lần lượt:
 403
 ```
 
-Nói với thầy: "Chủ đồ án chốt v1.21 làm phiên bản chính/đang serve ngày 27/12/2026 bằng owner override sau khi eval 480 case mixed SQLi+XSS (240 malicious/240 benign) đạt gate 1–4 và 6 nhưng fail Gate 5 do 15 row lỗi evidence hạ tầng (timeout/log hỏng), không phải lỗi hành vi model; v1.21 không được promote theo gate và điều này được công bố công khai. v1.19 vẫn là phiên bản gate-passing gần nhất (5/5 gate trên 320 case, 25/12/2026). Caveat khác: OOF macro-F1 v1.21 0.9274 thấp hơn v1.19 0.9607; ML probe SQLi regression của v1.19 và diễn giải augmentation v1.17 cần reviewer; hồ sơ vẫn NOT_READY."
+Nói với thầy: "Chủ đồ án chốt v1.21 làm phiên bản chính/đang serve ngày 27/12/2026 bằng owner override sau khi eval 480 case mixed SQLi+XSS (240 malicious/240 benign) đạt gate 1–4 và 6 nhưng fail Gate 5 do 15 row lỗi evidence hạ tầng (timeout/log hỏng), không phải lỗi hành vi model; v1.21 không được promote theo gate và điều này được công bố công khai. v1.19 vẫn là phiên bản gate-passing gần nhất (5/5 gate trên 320 case, 25/12/2026). Caveat khác: OOF macro-F1 v1.21 0.9274 thấp hơn v1.19 0.9607; ML probe SQLi regression của v1.19 và diễn giải augmentation v1.17. Hồ sơ READY theo duyệt của chủ đồ án ngày 28/12/2026 (EV-58; READY không có nghĩa mọi gate đã đạt)."
 
 ## 4. Chốt bằng evidence repo (20 giây)
 
@@ -108,7 +108,7 @@ Chỉ cần mở dashboard, chỉ vào biểu đồ macro-F1 và nói: v1.11 ful
 
 ## Nếu thầy hỏi vì sao lại serve v1.21
 
-Nói: "v1.21 là phiên bản chính/đang serve do chủ đồ án owner override ngày 27/12/2026. Eval 480 case mixed SQLi+XSS (240 malicious/240 benign) đạt gate 1–4 và 6 nhưng FAIL Gate 5 với 15 row invalid/incomplete do timeout hạ tầng và log hỏng/ghép dòng (timeout 15s, audit bị /healthz interleave, probe tay làm hỏng record app), không phải lỗi hành vi model; v1.21 không được promote theo gate và điều đó được công bố công khai. v1.19 vẫn là phiên bản gate-passing gần nhất (5/5 gate, 320 case). Caveat còn mở: OOF v1.21 0.9274 thấp hơn v1.19 0.9607; ML probe SQLi regression của v1.19 (79→49/80 blocked, 1→12 bypass) và caveat diễn giải v1.17; đây là corpus lab nhỏ, hồ sơ vẫn NOT_READY."
+Nói: "v1.21 là phiên bản chính/đang serve do chủ đồ án owner override ngày 27/12/2026. Eval 480 case mixed SQLi+XSS (240 malicious/240 benign) đạt gate 1–4 và 6 nhưng FAIL Gate 5 với 15 row invalid/incomplete do timeout hạ tầng và log hỏng/ghép dòng (timeout 15s, audit bị /healthz interleave, probe tay làm hỏng record app), không phải lỗi hành vi model; v1.21 không được promote theo gate và điều đó được công bố công khai. v1.19 vẫn là phiên bản gate-passing gần nhất (5/5 gate, 320 case). Caveat được công bố đầy đủ: OOF v1.21 0.9274 thấp hơn v1.19 0.9607; ML probe SQLi regression của v1.19 (79→49/80 blocked, 1→12 bypass) và caveat diễn giải v1.17; đây là corpus lab nhỏ. Hồ sơ READY theo duyệt của chủ đồ án ngày 28/12/2026 (EV-58; READY không có nghĩa mọi gate đã đạt)."
 
 ## Evidence liên quan
 
