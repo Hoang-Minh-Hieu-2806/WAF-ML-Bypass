@@ -13,18 +13,18 @@ size: 16:9
 Nhóm T03 · 5 thành viên · nội dung gốc 04/12/2026 · cập nhật hồ sơ 27/12/2026
 
 Cấu hình lab hiện tại: serve **v1.21** · CRS PL1 (owner override 27/12/2026; Gate 5 fail được công bố)
-Các bảng lịch sử ở slide 5–10 dùng run khóa **v1.4**; kết quả v1.16 ở slide 11–13 là **lịch sử** (run 20/12; EV-30/31/36).
+Các bảng lịch sử ở slide 6–11 dùng run khóa **v1.4**; kết quả v1.16 ở slide 12–14 là **lịch sử** (run 20/12; EV-30/31/36).
 v1.21 (480 case mixed SQLi+XSS) đạt gate 1–4 và 6 nhưng FAIL Gate 5 (15 row lỗi evidence hạ tầng, không phải lỗi model) nên không được promote theo gate; v1.19 là phiên bản gate-passing gần nhất (5/5 gate trên 320 case). Hồ sơ vẫn `NOT_READY`.
 
 ---
 
-# 1b. Cập nhật phiên bản (owner override v1.21 — 27/12/2026)
+# 1b. Cập nhật v1.21 — owner override (27/12/2026)
 
-- Model đang serve: **v1.21** (`lr-tfidf-3cls-1.21`, SHA-256 `29921fcb068527e0e1edd2bbea11fa00275c44a754ec6e5fd4311e47dba090cb`), CRS PL1.
-- Corpus **v1.21 480 case** mixed SQLi+XSS: 240 malicious / 240 benign (SQLi 120/120, XSS 120/120); 4 kỹ thuật × 120. Kết quả: gate 1–4 và 6 PASS; **Gate 5 FAIL** — 15 row invalid/incomplete (28 lượt vi phạm) do timeout hạ tầng và log hỏng/ghép dòng, không phải lỗi hành vi model; không promote theo gate.
-- Model v1.21: 36,048 fit rows; OOF macro-F1 0.9274; external 0.9970; standalone ML-probe SQLi blocked 70→98/PL; end-to-end bypass/FP không đổi vs v1.19 trên 480 case; locked 37 giống v1.19. Audit: `results/v121/AUDIT-v121.md`; promotion: `results/v121/PROMOTION-20261227.md`.
-- Phiên bản gate-passing gần nhất **v1.19** (25/12/2026, `results/v119b/AUDIT-v119b.md`): 5/5 gate trên v1.19b 320 case mixed vs v1.16; Hybrid true bypass PL1–3 `[0,0,0]`; benign-blocked `[8,55,114] → [7,54,114]`; locked 37 không đổi; OOF 0.9607, external 0.9980.
-- Caveat công khai: Gate 5 của v1.21; OOF v1.21 thấp hơn v1.19; standalone ML-probe SQLi regression của v1.19 (`79→49/80` blocked, `1→12` bypass); caveat diễn giải v1.17; 60/160 malicious non-executing. Hồ sơ vẫn `NOT_READY`.
+- Serve: **v1.21** (`lr-tfidf-3cls-1.21`, SHA-256 `29921fcb…dba090cb`), CRS PL1.
+- Corpus **v1.21 480 case** mixed SQLi+XSS (240/240; 4 kỹ thuật × 120): gate 1–4, 6 PASS; **Gate 5 FAIL** — 15 row invalid/incomplete (28 vi phạm) do timeout/log hỏng, không phải lỗi hành vi model; không promote theo gate.
+- Model v1.21: 36,048 fit rows; OOF macro-F1 0.9274; external 0.9970; ML-probe SQLi blocked 70→98/PL; end-to-end & locked 37 không đổi vs v1.19. Audit `results/v121/AUDIT-v121.md`; promotion `results/v121/PROMOTION-20261227.md`.
+- **v1.19** gate-passing gần nhất (25/12/2026): 5/5 gate; audit `results/v119b/`.
+- Caveat: Gate 5 v1.21; OOF v1.21 < v1.19; ML-probe SQLi regression v1.19 (`79→49/80` blocked, `1→12` bypass); diễn giải v1.17; 60/160 non-executing. Hồ sơ `NOT_READY`.
 
 ---
 
@@ -158,7 +158,7 @@ Flask first-value-wins → MySQL đánh giá `WHERE id = 1+1` → row 2
 - **v1.16:** owner override cấu hình serve 13/12, CRS PL1;
   external +0.0030 so với v1.4, dưới ngưỡng 0.01.
 
-Các phép đo này khác nhau. Kết quả v1.21 (480 case mixed, owner override 27/12/2026; Gate 5 fail được công bố) là hiện hành; v1.19 (v1.19b 320 case, gate-passing gần nhất), kết quả 37-case v1.16 và các bảng v1.4 là lịch sử riêng.
+Hiện hành: v1.21 (owner override 27/12/2026, Gate 5 fail). Lịch sử riêng: v1.19 (gate-passing gần nhất), v1.16 37-case, bảng v1.4.
 
 ---
 
