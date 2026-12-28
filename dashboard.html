@@ -36,11 +36,11 @@
 <body>
 <div class="hero">
   <h1>T03 — ML-based WAF &amp; Evasion Techniques</h1>
-  <div class="sub">Local authorized lab only. <strong>Project primary: v1.21 · submission NOT_READY</strong> — served model <code>lr-tfidf-3cls-1.21</code> (owner override 27/12/2026), CRS PL1. <strong>Disclosure:</strong> v1.21 passed gates 1–4 and 6 but <strong>failed Gate 5</strong> on the 480-case mixed SQLi+XSS held-out (15 invalid/incomplete rows from runtime timeouts/log corruption, not model-verdict failures); it was not gate-promoted. v1.19 is the last gate-passing version (5/5 gates on the 320-case mixed corpus); caveats remain.</div>
+  <div class="sub">Local authorized lab only. <strong>Project primary: v1.21 · submission READY</strong> — served model <code>lr-tfidf-3cls-1.21</code> (owner override 27/12/2026), CRS PL1. <strong>Ready definition:</strong> READY = chủ đồ án đã duyệt gói nộp v1.21 theo owner override, các caveat được công bố đầy đủ. READY KHÔNG có nghĩa mọi gate đã đạt. <strong>Disclosure:</strong> v1.21 passed gates 1–4 and 6 but <strong>failed Gate 5</strong> on the 480-case mixed SQLi+XSS held-out (15 invalid/incomplete rows from runtime timeouts/log corruption, not model-verdict failures); it was not gate-promoted. v1.19 is the last gate-passing version (5/5 gates on the 320-case mixed corpus); caveats remain.</div>
   <div class="badges">
     <a href="https://github.com/Hoang-Minh-Hieu-2806/WAF-ML-Bypass/actions/workflows/ci.yml"><img src="https://github.com/Hoang-Minh-Hieu-2806/WAF-ML-Bypass/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-    <img src="https://img.shields.io/badge/status-NOT_READY-orange" alt="status">
-    <img src="https://img.shields.io/badge/tag-t03--submission--20261204-blue" alt="tag">
+    <img src="https://img.shields.io/badge/status-READY-brightgreen" alt="status">
+    <img src="https://img.shields.io/badge/tag-t03--final--v1.21--20261228-blue" alt="tag">
   </div>
 </div>
 
@@ -50,7 +50,7 @@
   <div class="card"><b>CRS 0 · Hybrid 0</b> true-bypass cases in recorded v1.21 480-case evaluation (Gate 5 fail disclosed; locked-37 CRS direct still 1 case at PL1–2)</div>
   <div class="card"><b>0</b> WAF-A-MoLE true bypasses in the recorded historical run</div>
   <div class="card"><b>10/10</b> accented Vietnamese terms blocked at PL3 vs 0/10 at PL1</div>
-  <div class="card"><b>NOT_READY</b> submission state</div>
+  <div class="card"><b>READY</b> submission state (owner-approved v1.21 package; caveats disclosed)</div>
 </div>
 
 <section>
@@ -60,7 +60,7 @@
   <li>✅ CRS PL1–PL3 measured; PL3 blocks more malicious traffic but over-blocks benign, so PL1 remains the lab default.</li>
   <li>✅ Three-class ML-WAF serves v1.21 by owner override (27/12/2026); Gate 5 failed on the 480-case mixed SQLi+XSS held-out (15 invalid/incomplete rows from runtime timeouts/log corruption, not model-verdict failures) and is disclosed; model and corpus limitations remain documented.</li>
   <li>✅ v1.19 is the last gate-passing version and historical evidence: v1.19b passed all five preregistered gates vs v1.16 on 320 mixed cases (160 malicious/160 benign) + locked 37; standalone ML-probe SQLi regression and prior v1.17 interpretation caveat remain disclosed.</li>
-  <li>Submission remains NOT_READY: official PDF/PPTX are stale, and the final source/export review is outstanding.</li>
+  <li>Submission is <strong>READY</strong> per owner approval of the v1.21 package on 28/12/2026 (EV-58; caveats fully disclosed; READY does not mean every gate passed). Official PDF/PPTX were re-rendered from the READY-status v1.21 source on 28/12/2026 (EV-59; 21 pages/slides, visually reviewed) and are no longer stale; live/browser/CI checks remain tied to the commits that actually ran.</li>
 </ul>
 <div class="note">Honest caveats stay visible: original 33,118 rows are family-disjoint <strong>NOT EVALUATED</strong>; external holdout is payload-level, not family-disjoint. See <a href="waf-ml/MODEL_CARD.md">model card</a> and <a href="report/final-report-t03.md">final report</a>.</div>
 </section>
