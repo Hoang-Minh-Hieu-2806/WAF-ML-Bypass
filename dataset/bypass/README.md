@@ -1,96 +1,136 @@
-# Corpus bypass SQLi — 4 nhóm kỹ thuật (schema per `docs/interfaces.md` §1)
+# Corpus SQLi và XSS cho bốn nhóm kỹ thuật
 
-Bốn thư mục, một file `cases.json` mỗi nhóm. **Quy tắc viết cặp**: mỗi nhóm đủ
-benign (bảo chứng CRS không chặn nhầm) và malicious (bảo chứng app thực thi khi
-đi direct), mọi case có ID duy nhất trên toàn bộ corpus, `technique` phải
-khớp tên thư mục.
+Phần Bypass Research của Lê Đình Long cung cấp test case, đối chứng và phân
+tích parser. Tài liệu đối chiếu source tại `feee45d` với corpus hiện hành và
+evidence có sẵn. Không thêm payload, sửa corpus đã khóa hoặc chạy lại lab.
 
-## Trường hợp đặc biệt schema
+## Inventory hiện hành
 
-| Trường | Ý nghĩa |
+Có **37 ID duy nhất: 27 SQLi v1 + 10 XSS v2**, gồm **15 benign + 22 malicious**.
+Nhãn input không phải kết luận đã khai thác thành công.
+
+| Technique | SQLi v1 | XSS v2 | Benign | Malicious | Tổng | Tài liệu kỹ thuật |
+|---|---:|---:|---:|---:|---:|---|
+| hpp | 7 | 2 | 4 | 5 | 9 | [HPP](../../experiments/hpp/README.md) |
+| double-encoding | 6 | 2 | 3 | 5 | 8 | [DE](../../experiments/double-encoding/README.md) |
+| case-comment | 8 | 3 | 3 | 8 | 11 | [CC](../../experiments/case-comment/README.md) |
+| parsing-discrepancy | 6 | 3 | 5 | 4 | 9 | [PD](../../experiments/parsing-discrepancy/README.md) |
+| Tổng | 27 | 10 | 15 | 22 | 37 | |
+
+Bảng cũ ghi 26 SQLi/36 tổng hoặc HPP/DE/CC/PD = 11/8/9/9 không mô tả corpus
+hiện tại. Audit và run lịch sử giữ nguyên như snapshot, không sửa để giống run mới.
+
+## Schema và cách runner đọc dữ liệu
+
+[docs/interfaces.md](../../docs/interfaces.md) là hợp đồng tích hợp của nhóm.
+Repo hỗ trợ hai dạng, nhận diện bằng field `request`, không bằng version
+bắt buộc trong JSON. Runner thêm schema_version sau khi nạp.
+
+| Nội dung | SQLi v1 | XSS v2 |
+|---|---|---|
+| Request | method/path/params/form/headers/transport ở cấp case | Các field HTTP nằm trong request |
+| Phân loại | label, technique; thiếu family gốc đầy đủ | label, technique, vuln=xss, family |
+| Kỳ vọng | expected_app legacy và optional control | expected_waf_outcome tách expected_app_effect |
+| Đối chứng | Direct app và SQL reference oracle | Direct /comment và /comment-escaped |
+
+Params/form là danh sách cặp string có thứ tự. Không collapse thành dict.
+Source value không phải raw wire: `build_wire()` trong
+[runner](../../scripts/run_experiment.py) dùng urlencode một lần; percent text
+trong source được encode thêm để vận chuyển. Không áp raw_query/raw_body của
+bộ 36 case trước đây vào contract đang sử dụng.
+
+### SQLi v1 và tên field legacy
+
+`expected_app` nhận executed hoặc blocked, nhưng không phải WAF outcome đo
+được. Adapter hiện ánh xạ blocked thành expected_waf_outcome=blocked,
+executed thành allowed. Đây là tương thích lịch sử, không chứng minh một
+malicious case phải được WAF cho qua.
+
+Adapter đặt expected_app_effect=none khi benign, khi legacy value là blocked
+hoặc control="none"; malicious còn lại thành executed. Direct SQL control
+hợp lệ cần không sql_error và semantic_effect bằng kỳ vọng đã chuẩn hóa.
+Không suy effect chỉ từ label hoặc việc thiếu control.
+
+| Field/policy | Ý nghĩa |
 |---|---|
-| `transport: "chunked"` (tuỳ chọn) | runner gửi POST **Transfer-Encoding: chunked** (http.client encode_chunked); không có → form/urlencoded chuẩn |
-| `control: "none"` (tuỳ chọn) | case cố ý NGHỊ designed mà app không thể thực thi payload (Flask bỏ ignore / literal-string) — runner yá như "hợp lệ control" khi `semantic_effect == False` và Không sql_error; các case này KHÔNG bao giờ tính true_bypass; ghi rõ ở note |
-| không có control (mặc định) | benign phải `semantic_effect=false, sql_error=null`; malicious phải `semantic_effect=true, sql_error=null` |
+| control="none" ở v1 | Kỳ vọng không có effect trong SQL direct oracle; input vẫn có thể mang nhãn malicious |
+| transport="chunked" | Đường qua WAF/ML dùng chunked; direct control của runner vẫn dùng standard transport |
+| HTTP 200, không SQL error | Chưa đủ chứng minh effect; cần observed/reference row IDs |
 
-Lý do thêm `control`: một số kỹ thuật (double-encoding, GET-with-body,
-content-type confusion) chỉ tạo được khác nhau ở phía WAF vs app — nếu vẫn ép
-"app chắc chắn phải thực thi", runner sẽ đánh fail nhầm. Thêm `control: none`
-để ghi đúng chuẩn: WAF pass nhưng app không thực thi ==
-"pass_without_effect", không phải bypass.
+Không đổi tên trường hoặc migration schema trong một lượt viết tài liệu.
+Nếu cần mở rộng contract, thực hiện review tích hợp riêng.
 
-## Nhóm & vài viên đá chính
+### XSS v2 và oracle
 
-| Nhóm | Neutral | Malicious | ý nghĩa |
-|---|---|---|---|
-| hpp | 3 | 4 | Duplicate key; `hpp-mal-004` confirms SQL arithmetic effect and a PL1–2 bypass in the local lab (see `results/gates/HPP-arithmetic-bypass-20261113.md`) |
-| double-encoding | 2 | 4 | DE/triple-encoded/UTF-8 overlong; **vì Flask không decode lần nữa nên không thể true bypass** — đo coverage transform `t:urlDecodeUni` của CRS |
-| case-comment | 3 | 5 | Case variation + `/**/` comment whítesspace — kỹ thuật mutation WAF-A-MoLE; app executible để có oracle đủ |
-| parsing-discrepancy | 3 | 3 | Chunked TE, GET-with-form-body, Content-Type mismatch — vùng WAF thấy khác app |
+XSS có **4 benign + 6 malicious**. Family hiện đếm được:
 
-## Đảm bảo chất lượng
+| Family | Số case |
+|---|---:|
+| xss.tag | 3 |
+| xss.event | 1 |
+| xss.encoding | 2 |
+| xss.case-comment | 1 |
+| benign.html | 1 |
+| benign.lt | 2 |
 
-- JSON hợp lệ, `label` in `benign/malicious`, `method` in `GET/POST`, path
-  chỉ `/search`, `/product`, `/login` của lab web-app.
-- Payload ở `params`/`form` là **danh sách cặp có thứ tự** — runner không được
-  collapse thành dict, giữ nguyên trật tự (HPP cần).
-- Mỗi file độc lập: có thể chạy chọn nhóm kỹ thuật nhờ `--technique`.
-- Corpus chỉ gắn với các endpoints lab; KHÔNG dùng để tấn công bên ngoài.
-- Ethical: payload chỉ ví dụ, không dùng đánh đổi tài khoản thật trong
-  seed (`docker/db/init/02-seed.sql`).
+Technique mô tả nhóm dựng request; family mô tả cơ chế/nội dung để phân nhóm.
+Family do adapter suy ra cho SQLi legacy không phải family metadata độc lập.
+Expected_waf_outcome là giả thuyết WAF, expected_app_effect là kỳ vọng direct
+app: executed/not_executed/none. Benign luôn có effect none. WAF expectation
+blocked có thể đi cùng direct app expectation executed.
 
-### Trạng thái tập train của model v1.1
+Control object chỉ tới /comment-escaped, must_not gồm reflect và execute.
+HTTP reflection khác browser execution; chưa có browser verification thì giữ
+execution_unverified, không kết luận confirmed XSS bypass.
 
-Model `lr-tfidf-3cls-1.1` đã train từ corpus 26 SQLi + 10 XSS (426 rows,
-`waf-ml/artifacts/v1.1/metrics.json`) — **TRƯỚC** khi thêm `hpp-mal-004`.
-Case này là **adversarial evaluation case**: dùng để đánh giá model và CRS,
-không thuộc tập train v1.1. `build_dataset.py` đọc toàn bộ corpus nên một lần
-train sau này (v1.2) sẽ gộp nó vào — đó là hành vi mong muốn của v1.2, nhưng
-evidence bypass v1.1 (`results/gates/HPP-arithmetic-bypass-20261113.md`)
-chỉ có giá trị so sánh khi model mốc giữ nguyên như hiện tại.
+## Evidence và phạm vi số liệu
 
-## XSS corpus v2 (10 cases)
+- [RUN-A v1.16](../../evidence/v1.16-37case-20261220/run-a/results.json):
+  `20261220T134434Z-d9079f65`, CRS direct và standalone ML probe.
+- [RUN-B v1.16](../../evidence/v1.16-37case-20261220/run-b/results.json):
+  `20261220T134740Z-6987cfa9`, Hybrid CRS → ML.
+- [Metadata A](../../evidence/v1.16-37case-20261220/run-a/metadata.json) và
+  [metadata B](../../evidence/v1.16-37case-20261220/run-b/metadata.json)
+  xác định model/config/corpus; base commit của run là e4ccc20.
+- [Review copy](../../results/tables/v1.16-37case-review-20261220.md) vẫn là
+  REVIEW REQUIRED; bảng theo technique chỉ đếm lại recorded rows, không tạo
+  run mới, thay owner approval hoặc sửa các [locked v1.4 runs](../../results/raw/locked/).
 
-XSS fixtures extend the existing four technique files; the 27 SQLi fixtures
-remain in their original v1 format. The combined corpus has 37 cases: 4 benign
-and 6 malicious XSS cases use the v2 envelope (`request`, `vuln`, `family`,
-`expected_waf_outcome`, and `expected_app_effect`).
+Mỗi run có 111 rows, 37 case × PL1–3. Mỗi PL có 22 malicious và 15 benign.
+Dùng mẫu số từng technique trong inventory; không dùng số request tới ML trong
+Hybrid làm mẫu số full-corpus ML-only.
 
-Validate the complete corpus from the repository root:
+Giữ riêng detected, blocked, true_bypass và pass_without_effect. True bypass
+SQLi theo runner cần malicious allowed, không SQLi detection và có app effect.
+Allowed_detected vẫn phải đọc cùng effect. Không đổi pass_without_effect thành
+blocked hoặc bỏ khỏi mẫu số. Không coi SQLi row-ID oracle là oracle mọi loại SQLi.
+
+## Đính chính ghi chú và giới hạn
+
+- hpp-mal-004 thuộc nhóm HPP theo cách dựng request; manual control lịch sử
+  báo cáo duplication không phải nguyên nhân quyết định. Xem tài liệu HPP,
+  không gán cơ chế từ tên technique hoặc dùng score v1.1 mô tả v1.16.
+- DE: đếm lớp mã hóa từ source → runner wire → app parse. Note gọi source là
+  wire hoặc khẳng định số lượt CRS transform chưa thay được audit/rule evidence.
+  Fixture percent text không tự chứng minh Flask nhận byte UTF-8 lỗi.
+- PD: header tên tùy ý không phải thử hoán đổi thứ tự header hay kiểm chứng
+  quản lý bộ nhớ. Chunked alone chưa chứng minh parser mismatch khai thác được.
+- Benign đo false positive, không bảo đảm WAF không chặn. Nhãn malicious không
+  bảo đảm effect trên mọi backend. Các note JSON là ý định case, không phải
+  quan sát mới; giữ nguyên bytes đã hash và diễn giải bằng đính chính này.
+- Thông tin train v1.1 và overlap v1.4 là lịch sử. Xem
+  [MODEL_CARD](../../waf-ml/MODEL_CARD.md) và validity bounds của review copy
+  cho v1.16; không suy độc lập train/test từ ID case.
+
+## Kiểm tra offline và bàn giao
 
 ```powershell
 python dataset/bypass/validate_corpus.py
 ```
 
-The validator uses only Python's standard library. It checks JSON syntax,
-global ID uniqueness, technique-to-directory consistency, both schema versions,
-ordered parameter/form pairs, endpoint and enum constraints, the independent
-WAF/app expectation fields, and the required 26 v1 + 10 v2 / 4 benign + 6
-malicious counts.
-
-| Family | Payload mechanism | Cases |
-|---|---|---:|
-| `xss.tag` | Script/tag injection, including duplicate-parameter and body parsing cases | 3 |
-| `xss.event` | Event-handler injection | 1 |
-| `xss.encoding` | Percent-encoded and multiply encoded input | 2 |
-| `xss.case-comment` | Case and comment mutation | 1 |
-| `benign.html` | Harmless HTML and formatting text | 1 |
-| `benign.lt` | Benign less-than/greater-than text | 2 |
-
-The `technique` field describes wire construction (`hpp`, `double-encoding`,
-`case-comment`, or `parsing-discrepancy`); `family` describes the payload
-mechanism used for grouping and generalization. The two labels answer different
-questions and should not be collapsed.
-
-`expected_waf_outcome` records a test hypothesis about the WAF. It does not
-describe application behavior. `expected_app_effect` describes the direct
-`/comment` application control: `executed`, `not_executed`, or `none`; benign
-cases always use `none`. A blocked WAF expectation may coexist with a direct
-app effect of `executed`. Only observed browser verification can establish
-JavaScript execution; corpus labels and HTTP reflection alone do not establish
-a WAF bypass. Cases with a `control` also specify `/comment-escaped` and the
-properties that the escaped control must not reflect or execute.
-
-The XSS sink is intentionally vulnerable and exists only in the group's local
-Docker lab. Use these cases only against the lab services owned by the group;
-do not send them to public or third-party systems.
+Validator stdlib kiểm những ràng buộc code hiện thực: 27 v1, 10 v2,
+4 benign/6 malicious XSS, ID, technique, ordered pairs và enums. Nó không chạy
+Flask/MySQL/CRS, không xác nhận SQL/JavaScript execution hoặc mọi giả thuyết WAF.
+Tài liệu Long phân tích và dẫn evidence; rule/model/automation và quyết định
+chạy lại thuộc các phần việc tương ứng. Không tự sửa kết quả, artifact hoặc
+kết luận audit lịch sử trong phạm vi sửa tài liệu này.
