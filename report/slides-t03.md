@@ -14,7 +14,7 @@ Nhóm T03 · 5 thành viên · nội dung gốc 04/12/2026 · cập nhật hồ 
 
 Cấu hình lab hiện tại: serve **v1.21** · CRS PL1 (owner override 27/12/2026; Gate 5 fail được công bố)
 Các bảng lịch sử ở slide 6–11 dùng run khóa **v1.4**; kết quả v1.16 ở slide 12–14 là **lịch sử** (run 20/12; EV-30/31/36).
-v1.21 (480 case mixed SQLi+XSS) đạt gate 1–4 và 6 nhưng FAIL Gate 5 (15 row lỗi evidence hạ tầng, không phải lỗi model) nên không được promote theo gate; v1.19 là phiên bản gate-passing gần nhất (5/5 gate trên 320 case). Hồ sơ vẫn `NOT_READY`.
+v1.21 (480 case mixed SQLi+XSS) đạt gate 1–4 và 6 nhưng FAIL Gate 5 (15 row lỗi evidence hạ tầng, không phải lỗi model) nên không được promote theo gate; v1.19 là phiên bản gate-passing gần nhất (5/5 gate trên 320 case). Hồ sơ `READY` (owner duyệt 28/12/2026; Gate 5 fail công bố).
 
 ---
 
@@ -24,7 +24,7 @@ v1.21 (480 case mixed SQLi+XSS) đạt gate 1–4 và 6 nhưng FAIL Gate 5 (15 r
 - Corpus **v1.21 480 case** mixed SQLi+XSS (240/240; 4 kỹ thuật × 120): gate 1–4, 6 PASS; **Gate 5 FAIL** — 15 row invalid/incomplete (28 vi phạm) do timeout/log hỏng, không phải lỗi hành vi model; không promote theo gate.
 - Model v1.21: 36,048 fit rows; OOF macro-F1 0.9274; external 0.9970; ML-probe SQLi blocked 70→98/PL; end-to-end & locked 37 không đổi vs v1.19. Audit `results/v121/AUDIT-v121.md`; promotion `results/v121/PROMOTION-20261227.md`.
 - **v1.19** gate-passing gần nhất (25/12/2026): 5/5 gate; audit `results/v119b/`.
-- Caveat: Gate 5 v1.21; OOF v1.21 < v1.19; ML-probe SQLi regression v1.19 (`79→49/80` blocked, `1→12` bypass); diễn giải v1.17; 60/160 non-executing. Hồ sơ `NOT_READY`.
+- Caveat: Gate 5 v1.21; OOF v1.21 < v1.19; ML-probe SQLi regression v1.19 (`79→49/80` blocked, `1→12` bypass); diễn giải v1.17; 60/160 non-executing. Hồ sơ `READY` (owner duyệt 28/12/2026).
 
 ---
 
@@ -63,7 +63,7 @@ Client ──▶ waf-crs (ModSecurity+CRS, :8081) ──▶ web-app (Flask+MySQL
 | `true_bypass` | Qua WAF **và** app tạo effect quan sát được |
 | `pass_without_effect` | Qua WAF nhưng **không có effect** — không tính bypass |
 
-- RUN-A/B v1.4 lịch sử: 111 hàng mỗi run, `incomplete=0`, `control_invalid=0`, pending-browser = 0
+- RUN-A/B v1.4 lịch sử: 111 hàng mỗi run, `incomplete=0`, `control_invalid=0`, browser chưa chạy = 0
 - Kết quả âm được phân tích cơ chế, loại trừ `execution_unverified`
 
 ---
@@ -266,7 +266,7 @@ Quyết định WAF, app effect và browser oracle là các loại evidence riê
 - Corpus nhỏ, giới hạn overlap artifact và browser oracle vẫn mở; không
   ngoại suy thành hiệu quả production hay tuyên bố model không leakage.
 - Chủ đồ án đã chọn v1.19 làm phiên bản chính/đang serve ngày 25/12/2026 sau audit v1.19b (lịch sử; gate-passing gần nhất), rồi owner override **v1.21** làm phiên bản chính/đang serve ngày 27/12/2026 với **Gate 5 fail** (15 row invalid/incomplete) được công bố; các quan sát v1.16/v1.4 là lịch sử và vẫn phải được đọc cùng giới hạn nêu trên;
-  chủ đồ án chưa phê duyệt báo cáo/slide.
+  chủ đồ án đã duyệt gói nộp v1.21 ngày 28/12/2026 (READY).
 
 ---
 
