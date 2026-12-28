@@ -94,7 +94,7 @@ v1.16; base commit ghi trong metadata là `e4ccc20`. Xem
 [metadata A](../../evidence/v1.16-37case-20261220/run-a/metadata.json),
 [metadata B](../../evidence/v1.16-37case-20261220/run-b/metadata.json) và
 [review copy](../../results/tables/v1.16-37case-review-20261220.md).
-Recorded observations vẫn chờ owner review, không phải phê duyệt nộp bài mới.
+Recorded observations này là lịch sử; gói nộp v1.21 đã được chủ đồ án duyệt ngày 28/12/2026 (READY, EV-58), không phải phê duyệt nộp bài mới cho từng observation.
 
 Đối chiếu case ID, PL, correlation ID, wire, rule/data, direct/app evidence,
 observed/reference IDs, errors, outcome và model version. Corpus nhỏ, seed và

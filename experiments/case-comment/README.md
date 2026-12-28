@@ -95,7 +95,7 @@ v1.16, base commit run e4ccc20. Xem
 [metadata A](../../evidence/v1.16-37case-20261220/run-a/metadata.json),
 [metadata B](../../evidence/v1.16-37case-20261220/run-b/metadata.json),
 [review copy](../../results/tables/v1.16-37case-review-20261220.md) và
-[source app](../../web-app/app.py). Review copy vẫn chờ owner approval.
+[source app](../../web-app/app.py). Gói nộp v1.21 đã được chủ đồ án duyệt ngày 28/12/2026 (READY, EV-58); review copy này là bản lịch sử, không phải phê duyệt mới cho từng observation.
 
 Đọc theo case ID/PL: wire, context, direct control, rule IDs/messages,
 blocking layer, SQL error, ID effect hoặc browser status, model version.

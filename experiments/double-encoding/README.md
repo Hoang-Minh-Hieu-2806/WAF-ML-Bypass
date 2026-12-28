@@ -92,7 +92,7 @@ v1.16; metadata ghi base commit e4ccc20. Đọc
 [metadata A](../../evidence/v1.16-37case-20261220/run-a/metadata.json),
 [metadata B](../../evidence/v1.16-37case-20261220/run-b/metadata.json) và
 [review copy](../../results/tables/v1.16-37case-review-20261220.md) cùng nhau.
-Các observations vẫn chờ owner review, không phải phê duyệt mới.
+Các observations này là lịch sử; gói nộp v1.21 đã được chủ đồ án duyệt ngày 28/12/2026 (READY, EV-58), không phải phê duyệt mới cho từng observation.
 
 Ghi riêng source/wire/selected input, query hoặc HTML context, audit rule/data,
 errors, direct-control effect và browser status theo correlation ID. Không

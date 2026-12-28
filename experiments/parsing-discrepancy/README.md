@@ -105,6 +105,6 @@ v1.16, base commit e4ccc20. Xem
 [metadata A](../../evidence/v1.16-37case-20261220/run-a/metadata.json),
 [metadata B](../../evidence/v1.16-37case-20261220/run-b/metadata.json) và
 [review copy](../../results/tables/v1.16-37case-review-20261220.md).
-Owner review vẫn pending. Giữ payload/hash/result; thay đổi schema hoặc
+Gói nộp v1.21 đã được chủ đồ án duyệt ngày 28/12/2026 (READY, EV-58); observations lịch sử này giữ nguyên, không phải phê duyệt mới. Giữ payload/hash/result; thay đổi schema hoặc
 case cần review/version riêng. Xem [contract chung](../../dataset/bypass/README.md)
 cho cách đọc legacy expected_app và giới hạn validator.
